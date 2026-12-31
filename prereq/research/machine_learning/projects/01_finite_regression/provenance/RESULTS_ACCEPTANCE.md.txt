@@ -1,0 +1,124 @@
+# Independent first ML01 finite-regression results acceptance
+
+Reviewed 2026-10-05 on Linux `example-gpu-host`, local CLI. **Accepted: the retained
+complete first study at result hash `09d3da46bb3691c3d4ac7c52cb619d8ae440e886e03dd7ad571da0a65884c376`.**
+No unresolved source, role, fit/selection, record-custody, numerical or conditional
+uncertainty blocker remains within the reviewed finite experiment. This accepts
+neither a new study nor general predictive superiority. Learner report/README,
+byte-preserving relocation, canonical publication and full ML delivery remain
+separate gates.
+
+## Authority, source and record binding
+
+| Artifact | SHA256 |
+|---|---|
+| Original 238,289-byte results JSON | `09d3da46bb3691c3d4ac7c52cb619d8ae440e886e03dd7ad571da0a65884c376` |
+| Scientific source inventory | `6b103ab94c16acbe1e659057998c9c14b1cf24206b1829355927e892afa0405e` |
+| Independent pre-study clearance | `8782e69794793bdda9adcedf08a7d7e2c14d4c51952c6a1d629061953826210c` |
+| Immutable ML plan | `1dc765ffcf68a9bb7a968e5138ee5b116effeaec7d57af6c9e0fe549ffcf805d` |
+| Root release decision record | `63a826010906fd5473c50b8c0a0147f3fbad4d5a975ef2a5edd52f2dde594b4f` |
+| Exact eight-field execution approval | `4b4041ab72a8407522c09a4887feede278440235b48507d01f1f1f629e5c2bab` |
+| Preserved development preflight | `c7466be6ff861d4e55e01083c31673abc7292e5e5ff95314eae2acff90d42a95` |
+| [Independent audit script](audit_stored_results.py) | `6f21387111349ef74212105eb0ca39ec0d8ffd2f2ae2564b80f56f663ab48d1e` |
+| [Independent results evidence](results-evidence.json) | `ca98188bfee34c2e1f5e5e0c28f35195559af73b5935d4a935e6105c3f3d68b7` |
+
+The parent supplied the completed actual first-attempt path/hash under Root's
+once-only release, originally issued 2026-10-04 23:20:21.900Z and reaffirmed
+2026-10-05 13:18:45.476Z. The reviewer inspected the saved release and confirmed
+the exact approval differs from the concrete proposal only by changing
+`execution_authorized` from false to true. Stored approval equals that artifact;
+its canonical digest and full scientific/plan/reviewer custody pass the verifier.
+The historical candidate inventory is preserved with its original false candidate
+acceptance flags; independent clearance and subsequent release supply authority.
+
+The fresh pre-execution reconciliation remains separately preserved. All thirteen
+current source hashes and twelve hashes of compiled Python bytes match the frozen
+inventory, approval and complete record. Existing Python 3.14.8, NumPy 2.5.3,
+Linux aarch64 match the retained runtime. No scientist source or output was edited
+by this review. The local checked-source boundary does not certify every installed
+NumPy/standard-library dependency or authenticate a deliberately modified interpreter.
+
+## Independent reconstruction and observed outcome
+
+The [prepared requirements](RESULTS_REVIEW_REQUIREMENTS.md) were applied to the
+actual stored data. The executed independent audit passed **2,853 assertions and
+16 actual copied-record rejections**. Its numerical oracles are independent of
+the accepted QR implementation and author tests. Original source and result bytes
+were checked before and after all replay/negative calls and remain unchanged.
+
+All **858 rows** were inspected: train 60/seed 77101, validation 60/seed 77202 and
+test 738/seed 77303. Every row has the exact supported `(x,y)`, role/purpose,
+ordered seed/draw identifier and unique/disjoint identity. Dataset fingerprints
+agree with fit, validation, test and seal records. Repeated supported values are
+legitimate; identity separation is not a claim of statistical independence.
+
+Exact rational training sufficient statistics give constant `43/20`, affine
+intercept `1070/793` and slope `747/793`. Recorded float coefficients agree at the
+declared audit tolerance. Both training raw residual/SSE/MSE records and bounded
+prediction rows were independently reconstructed. The intercept-first affine
+fit uses the accepted QR source and default rank policy; its coefficients remain
+unchanged through selection/test, with no learned transform or refit.
+
+| Recorded bounded normalized mean | Value |
+|---|---:|
+| Constant validation | 0.06265625 |
+| Affine validation | 0.06401483106437314 |
+| Selected constant test, 738 rows | 0.10541200880758807 |
+| Selected constant ideal finite-law risk | 0.10557291666666667 |
+
+The **constant is selected** by validation alone, correctly preserving this weak
+outcome rather than imposing an affine-win gate. Both complete validation vectors
+were independently reconstructed, and the sealed selected index follows the
+declared minimum/declaration-order tie policy. Only the selected predictor's 738
+test rows were evaluated in this review; no nonselected test or population risk
+comparison was introduced. Raw selected-test SSE `1244.705` and MSE
+`1.686592140921409` remain separate unbounded diagnostics.
+
+The selected predictor's post-test population audit was independently enumerated
+over the six ideal outcomes. The exact normalized risk of its recorded floating
+prediction is
+`25695277666626209563014207509627/243388915243820045087367015432192`.
+Raw rational risk and separately labeled floating enumeration also agree.
+These are risks of the recorded floating evaluations, not exact evaluation of
+ideal real coefficients. The population calculation neither changes selection
+nor supplies a model-superiority acceptance threshold.
+
+The complete record has no failure, all factory counts equal one, the full
+declared eight-event order, and a validated complete selection seal before its
+test-completed event. This is source-bound stored workflow consistency, combined
+with the parent release/first-attempt custody; the reviewer did not independently
+observe every original memory operation or infer exclusivity from a JSON counter
+alone. No retries, tuning, reseeding, fallback, principal generation or output
+reservation were performed by the reviewer.
+
+## Read-only replay, negative checks and statistical limits
+
+The actual complete stored-record verifier passed with standard-library PRNG
+construction, `generate_role` and `run_principal` forbidden before review imports.
+There were **zero forbidden calls**. Deterministic replay re-fits from stored
+training rows, verifies validation/seal and selected stored test, and enumerates
+the finite selected law; it creates no sampled role. Parent-supplied root/external
+CLI replays are separate execution evidence and were not duplicated here.
+
+Separate deep-copied records triggered actual rejection for source and executed
+hashes, disabled execution approval, seal hash, candidate coefficient, test
+prediction/mean, factory count, event order, role identity, nonfinite target,
+boolean/coerced-string input, nonfinite prediction, population fraction and bound
+radius. Original result and scientific bytes remained intact. Prior accepted
+105-check development and ten-scenario provenance suites were not wholesale rerun
+because no current drift or uncovered implementation finding justified doing so.
+
+Independent Hoeffding arithmetic gives radius `0.049992407649266275`, and interval
+`[0.05541960115832179, 0.15540441645685435]`. Its interpretation **conditions on all
+fitting, preprocessing, selection, coefficients, settings and randomness**, then
+requires fresh independent iid test draws from the unchanged stipulated law for
+the one fixed bounded loss. Distinct recorded seeds, identities and deterministic
+replay do not prove ideal iid sampling or verify PRNG-stream correspondence.
+The finite-law audit happens to lie within this realized interval; that observation
+does not establish its repeated-sampling coverage premise.
+
+The interval is not a posterior probability, unrestricted raw-MSE bound,
+simultaneous model comparison, risk-difference guarantee, dependent/shifted-sample
+guarantee, post-test choice guarantee or finite-class training PAC result for a
+continuous coefficient family. The scoped first study is accepted with these
+limits; learner and publication gates remain open.

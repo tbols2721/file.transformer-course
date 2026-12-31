@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two lines, three outcomes</title>
+<meta name="viz:lesson" content="012">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/012_simultaneous_equations.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A reversible change keeps the crossing; parallel lines expose why uniqueness and sensitivity are different questions.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Two lines, three outcomes</h1>
+  <p class="viz-idea">A reversible change keeps the crossing; parallel lines expose why uniqueness and sensitivity are different questions.</p>
+  <p class="viz-lesson">Belongs to lesson 012, <i>Simultaneous equations and identifiability</i>, the parts &quot;what &quot;a solution of a system&quot; means&quot;, &quot;elimination as a reversible replacement&quot;, &quot;when elimination ends in 0 = 0 or 0 = 1&quot; and &quot;identifiable, exact, and sensitive are three different things&quot;
+    (<code>prereq/lessons/02_algebra/012_simultaneous_equations.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction as F\nA, B = [1, 1, 7], [2, 1, 11]\nprint(\"B - A:\", [b - a for a, b in zip(A, B)])\nx, y = 4, 3\nprint(\"original left sides:\", x + y, 2 * x + y)\nfor gap in [F(1), F(1, 2), F(0)]:\n    c, d = 2 - gap, 2 - 3 * gap\n    print(\"direction gap\", gap, \"D =\", d - c)\nfor s in [6, 7]:\n    print(\"parallel coefficients: D = 0; B - 2A: 0 =\", s - 2 * 3)\na, b, r, c, d = F(1), F(1), F(2), F(1), F(1001, 1000)\nfor s in [F(2001, 1000), F(2002, 1000)]:\n    D = a * d - b * c\n    x, y = (r * d - b * s) / D, (a * s - c * r) / D\n    print(f\"right side {float(s):.3f}: D = {D}; (x, y) = ({x}, {y})\")\nprint(\"amplification:\", 1 / F(1, 1000))\nprint(\"scaled D:\", (1000 * a) * (1000 * d) - (1000 * b) * (1000 * c))", "out": "B - A: [1, 0, 4]\noriginal left sides: 7 11\ndirection gap 1 D = -2\ndirection gap 1/2 D = -1\ndirection gap 0 D = 0\nparallel coefficients: D = 0; B - 2A: 0 = 0\nparallel coefficients: D = 0; B - 2A: 0 = 1\nright side 2.001: D = 1/1000; (x, y) = (1, 1)\nright side 2.002: D = 1/1000; (x, y) = (0, 2)\namplification: 1000\nscaled D: 1000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="012_two_lines_three_outcomes.js"></script>
+</body>
+</html>

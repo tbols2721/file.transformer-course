@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropout masks and the patience rule</title>
+<meta name="viz:lesson" content="NN10">
+<meta name="viz:lesson-path" content="prereq/research/neural_networks/10_regularization_dropout_and_stopping.md">
+<meta name="viz:unit" content="Neural networks">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Watch masking preserve a conditional mean, then watch a validation policy stop and restore its selected predictor.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Dropout masks and the patience rule</h1>
+  <p class="viz-idea">Watch masking preserve a conditional mean, then watch a validation policy stop and restore its selected predictor.</p>
+  <p class="viz-lesson">Belongs to lesson NN10, <i>Regularization, dropout, and stopping decisions</i>, the parts "the mask, the rescaling by 1/r, and why the expected activation is unchanged", "the patience rule run by hand, run on the overfitting network, and why its choice is made on validation data"
+    (<code>prereq/research/neural_networks/10_regularization_dropout_and_stopping.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "h, r = 2.0, 0.5\nmean = r * (h / r)\nsecond = r * (h / r) ** 2\nprint(\"mean, second moment, variance:\", mean, second, second - mean ** 2)\nprint(\"without rescaling:\", r * h)\nvalues = [0.5, 0.4, 0.4, 0.45, 0.35]\nfor patience in (1, 2, 3, 4):\n    best, bad, trace = 0, 0, []\n    for i, value in enumerate(values):\n        if i == 0 or value < values[best]:\n            best, bad = i, 0\n        else:\n            bad += 1\n        trace.append((i + 1, best + 1, bad))\n        if bad >= patience:\n            break\n    print(\"patience\", patience, \"trace\", trace, \"stop\", i + 1, \"restore\", best + 1)", "out": "mean, second moment, variance: 2.0 8.0 4.0\nwithout rescaling: 1.0\npatience 1 trace [(1, 1, 0), (2, 2, 0), (3, 2, 1)] stop 3 restore 2\npatience 2 trace [(1, 1, 0), (2, 2, 0), (3, 2, 1), (4, 2, 2)] stop 4 restore 2\npatience 3 trace [(1, 1, 0), (2, 2, 0), (3, 2, 1), (4, 2, 2), (5, 5, 0)] stop 5 restore 5\npatience 4 trace [(1, 1, 0), (2, 2, 0), (3, 2, 1), (4, 2, 2), (5, 5, 0)] stop 5 restore 5"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="NN10_dropout_mask_and_patience.js"></script>
+</body>
+</html>

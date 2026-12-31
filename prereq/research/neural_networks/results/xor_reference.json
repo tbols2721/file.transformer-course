@@ -1,0 +1,304 @@
+{
+  "run_date": "2026-10-04",
+  "host": "example-gpu-host",
+  "machine": "aarch64",
+  "python": "3.14.8",
+  "reports": [
+    {
+      "task": "XOR mechanism demonstration; all four inputs are training data",
+      "seed": 0,
+      "hidden_width": 4,
+      "parameters": 17,
+      "learning_rate": 0.5,
+      "starting_step": 0,
+      "completed_steps": 4000,
+      "starting_loss": 0.694196127901935,
+      "final_loss": 0.0006021413621125723,
+      "max_gradient_absolute_error_at_start": 7.577036047201613e-11,
+      "probabilities_in_00_01_10_11_order": [
+        0.0003165654840522814,
+        0.9994738624396446,
+        0.9992645188869683,
+        0.0008295778256170012
+      ],
+      "correct_training_cases": 4,
+      "trajectory": [
+        {
+          "step": 0,
+          "loss": 0.694196127901935
+        },
+        {
+          "step": 500,
+          "loss": 0.012081380024416721
+        },
+        {
+          "step": 1000,
+          "loss": 0.003608312100982877
+        },
+        {
+          "step": 1500,
+          "loss": 0.0020258632349888037
+        },
+        {
+          "step": 2000,
+          "loss": 0.0013901705406894529
+        },
+        {
+          "step": 2500,
+          "loss": 0.0010522480322112673
+        },
+        {
+          "step": 3000,
+          "loss": 0.0008439908188291521
+        },
+        {
+          "step": 3500,
+          "loss": 0.00070331000211619
+        },
+        {
+          "step": 4000,
+          "loss": 0.0006021413621125723
+        }
+      ],
+      "generalization_claim": "none; no held-out data in this finite truth-table demonstration"
+    },
+    {
+      "task": "XOR mechanism demonstration; all four inputs are training data",
+      "seed": 1,
+      "hidden_width": 4,
+      "parameters": 17,
+      "learning_rate": 0.5,
+      "starting_step": 0,
+      "completed_steps": 4000,
+      "starting_loss": 0.6939493652702651,
+      "final_loss": 0.0011852214516679296,
+      "max_gradient_absolute_error_at_start": 9.307764281540898e-11,
+      "probabilities_in_00_01_10_11_order": [
+        0.00022851643964339762,
+        0.9986596827855495,
+        0.9986645458034324,
+        0.0018330981195623414
+      ],
+      "correct_training_cases": 4,
+      "trajectory": [
+        {
+          "step": 0,
+          "loss": 0.6939493652702651
+        },
+        {
+          "step": 500,
+          "loss": 0.012181790297438955
+        },
+        {
+          "step": 1000,
+          "loss": 0.0052696970411463765
+        },
+        {
+          "step": 1500,
+          "loss": 0.003351111833673334
+        },
+        {
+          "step": 2000,
+          "loss": 0.002454953487202557
+        },
+        {
+          "step": 2500,
+          "loss": 0.0019365344726570907
+        },
+        {
+          "step": 3000,
+          "loss": 0.0015987633269513208
+        },
+        {
+          "step": 3500,
+          "loss": 0.00136128294500068
+        },
+        {
+          "step": 4000,
+          "loss": 0.0011852214516679296
+        }
+      ],
+      "generalization_claim": "none; no held-out data in this finite truth-table demonstration"
+    },
+    {
+      "task": "XOR mechanism demonstration; all four inputs are training data",
+      "seed": 2,
+      "hidden_width": 4,
+      "parameters": 17,
+      "learning_rate": 0.5,
+      "starting_step": 0,
+      "completed_steps": 4000,
+      "starting_loss": 0.6925826938038266,
+      "final_loss": 0.0013003108361623662,
+      "max_gradient_absolute_error_at_start": 9.297463493540548e-11,
+      "probabilities_in_00_01_10_11_order": [
+        0.0014182202494864317,
+        0.9998149205033905,
+        0.9980123067283909,
+        0.0016059575553621047
+      ],
+      "correct_training_cases": 4,
+      "trajectory": [
+        {
+          "step": 0,
+          "loss": 0.6925826938038266
+        },
+        {
+          "step": 500,
+          "loss": 0.016684253403541016
+        },
+        {
+          "step": 1000,
+          "loss": 0.006259061636013442
+        },
+        {
+          "step": 1500,
+          "loss": 0.0038320048561564964
+        },
+        {
+          "step": 2000,
+          "loss": 0.002759072372023287
+        },
+        {
+          "step": 2500,
+          "loss": 0.002155027948903511
+        },
+        {
+          "step": 3000,
+          "loss": 0.0017677987341960504
+        },
+        {
+          "step": 3500,
+          "loss": 0.0014984627365353124
+        },
+        {
+          "step": 4000,
+          "loss": 0.0013003108361623662
+        }
+      ],
+      "generalization_claim": "none; no held-out data in this finite truth-table demonstration"
+    },
+    {
+      "task": "XOR mechanism demonstration; all four inputs are training data",
+      "seed": 3,
+      "hidden_width": 4,
+      "parameters": 17,
+      "learning_rate": 0.5,
+      "starting_step": 0,
+      "completed_steps": 4000,
+      "starting_loss": 0.6968843443898654,
+      "final_loss": 0.0011927998999191492,
+      "max_gradient_absolute_error_at_start": 9.218868810695335e-11,
+      "probabilities_in_00_01_10_11_order": [
+        0.00022586400689376718,
+        0.9986540157900542,
+        0.9986483602601344,
+        0.0018441626310863575
+      ],
+      "correct_training_cases": 4,
+      "trajectory": [
+        {
+          "step": 0,
+          "loss": 0.6968843443898654
+        },
+        {
+          "step": 500,
+          "loss": 0.012586542707909489
+        },
+        {
+          "step": 1000,
+          "loss": 0.005362463083233418
+        },
+        {
+          "step": 1500,
+          "loss": 0.003393779026966438
+        },
+        {
+          "step": 2000,
+          "loss": 0.0024801791455472968
+        },
+        {
+          "step": 2500,
+          "loss": 0.0019535120589255772
+        },
+        {
+          "step": 3000,
+          "loss": 0.0016111289527297947
+        },
+        {
+          "step": 3500,
+          "loss": 0.0013707807206359314
+        },
+        {
+          "step": 4000,
+          "loss": 0.0011927998999191492
+        }
+      ],
+      "generalization_claim": "none; no held-out data in this finite truth-table demonstration"
+    },
+    {
+      "task": "XOR mechanism demonstration; all four inputs are training data",
+      "seed": 4,
+      "hidden_width": 4,
+      "parameters": 17,
+      "learning_rate": 0.5,
+      "starting_step": 0,
+      "completed_steps": 4000,
+      "starting_loss": 0.7042395795837182,
+      "final_loss": 0.0010520604900282565,
+      "max_gradient_absolute_error_at_start": 7.480391306380341e-11,
+      "probabilities_in_00_01_10_11_order": [
+        0.0013542260414486096,
+        0.9997427340726781,
+        0.9985501216113232,
+        0.0011442135085523537
+      ],
+      "correct_training_cases": 4,
+      "trajectory": [
+        {
+          "step": 0,
+          "loss": 0.7042395795837182
+        },
+        {
+          "step": 500,
+          "loss": 0.015288029580449516
+        },
+        {
+          "step": 1000,
+          "loss": 0.005284449408837238
+        },
+        {
+          "step": 1500,
+          "loss": 0.0031705807360819984
+        },
+        {
+          "step": 2000,
+          "loss": 0.0022617574107107554
+        },
+        {
+          "step": 2500,
+          "loss": 0.0017571541679399102
+        },
+        {
+          "step": 3000,
+          "loss": 0.001436397561703041
+        },
+        {
+          "step": 3500,
+          "loss": 0.0012145750957129216
+        },
+        {
+          "step": 4000,
+          "loss": 0.0010520604900282565
+        }
+      ],
+      "generalization_claim": "none; no held-out data in this finite truth-table demonstration"
+    }
+  ],
+  "source_sha256": {
+    "research/neural_networks/from_scratch/network.py": "4bd3fe4f88cc832a3c5c178a42b11472bc5861aa2b8d0d6b1bd35d9ad91450f9",
+    "research/neural_networks/from_scratch/train.py": "9a8996b4c052c5edca43daa45b647997643b7417471d7a73379912c47daef3a5",
+    "pyproject.toml": "ea54f0f6c91e6ead618f5cf7cee1cc59a9e093b51082e20b6bbe034fb5c36062",
+    "uv.lock": "9529e9555a6508474e455c648be394d30407ce897f378664b3e0d96a8719718e"
+  }
+}

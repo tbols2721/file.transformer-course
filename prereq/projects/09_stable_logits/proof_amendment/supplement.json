@@ -1,0 +1,29 @@
+{
+  "status": "proof-only supplement pending targeted independent review",
+  "old_source_sha256": "ef022a78678191b7b1708d4724b60d009f68d8350f24ef3cd10acdb96045bcfa",
+  "new_source_sha256": "2eb75d0f508c2fe55ba9276c8b25af8445e4cf49a1c17c256991115a7535993f",
+  "exact_diff_sha256": "25512b8e5f2fd5423a220e2763abdd90ed59c920a261a72431be3f6e0717d152",
+  "unchanged_artifacts_sha256": {
+    "stable_logits.py": "8bddee9ee8390c24ed376e1d1e31117ceb2f5ab05841dcf440e151b652d05cad",
+    "lab073.js": "626ecaf8e7eeb408ca7f2dd6a7f622c7270c0138339e818f9311ea92f3eeef71",
+    "depth073.js": "0499c70d0c222023f09274ceaa4515e51123ad169dc5de7ae2cbaeb8c4753897",
+    "PROTOCOL.md": "1307372f84afe1206233f048abd6cecfedcdca6b4ab8e34971f10c07ee7881a4",
+    "test_stable_logits.py": "36fd2bf155389ab349acb99f0118a126259fe08a77854ae2a089a6843553ea42",
+    "test_lab073.cjs": "688f5b8bd35fab880ba15a916340d0fd65c840748c1602c96eb02d5c89490c7a",
+    "verify073.py": "3add199ccbd71670e574ee5adf36f7b5d92102574ad891b608c79301de19ade8",
+    "fixtures073.cjs": "de95bba7a637aae09c627fb21a17b0cfdf507406b9e5562cc2bd0cb88abd5eb8",
+    "decimal_fixtures.json": "35b07e8ab4cfd8c926f418cc1396bfa8c1cfc3e4a35213d948021b0cfb82b9ec",
+    "demo.py": "c97418579e87672ef250b8734b664e581dd0307c2b2acd3682398412824e7b4e",
+    "README.md": "1965034282e82808c04202f4b88edf0ae944e08d9744d3dcb1f10386d271621d",
+    "project_example_outputs.json": "b105e2372436cfaa7f8f3518becce1dc3394c7f1ea68842488cdfcfc5727c1f7",
+    "example_outputs.json": "20a7205cfec055b74c349406c3cf10f08f34c7f5caa8ce7df2e58dd63a593a35",
+    "evidence073.json": "545fb36662b712d398cc8cfef6301ed61cb3098a22f067f4325191d30fef9751",
+    "browser073.json": "2ab70ba686dfa980d75d291890f8d35af6ec6f167859cf627587e43e0c81052d",
+    "test_browser073.cjs": "bf3cc61ffde878303ea3349cb6968e803728cbff494594d7917f9ed5a09887ad"
+  },
+  "scope": "Add arbitrary-fixed-K mean-zero path proving no global uniform positive gauge curvature; update solution6 only",
+  "numerical_reruns": false,
+  "old_outcomes_rehashed": false,
+  "historical_numerical_record": "evidence073.json binds the pre-amendment source and unchanged numerical code; its recorded outcomes remain historical",
+  "source_example_bytes_unchanged": true
+}

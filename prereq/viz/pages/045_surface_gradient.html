@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two slopes, one plane, one arrow: the gradient</title>
+<meta name="viz:lesson" content="045">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/045_multivariable_derivatives_and_jacobians.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="3d">
+<meta name="viz:idea" content="On a surface, the slope along x and the slope along y fix a tangent plane, and together they are an arrow that points uphill.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Two slopes, one plane, one arrow: the gradient</h1>
+  <p class="viz-idea">On a surface, the slope along x and the slope along y fix a tangent plane, and together they are an arrow that points uphill.</p>
+  <p class="viz-lesson">Belongs to lesson 045, <i>Multivariable derivatives, gradients and Jacobians</i>, the parts "partial derivatives and the Jacobian" and "the total derivative"
+    (<code>prereq/lessons/05_calculus/045_multivariable_derivatives_and_jacobians.md</code>). Drag the picture to turn it; scroll to move closer.</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><div id="stage3d" class="viz-3d"></div><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "f = lambda x, y: x * x * y + 3 * y\nh = 1e-6\nx, y = 2.0, 1.0\nfx = (f(x + h, y) - f(x - h, y)) / (2 * h)\nfy = (f(x, y + h) - f(x, y - h)) / (2 * h)\nprint(f(x, y), round(fx, 6), round(fy, 6))", "out": "7.0 4.0 7.0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="../lib/viz3d.js"></script>
+<script src="045_surface_gradient.js"></script>
+</body>
+</html>

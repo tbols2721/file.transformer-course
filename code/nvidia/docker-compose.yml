@@ -1,0 +1,52 @@
+# docker-compose.yml -- the same container as run_container.sh, declared once.
+#
+# Chapter 30.6. From the repo root on the Spark:
+#   docker compose -f code/nvidia/docker-compose.yml config          # show the resolved config, run nothing
+#   docker compose -f code/nvidia/docker-compose.yml run --rm tutorial            # bash inside
+#   docker compose -f code/nvidia/docker-compose.yml run --rm tutorial \
+#       python -m pytest code/test_transformer.py -q
+#   docker compose -f code/nvidia/docker-compose.yml up jupyter                   # JupyterLab on 127.0.0.1:8888
+#
+# Paths are relative to this file (code/nvidia/), so ../.. is the repo root.
+
+services:
+  tutorial:
+    # Either use the NGC image directly ...
+    image: ${IMAGE:-nvcr.io/nvidia/pytorch:26.09-py3}
+    # ... or build code/nvidia/Dockerfile on top of it. Compose tags a build with the
+    # `image:` name, so set IMAGE or the result is tagged as NVIDIA's image:
+    #   IMAGE=transformer-tutorial:ngc docker compose -f code/nvidia/docker-compose.yml build
+    build:
+      context: ../..
+      dockerfile: code/nvidia/Dockerfile
+      args:
+        NGC_TAG: ${NGC_TAG:-26.09-py3}
+    # GPU access: Compose's declarative form of `--gpus all`
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ipc: host                      # DataLoader workers need more than Docker's 64 MB /dev/shm
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    volumes:
+      - ../..:/workspace           # the repo, read-write
+      - ${HOME}/.cache/huggingface:/hf_cache
+    working_dir: /workspace
+    environment:
+      HF_HOME: /hf_cache
+      OMP_NUM_THREADS: "8"
+      TOKENIZERS_PARALLELISM: "false"
+    stdin_open: true               # -i
+    tty: true                      # -t
+    command: bash
+
+  jupyter:
+    extends: tutorial
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"   # loopback only; use ssh -L 8888:localhost:8888
+    command: jupyter lab --ip 0.0.0.0 --port 8888 --no-browser --notebook-dir /workspace

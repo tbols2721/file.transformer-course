@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagrange multipliers: slide until the gradients line up</title>
+<meta name="viz:lesson" content="049">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/049_constraints_and_lagrange_multipliers.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Slide along the feasible line until a level curve touches it and the objective gradient lines up with the constraint gradient.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Lagrange multipliers: slide until the gradients line up</h1>
+  <p class="viz-idea">Slide along the feasible line until a level curve touches it and the objective gradient lines up with the constraint gradient.</p>
+  <p class="viz-lesson">Belongs to lesson 049, <i>Constraints and Lagrange multipliers</i>, the part "feasibility changes the meaning of a local extremum"
+    (<code>prereq/lessons/05_calculus/049_constraints_and_lagrange_multipliers.md</code>). The lesson names the constraint h = 0. Both gradient arrows use half their true lengths. The multiplier part returns to this same line example.</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from math import atan2, degrees, hypot\n\ndef f(x, y):\n    return x * x + y * y\n\nfor t in (1.0, 0.5, 0.0, 0.25):\n    x, y = t, 1 - t\n    grad_f, grad_h = (2 * x, 2 * y), (1, 1)\n    lam = sum(a * b for a, b in zip(grad_f, grad_h)) / 2\n    angle = degrees(atan2(abs(grad_f[0] - grad_f[1]), sum(grad_f)))\n    leftover = hypot(*(a - lam * b for a, b in zip(grad_f, grad_h)))\n    print(f\"t {t:.2f}: f {f(x, y):.3f}; angle {angle:.2f}; lambda {lam:.3f}; leftover {leftover:.3f}\")", "out": "t 1.00: f 1.000; angle 45.00; lambda 1.000; leftover 1.414\nt 0.50: f 0.500; angle 0.00; lambda 1.000; leftover 0.000\nt 0.00: f 1.000; angle 45.00; lambda 1.000; leftover 1.414\nt 0.25: f 0.625; angle 26.57; lambda 1.000; leftover 0.707"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="049_lagrange_multiplier.js"></script>
+</body>
+</html>

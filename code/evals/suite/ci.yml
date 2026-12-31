@@ -1,0 +1,31 @@
+# Integration copy: install as .github/workflows/ch62.yml to run on GitHub.
+name: Repository test and eval suite
+'on': [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: ch62-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: .venv/bin/python -m pip install -r code/evals/suite/requirements-ci.txt
+      - run: make -f code/evals/suite/Makefile test eval-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ch62-evidence
+          path: work/chapters/ch62/ci/
+          include-hidden-files: true

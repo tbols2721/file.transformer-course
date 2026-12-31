@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The slope of an accumulated area</title>
+<meta name="viz:lesson" content="044">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/044_fundamental_theorem_and_integration_methods.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A narrow strip under a rate becomes a rise in its accumulated area, so the slope of the total approaches the rate.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>The slope of an accumulated area</h1>
+  <p class="viz-idea">A narrow strip under a rate becomes a rise in its accumulated area, so the slope of the total approaches the rate.</p>
+  <p class="viz-lesson">Belongs to lesson 044, <i>The fundamental theorem and integration methods</i>, the part "Step by step: the accumulation function and its derivative"
+    (<code>prereq/lessons/05_calculus/044_fundamental_theorem_and_integration_methods.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nf = lambda t: math.exp(-t*t)\ndef G(x):\n    width = x / 2000\n    return sum(f((k + 0.5) * width) for k in range(2000)) * width\nx = 0.7\nprint(f\"x={x:.6f} f(x)={f(x):.6f} G(x)={G(x):.6f}\")\nfor h in (0.4, 0.1, 0.01, 0.001):\n    strip = G(x+h)-G(x)\n    print(f\"h={h:.3f} strip={strip:.6f} rectangle={f(x)*h:.6f} secant={strip/h:.6f}\")\nG = lambda x: x*x/2\nprint(f\"triangle: G(3)={G(3):.6f} secant={(G(3.2)-G(3))/0.2:.6f} slope_at_minus_half={-0.5:.6f}\")\nG = lambda x: max(0, x-0.5)\nx, h = 0.5, 0.1\nprint(f\"jump: left={(G(x-h)-G(x))/(-h):.6f} right={(G(x+h)-G(x))/h:.6f}\")", "out": "x=0.700000 f(x)=0.612626 G(x)=0.600686\nh=0.400 strip=0.179376 rectangle=0.245051 secant=0.448439\nh=0.100 strip=0.056984 rectangle=0.061263 secant=0.569842\nh=0.010 strip=0.006083 rectangle=0.006126 secant=0.608338\nh=0.001 strip=0.000612 rectangle=0.000613 secant=0.612198\ntriangle: G(3)=4.500000 secant=3.100000 slope_at_minus_half=-0.500000\njump: left=-0.000000 right=1.000000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="044_fundamental_theorem.js"></script>
+</body>
+</html>

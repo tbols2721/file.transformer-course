@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names, boxes and copies</title>
+<meta name="viz:lesson" content="033">
+<meta name="viz:lesson-path" content="prereq/lessons/04_python/033_collections_mutation_and_copying.md">
+<meta name="viz:unit" content="Python">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Follow references to see why an alias shares a list, a shallow copy shares its rows, and a deep copy rebuilds them.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Names, boxes and copies</h1>
+  <p class="viz-idea">Follow references to see why an alias shares a list, a shallow copy shares its rows, and a deep copy rebuilds them.</p>
+  <p class="viz-lesson">Belongs to lesson 033, <i>Collections, mutation, and copying</i>, the parts "mutation, aliases and copies" and "slices"
+    (<code>prereq/lessons/04_python/033_collections_mutation_and_copying.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import copy\noriginal = [[1], [2]]\nprint(\"original:\", original)\nalias = original\nprint(\"alias is / == original:\", alias is original, alias == original)\nshallow = original.copy()\nprint(\"shallow is / == original:\", shallow is original, shallow == original)\nprint(\"slice shares inner row:\", original[:][0] is original[0])\nshallow[0].append(9)\nprint(\"inner append:\", original, shallow, len(original[0]))\nshallow.append([3])\nprint(\"shallow append:\", original, shallow, shallow == original)\nresult = original.append([4])\nprint(\"original append:\", original, shallow, alias is original, result)\noriginal = [[1], [2]]\nindependent = copy.deepcopy(original)\nprint(\"independent is / == original:\", independent is original, independent == original)\nprint(\"inner shared:\", independent[0] is original[0])\nindependent[0].append(9)\nprint(\"deep append:\", original, independent, len(original[0]), independent == original)", "out": "original: [[1], [2]]\nalias is / == original: True True\nshallow is / == original: False True\nslice shares inner row: True\ninner append: [[1, 9], [2]] [[1, 9], [2]] 2\nshallow append: [[1, 9], [2]] [[1, 9], [2], [3]] False\noriginal append: [[1, 9], [2], [4]] [[1, 9], [2], [3]] True None\nindependent is / == original: False True\ninner shared: False\ndeep append: [[1], [2]] [[1, 9], [2]] 1 False"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="033_names_boxes_and_copies.js"></script>
+</body>
+</html>

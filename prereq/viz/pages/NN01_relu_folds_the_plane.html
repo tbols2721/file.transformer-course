@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReLU moves XOR into a separable plane</title>
+<meta name="viz:lesson" content="NN01">
+<meta name="viz:lesson-path" content="prereq/research/neural_networks/01_neurons_and_representations.md">
+<meta name="viz:unit" content="Neural networks">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="ReLU moves the XOR corners into hidden coordinates where a single output line separates their targets.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>ReLU moves XOR into a separable plane</h1>
+  <p class="viz-idea">ReLU moves the XOR corners into hidden coordinates where a single output line separates their targets.</p>
+  <p class="viz-lesson">Belongs to lesson NN01, <i>Neurons and representations</i>, the part "Step by step: nonlinear intermediate features can change the geometry"
+    (<code>prereq/research/neural_networks/01_neurons_and_representations.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "corners = [(0, 0), (0, 1), (1, 0), (1, 1)]\ntargets = [0, 1, 1, 0]\nW = [(1, -1), (-1, 1)]\nv, c = [1, 1], -0.5\nfor relu, b in [(True, 0), (True, 0.75), (False, 0), (True, 0.25)]:\n    print(\"ReLU, first bias:\", relu, b)\n    correct = 0\n    for x, target in zip(corners, targets):\n        a = [sum(wi*xi for wi, xi in zip(w, x)) for w in W]\n        a[0] += b\n        h = [max(0, value) if relu else value for value in a]\n        score = sum(vi*hi for vi, hi in zip(v, h)) + c\n        label = int(score >= 0)\n        correct += label == target\n        print(x, \"hidden:\", *(f\"{value:.2f}\" for value in h), \"score:\", f\"{score:.2f}\", \"label:\", label)\n    print(\"correct:\", correct, \"/ 4\")", "out": "ReLU, first bias: True 0\n(0, 0) hidden: 0.00 0.00 score: -0.50 label: 0\n(0, 1) hidden: 0.00 1.00 score: 0.50 label: 1\n(1, 0) hidden: 1.00 0.00 score: 0.50 label: 1\n(1, 1) hidden: 0.00 0.00 score: -0.50 label: 0\ncorrect: 4 / 4\nReLU, first bias: True 0.75\n(0, 0) hidden: 0.75 0.00 score: 0.25 label: 1\n(0, 1) hidden: 0.00 1.00 score: 0.50 label: 1\n(1, 0) hidden: 1.75 0.00 score: 1.25 label: 1\n(1, 1) hidden: 0.75 0.00 score: 0.25 label: 1\ncorrect: 2 / 4\nReLU, first bias: False 0\n(0, 0) hidden: 0.00 0.00 score: -0.50 label: 0\n(0, 1) hidden: -1.00 1.00 score: -0.50 label: 0\n(1, 0) hidden: 1.00 -1.00 score: -0.50 label: 0\n(1, 1) hidden: 0.00 0.00 score: -0.50 label: 0\ncorrect: 2 / 4\nReLU, first bias: True 0.25\n(0, 0) hidden: 0.25 0.00 score: -0.25 label: 0\n(0, 1) hidden: 0.00 1.00 score: 0.50 label: 1\n(1, 0) hidden: 1.25 0.00 score: 0.75 label: 1\n(1, 1) hidden: 0.25 0.00 score: -0.25 label: 0\ncorrect: 4 / 4"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="NN01_relu_folds_the_plane.js"></script>
+</body>
+</html>

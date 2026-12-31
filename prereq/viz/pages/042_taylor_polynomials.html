@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Taylor polynomial one term at a time</title>
+<meta name="viz:lesson" content="042">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/042_mean_value_and_taylor_theorems.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Match derivatives at the centre one term at a time, and test where a Taylor polynomial stops being a useful approximation.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Build a Taylor polynomial one term at a time</h1>
+  <p class="viz-idea">Match derivatives at the centre one term at a time, and test where a Taylor polynomial stops being a useful approximation.</p>
+  <p class="viz-lesson">Belongs to lesson 042, <i>Mean value and Taylor theorems</i>, the part "Step by step: building a Taylor polynomial term by term"
+    (<code>prereq/lessons/05_calculus/042_mean_value_and_taylor_theorems.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nfrom fractions import Fraction as F\nx = F(1, 2)\nfor n in range(6):\n    total = sum(x**k / math.factorial(k) for k in range(n + 1))\n    print(f\"exp n={n}: T={float(total):.6f} error={abs(math.exp(float(x))-float(total)):.6f}\")\nfor x in (0.5, 2.0):\n    for n in (1, 2, 4, 8, 12):\n        total = sum((-1)**(k+1) * x**k / k for k in range(1, n+1))\n        print(f\"log x={x:.1f} n={n}: T={total:.6f} error={abs(math.log1p(x)-total):.6f}\")\nprint(\"predictions:\", 1 + 0.1 + 0.1**2/2, 2 - 2**2/2)", "out": "exp n=0: T=1.000000 error=0.648721\nexp n=1: T=1.500000 error=0.148721\nexp n=2: T=1.625000 error=0.023721\nexp n=3: T=1.645833 error=0.002888\nexp n=4: T=1.648438 error=0.000284\nexp n=5: T=1.648698 error=0.000023\nlog x=0.5 n=1: T=0.500000 error=0.094535\nlog x=0.5 n=2: T=0.375000 error=0.030465\nlog x=0.5 n=4: T=0.401042 error=0.004423\nlog x=0.5 n=8: T=0.405315 error=0.000150\nlog x=0.5 n=12: T=0.405459 error=0.000006\nlog x=2.0 n=1: T=2.000000 error=0.901388\nlog x=2.0 n=2: T=0.000000 error=1.098612\nlog x=2.0 n=4: T=-1.333333 error=2.431946\nlog x=2.0 n=8: T=-19.314286 error=20.412898\nlog x=2.0 n=12: T=-219.976912 error=221.075524\npredictions: 1.105 0.0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="042_taylor_polynomials.js"></script>
+</body>
+</html>

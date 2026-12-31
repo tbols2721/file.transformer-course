@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The boundary moves while the network trains</title>
+<meta name="viz:lesson" content="NN03">
+<meta name="viz:lesson-path" content="prereq/research/neural_networks/03_building_testing_and_training.md">
+<meta name="viz:unit" content="Neural networks">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Replay a seeded XOR training run and connect each moving decision boundary to the loss at that update.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>The boundary moves while the network trains</h1>
+  <p class="viz-idea">Replay a seeded XOR training run and connect each moving decision boundary to the loss at that update.</p>
+  <p class="viz-lesson">Belongs to lesson NN03, <i>Building, testing and training</i>, the part "initialization is part of the experiment&quot; and &quot;run the experiment and read its record"
+    (<code>prereq/research/neural_networks/03_building_testing_and_training.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\ndef train(seed):\n    a = seed\n    def rng():\n        nonlocal a\n        a = (a + 0x6D2B79F5) & 0xffffffff; t = ((a ^ (a >> 15)) * (a | 1)) & 0xffffffff\n        t ^= (t + (((t ^ (t >> 7)) * (t | 61)) & 0xffffffff)) & 0xffffffff\n        return ((t ^ (t >> 14)) & 0xffffffff) / 4294967296\n    p = [(2*rng()-1)/math.sqrt(2) for _ in range(8)] + [0.0]*4 + [(2*rng()-1)/2 for _ in range(4)] + [0.0]\n    for step in range(4001):\n        g, loss, probabilities = [0.0]*17, 0.0, []\n        for x, y, target in ((0,0,0), (0,1,1), (1,0,1), (1,1,0)):\n            h = [math.tanh(p[8+j] + p[2*j]*x + p[2*j+1]*y) for j in range(4)]\n            z = p[16] + sum(p[12+j]*h[j] for j in range(4))\n            q = 1/(1+math.exp(-z)); probabilities.append(q); delta = (q-target)/4\n            loss += (max(z,0)-z*target+math.log1p(math.exp(-abs(z))))/4\n            g[16] += delta\n            for j in range(4):\n                dh = delta*p[12+j]*(1-h[j]**2)\n                g[12+j] += delta*h[j]; g[8+j] += dh; g[2*j] += dh*x; g[2*j+1] += dh*y\n        if step in (0,4000):\n            print(seed, step, f\"{loss:.6f}\", \" \".join(f\"{q:.6f}\" for q in probabilities))\n        if step < 4000: p = [v-0.5*d for v,d in zip(p,g)]\nfor seed in (0,1): train(seed)\nprint(\"zero loss:\", f\"{math.log(2):.6f}\", \"parameters:\", 2*4+4+4+1)", "out": "0 0 0.695617 0.500000 0.472422 0.482635 0.457162\n0 4000 0.000945 0.001027 0.999129 0.999344 0.001221\n1 0 0.699426 0.500000 0.586090 0.494573 0.579459\n1 4000 0.000717 0.000259 0.999209 0.999186 0.001004\nzero loss: 0.693147 parameters: 17"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="NN03_boundary_moves_while_training.js"></script>
+</body>
+</html>

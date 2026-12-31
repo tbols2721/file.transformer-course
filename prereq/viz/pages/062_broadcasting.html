@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broadcasting reuses a column and a row</title>
+<meta name="viz:lesson" content="062">
+<meta name="viz:lesson-path" content="prereq/lessons/07_scientific_python/062_broadcasting_reductions_and_matrix_derivatives.md">
+<meta name="viz:unit" content="Scientific Python">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Align shapes from the right, reuse values along singleton axes, and add each matching pair of entries.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Broadcasting reuses a column and a row</h1>
+  <p class="viz-idea">Align shapes from the right, reuse values along singleton axes, and add each matching pair of entries.</p>
+  <p class="viz-lesson">Belongs to lesson 062, <i>Broadcasting reductions and matrix derivatives</i>, the part "Step by step: the broadcasting rule as an algorithm, applied to ten shape pairs"
+    (<code>prereq/lessons/07_scientific_python/062_broadcasting_reductions_and_matrix_derivatives.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "a = [[10], [20], [30]]\nb = [[1, 2, 3, 4]]\nby_loops = [[a[i][0] + b[0][j] for j in range(4)] for i in range(3)]\nprint(\"total:\", by_loops)\nprint(\"shape:\", (len(by_loops), len(by_loops[0])))\nprint(\"total[1, 2]:\", by_loops[1][2])\ndef broadcast_shape(a, b):\n    result = []\n    size = max(len(a), len(b))\n    for x, y in zip((1,) * (size-len(a)) + a, (1,) * (size-len(b)) + b):\n        if x != y and x != 1 and y != 1:\n            raise ValueError(\"incompatible shapes\")\n        result.append(y if x == 1 else x)\n    return tuple(result)\nfor a_shape, b_shape in [((3, 1), (1, 4)), ((3, 1), (4,)), ((3,), (4,))]:\n    try:\n        print(a_shape, \"+\", b_shape, \"->\", broadcast_shape(a_shape, b_shape))\n    except ValueError as error:\n        print(a_shape, \"+\", b_shape, \"-> ValueError:\", error)", "out": "total: [[11, 12, 13, 14], [21, 22, 23, 24], [31, 32, 33, 34]]\nshape: (3, 4)\ntotal[1, 2]: 23\n(3, 1) + (1, 4) -> (3, 4)\n(3, 1) + (4,) -> (3, 4)\n(3,) + (4,) -> ValueError: incompatible shapes"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="062_broadcasting.js"></script>
+</body>
+</html>

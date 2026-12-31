@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed numbers as positions and moves</title>
+<meta name="viz:lesson" content="003">
+<meta name="viz:lesson-path" content="prereq/lessons/01_foundations/003_signed_numbers_and_order.md">
+<meta name="viz:unit" content="Foundations">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A position has a sign and a distance from zero; addition moves it and taking its inverse reflects it.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Signed numbers as positions and moves</h1>
+  <p class="viz-idea">A position has a sign and a distance from zero; addition moves it and taking its inverse reflects it.</p>
+  <p class="viz-lesson">Belongs to lesson 003, <i>Signed numbers and operation order</i>, the parts "the number line, the additive inverse, and two different orders", "adding signed numbers, and subtraction as adding the inverse" and "why the sign rules for products are forced"
+    (<code>prereq/lessons/01_foundations/003_signed_numbers_and_order.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "print(\"order:\", -7 < -2, \"distances:\", abs(-7), abs(-2))\nprint(\"inverse:\", -3, \"sum:\", 3 + (-3), \"twice:\", -(-3))\nstart, move = 3, -5\nprint(\"walk:\", start + move)\nprint(\"add or subtract:\", 4 + (-3), 4 - (-3))\nfor second in [3, 2, 1, 0, -1, -2, -3]:\n    this_product = -2 * second\n    next_product = -2 * (second - 1)\n    print(second, this_product, next_product - this_product)\nprint(\"predict:\", -8 + 3, (-2) * (-3))\nprint(\"distribute:\", (-2) * (3 + (-3)), -6 + 6)", "out": "order: True distances: 7 2\ninverse: -3 sum: 0 twice: 3\nwalk: -2\nadd or subtract: 1 7\n3 -6 2\n2 -4 2\n1 -2 2\n0 0 2\n-1 2 2\n-2 4 2\n-3 6 2\npredict: -5 6\ndistribute: 0 0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="003_signed_numbers_on_the_line.js"></script>
+</body>
+</html>

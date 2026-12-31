@@ -1,0 +1,439 @@
+# Remaining classical machine-learning course and first study plan
+
+Planning snapshot: 2026-10-04, Linux `example-gpu-host`, workspace
+`/home/learner/file.oai`. **Staged plan only: no lessons, project code,
+principal experiments, or textbook publication are delivered by this file.**
+The parent coordinates acceptance and publication after independent review.
+
+The [course map](../../COURSE_MAP.md) requires a classical ML course covering
+tasks, features and labels, splits/leakage, baselines, regression, logistic
+classification, neighbors, naive Bayes, trees/ensembles, clustering, dimensionality
+reduction, kernels, metrics, calibration, selection, shift, imbalance and
+subgroup measurements. Its project must establish a transparent baseline
+before a neural model and report provenance, uncertainty, failure slices and
+decision costs. This plan preserves every obligation. Classical ML will have
+its own future `research/machine_learning/` area; it supplements the mathematics
+and neural-network courses rather than replacing either.
+
+## Accepted dependencies and unfinished mathematics
+
+Read the original lessons before mechanism labs. The following are available
+dependencies, not evidence that the new ML lessons have been written:
+
+| Dependency | Use in this course | Scope retained |
+| --- | --- | --- |
+| Algebra 011–015, geometry 016, counting 019 | Affine models, squared objectives, scales, finite candidate enumeration | Teach notation and feature/parameter distinctions again in context |
+| Linear algebra 021–029, especially [027 least squares](../../lessons/03_linear_algebra/027_orthogonality_least_squares_and_qr.md) | Design matrices, projections, identifiability, ridge/PCA geometry | Exact rank, numerical rank policy and prediction error are different |
+| Python 031–036 and scientific Python 059–064 | Pure functions, data contracts, owned arrays, validated pipelines | A NumPy call does not supply an algorithmic proof or dataset guarantee |
+| Calculus 039–047 and [048 convex descent](../../lessons/05_calculus/048_convexity_smoothness_and_gradient_descent.md) | Derivatives, Hessians and optimization under stated assumptions | Convexity alone does not guarantee a minimizer or a successful finite step |
+| Probability 051–055 and [058 concentration](../../lessons/06_probability/058_concentration_and_laws_of_large_numbers.md) | Finite population laws, conditioning, mean/variance, independent bounded test losses | Broader continuous conditioning/inference and adaptive reuse remain unfinished |
+| [067 numerical QR](../../lessons/08_deeper_linear_algebra/067_numerical_orthogonality_householder_qr_and_least_squares.md), [accepted project 06](../../projects/06_numerical_qr/README.md) | Reuse the accepted Householder least-squares solver, with hand regression and rejection fixtures | Its `rank_rtol` diagonal test is a heuristic; it is not a certified rank oracle or SVD criterion |
+| [NN07 protocol](../../research/neural_networks/generalization/PROTOCOL.md) | Train-only fitting, completed-candidate validation selection, sealed delayed one-use test, honest conditional bounds | Reuse the workflow contract, not its model, seeds, data, or reported outcomes |
+
+Mathematics ownership reserves **072 finite entropy/cross-entropy/KL**,
+**073 stable log-sum-exp/softmax/log-loss**, and **074 finite-class ERM/PAC**
+after its 070/071 work. They are **undelivered dependencies at this snapshot**.
+Do not publish logistic loss/support claims or finite-class uniform/PAC claims
+as already covered by those numbers. NN02's scoped binary loss derivation can
+motivate later reading; it does not discharge the reserved mathematical course.
+
+A finite regression risk decomposition can be proved locally now from
+051–055. A fresh held-out bound for one sealed predictor can use 058 without
+claiming uniform convergence for all possible regression coefficients.
+Gaussian generative Bayes, prior/posterior inference, likelihood asymptotics,
+general confidence intervals and causal/statistical fairness conclusions wait
+for the relevant unfinished probability/statistics lanes. Finite categorical
+naive Bayes can instead be derived directly from a stipulated finite joint model.
+Full SVM dual/KKT teaching waits for the mathematics owner's nonsmooth
+optimization and inequality-constraint prerequisites. General numerical SVD
+and rank-revealing algorithm guarantees likewise remain mathematics work.
+Reserved **070 numerical SVD with project07**, **071 general numerical PCA**,
+and **project08 `projects/08_numerical_pca/`** are pending gates for ML17.
+Dependency amendment, 2026-10-04: the 071 author owns project08 after the 071
+freeze and accepted project07 API. General runnable ML17 PCA waits for 070/071
+teaching, **both project07 and project08 numerical/API acceptance**, and the
+declared sampling conditions for any statistical interpretation. The 071 source
+finite two-dimensional lab alone does not discharge general runnable PCA.
+This reservation is not delivery or numerical acceptance. The hand PCA geometry
+already taught in 029 remains available in the meantime.
+
+## Future file structure and lesson contract
+
+The proposed canonical area is `research/machine_learning/`, with:
+
+- `README.md` and `COURSE_MAP.md`: a prerequisite route, source-preserving
+  textbook entry and delivered/planned distinctions after acceptance.
+- `lessons/ml01_supervised_tasks_risk_and_splits.md` through the proposed
+  lesson paths below: course prose, mathematical derivations, worked examples,
+  notation/spoken language, Python translations, exercises, full worked
+  solutions and checkpoints. ML labels are local proposals, not reservations
+  in the numbered mathematics course.
+- `labs/ml01_risk_and_splits.js`, one topic-specific companion per lesson,
+  and corresponding `tests/test_ml01_risk_and_splits.cjs` etc. Native controls
+  must change a real calculation or failure condition, include prediction
+  prompts and reset, show working and limits, and work in the actual browser.
+- `code/`: independently usable numerical/pipeline components and tests,
+  with no changes to accepted QR or NN experiments.
+- `projects/<project-name>/`: `README.md`, `PROTOCOL.md`, executable source,
+  tests, `REPORT.md`, source-hashed `results.json`, and independent review
+  receipts after actual execution. Separate exploratory records from a frozen
+  principal experiment; never overwrite evidence merely to obtain a match.
+- `assessments/`: cumulative problems with complete solutions, including
+  assumptions, hand calculations, proof/counterexample, implementation,
+  numerical failure, split leakage and a transfer question.
+
+Every lesson defines inputs, targets, parameters, predictions, loss, population,
+sample and training roles before using them. Supply at least two substantial
+worked examples and a boundary/counterexample; each exercise has a worked
+solution, not an answer-only key. Larger topics may become multiple lessons
+when their complete derivations do not fit a readable chapter. All source text
+stays accessible in the textbook. Companions appear after prerequisites,
+derivations and worked examples, before original Exercises. Link concept
+prerequisites, code, project protocol, execution report and raw evidence.
+Browser arithmetic is an illustration, never execution of frozen Python results.
+
+## Lesson and project roadmap
+
+All paths and projects in this table are **proposed and undelivered**. Numerical
+proofs belong to their mathematics sources; application-specific finite arguments
+must be derived in the ML lesson rather than silently borrowed from a library.
+
+| Order and future lesson path | Derivations and worked calculations | Native mechanism lab and required tests | Dependencies and project |
+| --- | --- | --- | --- |
+| ML01 `lessons/ml01_supervised_tasks_risk_and_splits.md` | Task/estimand, input/target law, empirical versus population loss; finite squared-risk decomposition; constant baseline; fitting/selection/test roles; draw identities versus repeated values | Move finite probability masses and predictor values, recompute conditional means/noise/excess risk; enforce zero-mass convention; show how train-only fitting and test reuse differ | 013, 051–055, 058; first project below |
+| ML02 `lessons/ml02_linear_regression_with_qr.md` | Intercept/design shapes, normal-equation stationarity, residual orthogonality, unique full-column-rank fit; hand coefficients `[7/6,1/2]`; extrapolation and conditioning | Move three observations, inspect fit/residuals/projection and duplicate-column rejection; distinguish a rank threshold from a mathematical theorem | 021–027, 063–064, 067; accepted QR adapter plus first study |
+| ML03 `lessons/ml03_features_and_owned_preprocessing.md` | Train-only centering/scaling, missingness indicators, categorical vocabulary/unknown values, interactions and polynomial features; effect of units and intercept | Fit a scaler on train only versus labeled leaking comparison; show changed distances/coefficients and out-of-vocabulary handling | ML01–02, 031–036, 061–064; `projects/02_feature_pipeline/` |
+| ML04 `lessons/ml04_regularized_regression_and_capacity.md` | Ridge objective and derivative, unpenalized intercept, augmented least squares, bias/variance statements with explicit sampling assumptions; fixed feature degree/ridge candidates | Vary penalty and feature degree; inspect train/validation residuals and conditioning; no promise that shrinkage improves every risk | ML02–03, 028, 045–048; `projects/03_regularized_regression/` |
+| ML05 `lessons/ml05_logistic_scores_losses_and_decisions.md` | Bernoulli model, sigmoid/logit, stable BCE, empirical mean loss, cost-derived threshold versus 0.5; distinguish probability interpretation and calibration | Predict loss/gradient at extreme logits, move threshold and asymmetric costs, retain true support/infinite probability-space cases instead of clipping them away | ML01/03, calculus, **072/073 acceptance required**; `projects/04_logistic_baseline/` |
+| ML06 `lessons/ml06_fitting_logistic_models_and_failure.md` | Gradient/Hessian, convexity and regularization; linear separability may give an unattained infimum and divergent coefficients; stopping criteria are algorithm choices | Complete same-old-state update, gradient audit, stable loss curves, separable versus conflicting labels; report finite parameter state and rate failures | ML05, 047–048; same logistic project with frozen budgets |
+| ML07 `lessons/ml07_distances_and_nearest_neighbors.md` | Euclidean/weighted distances, train scaling, k-neighbor vote/mean, deterministic tie rule and duplicate inputs; local predictions and cost | Change k/scale and query point; display actual neighbors/distances/votes and changed boundary; ties/zero distance/empty training rejected or declared | ML01/03, 016, 021–022; `projects/05_neighbors_and_categorical_bayes/` |
+| ML08 `lessons/ml08_finite_categorical_naive_bayes.md` | Bayes on finite categories, conditional-independence model, train counts, declared additive smoothing, log-score products and normalization; impossible/unknown events | Change class/category counts and smoothing; inspect unnormalized contributions and a dependent-feature counterexample | ML01/03, 052–054; **072/073 for complete log/support treatment**; same project; Gaussian Bayes and priors later |
+| ML09 `lessons/ml09_decision_trees_and_partition_losses.md` | Threshold/category splits, empirical leaf means/proportions, squared/Gini reduction, depth/min-leaf choices, deterministic split ties and pruning role | Move a candidate split, display every child membership/count/loss; expose an empty leaf and training-perfect but validation-poor partition | ML01/03, finite sums/probability; `projects/06_trees_and_ensembles/`; entropy criterion only after072 |
+| ML10 `lessons/ml10_bagging_random_forests_and_boosting.md` | Bootstrap/bagging aggregation, feature subsampling, residual fitting for squared boosting, distinction between independent data and correlated models; budgets/state | Inspect one bootstrap's repeated IDs, forest votes and one boosting residual update; separate averaging from gradient fitting | ML09, 054–055; same project; OOB measurements have their own dependence/selection scope |
+| ML11 `lessons/ml11_metrics_costs_imbalance_and_subgroups.md` | Confusion counts, accuracy/precision/recall/specificity, balanced rates, ROC/PR denominators and cost; group selection rates, TPR/FPR equality and calibration as competing observational fairness criteria; undefined denominators and prevalence dependence | Change threshold, prevalence, costs and subgroup composition; print confusion counts before rates; compare finite group criteria, retaining explicitly undefined zero-denominator rates | ML01/05, 005, 052–055; `projects/07_decision_costs_and_calibration/` |
+| ML12 `lessons/ml12_calibration_and_probability_audits.md` | Reliability bins, Brier score, proper-score finite derivations, distinction between calibration and discrimination; train/calibration/test custody; Platt/isotonic method scope | Hold ranking fixed while changing probabilities, inspect bin counts and squared score; fit calibration only on its designated split | ML05/11, 072/073; same project; finite isotonic algorithm proof required before claiming it solves the stated objective |
+| ML13 `lessons/ml13_validation_cross_validation_and_selection.md` | Candidate identity, fit-per-fold preprocessing, validation selection, nested CV, fixed refit policy and untouched test; finite-class theorem versus held-out fixed-predictor bound | Show every row's fold role, fitted scaler state, selected candidate/tie rule and test gate; detect preprocessing outside folds | ML01/03/11, 058; **074 for finite-class ERM/PAC theorem**; `projects/08_selection_and_pipeline_recovery/` |
+| ML14 `lessons/ml14_shift_missingness_and_error_slices.md` | Explicit train/test law, covariate/label/concept shift distinctions, overlap/support, missingness and observed error slices; changed prevalence/selection/TPR/FPR/calibration can change observational fairness comparisons without identifying a causal effect | Move mass between finite groups, hold conditional labels fixed or change them, inspect which subgroup criteria and risks transfer; unsupported importance weights fail | ML01/11/13, 052–055; `projects/09_shift_and_subgroup_audits/`; causal/identification claims wait for statistics |
+| ML15 `lessons/ml15_clustering_and_kmeans_objectives.md` | Labels are absent, within-cluster squared objective, assignment/centroid coordinate minimization, initialization/local minima, empty-cluster policy, scale and evaluation limits | Assign points, move centroids and calculate objective before/after one update; show two initializations reaching different partitions | 013, 021–022, 054–055; `projects/10_clustering/` |
+| ML16 `lessons/ml16_mixture_models_and_latent_assignments.md` | Finite categorical mixture, Bayes responsibilities, complete/incomplete likelihood, an explicitly proved finite EM lower-bound route; identifiability and initialization | Compare hard assignment with fractional responsibility, inspect normalized weights and one EM step; log/support failures explicit | ML08/15, 072/073 and local proof review; same clustering project; Gaussian mixtures await Gaussian/inference prerequisites |
+| ML17 `lessons/ml17_pca_as_a_learned_representation.md` | Train centering, covariance, variance maximization/reconstruction minimization, eigen/SVD geometry, sign/subspace ambiguity, dimensionality chosen on validation | Project hand points, move retained dimension, inspect reconstruction/residual variance; ensure test data never fit the center/basis | 028–029, 047, 063–067, ML03/13; `projects/11_pca_and_downstream_prediction/`; **pending070/project07,071 and `projects/08_numerical_pca/` teaching/numerical/API gates plus stated sampling conditions;071 finite2D lab alone is insufficient** |
+| ML18 `lessons/ml18_kernel_features_and_kernel_ridge.md` | Finite feature-map Gram matrix PSD, valid versus arbitrary similarity, feature-space solution versus canonical kernel-system equivalence with stated dimensions, normalization and λ>0/invertibility; equivalent representations and λ=0 separately, inference costs | Build an explicit two-feature Gram matrix, vary positive regularization, compare feature/kernel predictions; reject malformed/unsupported kernels | ML04/07, 023–028; `projects/12_kernel_methods/`; general RKHS/representer-theorem claims wait for function-space/proof prerequisites |
+| ML19 `lessons/ml19_margins_hinge_loss_and_support_vectors.md` | Geometric/functional margins, hinge objective and subgradients, constrained optimum, KKT/dual support-vector conditions and kernelization | Move a separating plane, inspect margin violations/support multipliers and feasibility; nonseparable cases/solver tolerances visible | ML18, **math nonsmooth convex/KKT prerequisites not yet delivered**; same kernel project; no uncited optimizer black box as proof |
+| ML20 `lessons/ml20_model_error_analysis_and_interpretation.md` | Residual slices, influence of feature scale, correlated features, permutation/perturbation comparisons, model-specific interpretation; association is not intervention | Change one feature under a stipulated joint law, compare conditional versus arbitrary permutation, display off-support queries | ML11–14, 052–055; `projects/13_interpretation_and_failures/` |
+| ML21 `lessons/ml21_documented_datasets_and_reproducible_pipelines.md` | Source/license/version/schema, target availability at decision time, duplicate/group/time splits, exclusion logs, fitting ownership, serialized model/preprocessor versions | Trace an individual row through custody, exclusion and split; detect group/time leakage and changed vocabulary/model pairing | ML03/13/14, Python validation; first documented real-data pipeline follows data-owner review |
+| ML22 `lessons/ml22_transparent_baselines_before_neural_models.md` | Match task, splits, data access, metric/cost, selection and disclosed budgets; compare constant/simple classical model before adding a neural baseline | Inspect which factors a comparison holds fixed and which compute/capacity differ; test remains sealed through selection | ML01–21 as needed, accepted NN07; `projects/14_classical_ml_capstone/`, described below |
+| ML23 `lessons/ml23_learning_theory_scope_and_model_selection.md` | Approximation/estimation/optimization terms only under defined hypotheses; fixed finite ERM and union bounds; continuous linear class is not finite | Compare one fixed predictor, a predeclared finite grid and a growing/continuous class; show exactly where a claimed union bound loses its premise | 074 acceptance, ML13; broader VC/Rademacher/stability proof routes remain math learning-theory work |
+
+Follow-up branches remain explicit: Gaussian/discriminant generative classifiers
+after supplied Gaussian laws and estimation; richer sparse/nonsmooth regression
+after proximal/subgradient mathematics; robust regression/outliers with a
+declared contamination model; anomaly-detection interpretation after unsupervised
+objectives; broader inferential comparison and dependent/time-series evaluation
+after the required statistics. They deepen the course rather than bypass its
+prerequisites. They are not existing delivered lessons or principal protocols.
+
+For ML18's finite feature matrix Φ and K=ΦΦᵀ, choose and document an objective
+normalization. With `||Φw−y||²+λ||w||²`, λ>0 makes `ΦᵀΦ+λI` and `K+λI`
+positive definite: the primal weight w* is unique and the **canonical**
+kernel-system coefficient `α*=(K+λI)⁻¹y` is unique. Derive `w*=Φᵀα*` by
+`(ΦᵀΦ+λI)Φᵀα*=Φᵀ(K+λI)α*=Φᵀy`, rather than assuming an arbitrary
+similarity matrix is PSD. This is not uniqueness of every coefficient
+representation of that predictor. When K is singular, adding any u in ker(K)
+leaves Φᵀα and predictions unchanged because ker(K)=ker(Φᵀ). For the hand
+example `Φ=[[1],[1]], y=[1,2], λ=1`, canonical α*=`[0,1]` and w*=1,
+but `α*+t[1,−1]` represents the same w/predictions for every real t.
+The representer-coordinate objective `||Kα−y||²+λ αᵀKα` also stays unchanged
+along these null directions (value 2 in the example). Distinguish it from an
+actual optimization dual objective: no claim of a unique optimization-dual
+variable is made until that objective and its strict concavity are derived.
+Uniqueness of a coefficient representation requires the relevant injectivity
+assumption; λ>0 alone does not supply it. Mean-loss normalization instead changes the corresponding
+regularization scaling and must not be mixed into this identity silently.
+For λ=0, state the separate rank/invertibility conditions; otherwise solution
+coefficients can be nonunique and any minimum-norm selection needs its own
+declared algorithm contract. Intercept/centering policy is explicit. This
+finite-dimensional argument is not a general RKHS or representer theorem:
+those claims wait for supplied function-space existence and proof prerequisites.
+Lesson 049 concerns its taught equality-constraint scope, not general KKT or
+kernel dual theory.
+
+ML11/14 must teach finite observational fairness quantities directly, not only
+warn about their limits. For each declared group print its counts, selection
+rate `(TP+FP)/N`, TPR=`TP/(TP+FN)`, FPR=`FP/(FP+TN)`, prevalence and
+score-bin calibration; state every denominator and sampling role. Compare
+equal selection rates (demographic parity), equal TPR/FPR (equalized odds),
+equal TPR alone (equal opportunity), and within-group calibration as distinct
+criteria, not synonyms for a universal fairness guarantee. A worked pair of
+100-row group tables with perfect classification and prevalences 0.2 and 0.8
+has equal TPR 1/FPR 0 and calibrated binary scores, but selection rates 0.2/0.8.
+More generally a finite joint-law calculation gives
+`selection_g=prevalence_g*TPR_g+(1−prevalence_g)*FPR_g` **when both
+conditional rates are defined**. At prevalence0 or1, use the underlying
+counts/joint masses instead of multiplying zero by an undefined TPR/FPR. Derive how equal
+TPR/FPR can coexist with differing selection when prevalences differ.
+Show also that aggregate calibration need not give within-group calibration.
+These are algebraic/descriptive comparisons under stated group and label
+definitions. Choosing a criterion requires an explicit task/decision rationale;
+neither a measured gap nor satisfying one criterion proves causal inequity,
+normative fairness, or fairness under a shifted future population. Missing
+groups or absent positive/negative labels leave the corresponding rates
+undefined; group uncertainty/multiplicity needs a separate reviewed contract.
+
+## The first module: finite supervised risk, splits and QR regression
+
+Develop ML01 and ML02 together, with ML01 read first. Proposed project path:
+`research/machine_learning/projects/01_finite_regression/`. Its tutorial derives
+the task and risk before computing coefficients. It must not depend on the
+undelivered entropy/log-loss/PAC reservations or replace them.
+
+### Mathematical contract and zero-mass convention
+
+For a stipulated finite joint law p(x,y), let q(x)=Σ_y p(x,y). At q(x)>0,
+define μ(x)=Σ_y y p(x,y)/q(x) and
+v(x)=Σ_y (y−μ(x))² p(x,y)/q(x). For a finite-valued predictor g,
+
+`R(g)=Σ_(x,y) p(x,y)(g(x)−y)²
+     =Σ_x q(x)v(x)+Σ_x q(x)(g(x)−μ(x))²`.
+
+Prove this by expanding `g−y=(g−μ)+(μ−y)` and showing that the finite
+conditional cross term vanishes. At **q(x)=0**, all joint masses for that x
+are zero. Do not divide by zero or pretend a unique conditional law exists.
+For stored displays choose μ(x)=0 and v(x)=0, mark both as **arbitrary
+zero-mass conventions**, and exclude that x from conditional calculations.
+Its contribution to both sides is zero. Never evaluate `0 × undefined` or
+use that convention as a prediction guarantee for future shifted mass.
+
+For a model family G, the noise term is unavoidable under squared loss; the
+best-in-class approximation term is `inf_(g∈G) Σ_x q(x)(g(x)−μ(x))²`.
+An infimum is not automatically attained. A fitted predictor's remaining
+excess risk is not a uniquely separated estimation/optimization error without
+further definitions and assumptions. This finite identity does not establish
+continuous conditional expectation, arbitrary inference, or finite-class PAC
+for the unlimited family of linear coefficients.
+
+### Draft protocol to review before implementation or principal execution
+
+The choices below are a concrete protocol proposal. The parent and independent
+reviewer must accept its mathematics, implementations and gates before any
+principal study. Numerical development may use only the declared hand fixtures
+and separately labeled unit/control cases; principal sample streams and saved
+study results are not to be generated merely to tune the protocol.
+
+**Hand oracles before data fitting.** Use the accepted QR fixture
+`A=[[1,0],[1,1],[1,2]], y=[1,2,2]`, with columns `[intercept,x]`.
+Derive θ=`[7/6,1/2]`, fitted values `[7/6,5/3,13/6]`, observed-minus-fitted
+residual `[-1/6,1/3,-1/6]`, SSE=`1/6`, MSE=`1/18`, and `Aᵀr=0` by exact
+fractions. The constant training-mean fit is `5/3`, with SSE=`2/3` and
+MSE=`2/9`. These are teaching/audit fixtures, not train/validation/test samples
+or performance evidence for a population. Compare QR coefficients/residual/SSE
+to these values with absolute allowance `1e-14`, and normalized stationarity
+to `1e-13`, retaining actual float outputs and discrepancy records. A separate
+NumPy least-squares comparison adds implementation evidence, not an exact oracle.
+
+Use an exact finite-law fixture with X support `{0,1,2}` uniformly distributed,
+independent noise E in `{-1,+1}` with probability one half, and
+Y=`1+X+E`. Six positive joint masses are `1/6`, labels lie in `[0,4]`,
+μ(x)=`1+x`, v(x)=1. Thus the oracle raw squared risk is 1; the fixed constant
+g=2 has raw risk `5/3`. Append an explicitly zero-mass x=3 display row and
+verify the convention above. A population-risk routine must validate nonnegative
+finite masses summing to one under an explicitly stated allowance or exact
+rational contract. It must reject nonfinite prediction/loss accumulations.
+
+**Principal task and provenance.** Sample from that same six-point synthetic
+law under a mathematical iid-with-replacement model. Data generation uses
+separate deterministic `random.Random` streams; a PRNG replay is not proof of
+ideal statistical independence. There is no downloaded dataset, license claim,
+real-world population claim or hidden empirical noise source. Preserve generator
+definition, complete row records, IDs, role, runtime and hashes. The finite law
+is intentionally transparent so exact selected-model risk can be enumerated
+later as an audit; it must not supply model parameters or choose a winner.
+
+**Partitions and preprocessing.** Propose 60 training draws with seed 77101,
+60 validation draws with seed 77202 and 738 delayed test draws with seed 77303.
+IDs are `role:draw-index`, disjoint across roles; repeated (x,y) values are
+expected independent draws, not automatically leakage or grounds for deletion.
+No centering, scaling, feature search, outlier filtering or deduplication occurs
+in this first protocol. Add a constant design column and the raw x coordinate;
+do not confuse an intercept with a data feature or fit on validation/test rows.
+Any later transform must have an explicit train-only fitting contract and its
+own reviewed protocol amendment.
+
+**Candidates, baseline and objective.** Fit two predeclared candidates on
+training rows only, in tie-break order: constant empirical mean, then affine
+least squares with `[intercept,x]` via the accepted QR implementation. Persist
+the actual coefficients, training fingerprint, solver/rank policy and both
+unclipped and declared clipped prediction semantics. The evaluated prediction
+is `g(x)=min(4,max(0,raw_prediction(x)))` for both candidates, fixed before
+selection. Fit the ordinary squared objective; validate with mean normalized
+squared loss `(g(x)−y)²/16`. Clipping is a declared bounded-loss decision rule,
+not a repair to an overflowing fit or evidence that the original unrestricted
+squared loss was bounded. Given this stipulated Y range, projection onto
+`[0,4]` cannot increase pointwise squared error; derive the three cases.
+Name the estimand **clipped normalized squared risk** and keep raw training
+MSE diagnostics separately labeled. Its test interval is not an interval for
+the unclipped model's unrestricted squared risk; the range and normalization
+are fixed here, never estimated from the test outcomes.
+The bounded evaluator must validate every target as a finite number in `[0,4]`
+and reject every nonfinite **raw** prediction before clipping; mapping Infinity
+to a finite endpoint would conceal a failed model computation. The principal
+generator and dataset validator must additionally require x in `{0,1,2}` and
+`y=1+x+e` for e in `{-1,+1}`, exactly the declared six-point support. A finite
+target outside that support is not accepted merely because it lies in `[0,4]`.
+The illustrative zero-mass x=3 row belongs to the finite-law oracle display,
+not to a principal training/validation/test dataset.
+
+The solver receives owned finite base float64 ndarrays of shapes `(60,2)`
+and `(60,)`; preserve caller data, reject booleans/subclasses/masked arrays and
+malformed/nonfinite results according to the accepted contract. Retain its
+default `rank_rtol=max(m,n)*eps` and record it: the unpivoted diagonal rejection
+rule is an algorithm policy, **not certified numerical rank**. Never retry
+thresholds or sample seeds until a candidate succeeds. If the declared sample
+causes a solve rejection, record that failure and stop before sealing/test;
+investigate with the parent rather than silently alter the candidate set.
+Accepted QR underflow/overflow restrictions still apply; finite input does not
+guarantee a representable solve.
+
+**Selection and test custody.** Evaluate both completed candidates on validation
+once; choose smallest mean normalized loss, exact ties by declaration order.
+Do not choose by population risk, test loss, best-looking coefficient, training
+metric or a new fit on train+validation. Seal the chosen fitted predictor and
+all fit/selection/preprocessing metadata into canonical JSON bytes with a hash.
+Only a sealed selection may trigger the delayed test factory, exactly once.
+Compute only the selected candidate's principal test predictions and mean
+normalized loss. Candidate validation outcomes remain in the record, including
+a weak or constant winner; there is no superiority/performance success gate.
+After selection and the fixed test evaluation, exact enumeration of the
+**selected** clipped predictor's six-point population loss is a declared audit.
+Do not use it to switch candidates, choose a seed or rewrite thresholds.
+
+**Conditional uncertainty, with its full premise.** Condition on **all**
+training, validation, any fitted preprocessing, solver settings, candidate
+selection, fitted parameter values and all randomness used to fix the predictor
+and its decision rule. Then the selected loss function is fixed. Under fresh
+independent iid test draws from the declared unchanged finite population,
+each loss is in `[0,1]`; after conditioning it also has finite support here.
+With n=738 and δ=0.05, propose the two-sided Hoeffding radius
+`sqrt(log(2/δ)/(2n))`, clipping the empirical-mean interval to `[0,1]`.
+This is a fixed-sample repeated-sampling coverage statement, not a posterior
+probability for the observed interval. It does not cover raw unrestricted MSE,
+post-test selection, multiple models simultaneously, candidate risk differences,
+dependent/shifted data or exact PRNG output as if independence were empirically
+proved. Continuous fitted coefficients cause no problem for this **one fixed
+held-out predictor** statement; they do prevent relabeling the whole coefficient
+class as finite-class PAC. All inferential assumptions stay alongside the bound.
+
+**Numerical checks and deliberate controls.** In addition to the hand oracles,
+write independent tiny finite-law calculations and exact fraction references
+for constant mean, decomposition and zero masses. No arbitrary-input risk
+identity is accepted from one floating comparison. Before principal execution,
+review and implement these actual guard/control exercises:
+
+1. Train-role-only fitting: requesting fit with validation or test data fails.
+2. Selection may inspect only validation records; test-role selection fails.
+3. An unsealed request makes zero test-factory calls; a sealed first request
+   calls once and a second request fails without a second call.
+4. Fit without its declared intercept gives the wrong accepted hand solution;
+   swapping `[intercept,slope]` when predicting fails the hand predictions.
+5. Treating QR as absent and directly solving on the first target entries fails
+   the accepted fixture, retaining project06's independent wrong-route control.
+6. A zero-mass row must neither divide by zero nor influence fitted/population
+   risk; a malformed negative-mass/non-unit joint law fails validation.
+7. The raw squared loss of an out-of-range predictor must not enter the bounded
+   evaluator while claiming `[0,1]`; require the declared clipped decision rule
+   and verify exact boundary predictions and normalized-loss limits. Reject
+   targets outside `[0,4]`, nonfinite targets, nonfinite raw predictions before
+   clipping, and principal rows outside the declared six-point joint support.
+8. Dependent columns, nonfinite arithmetic, masked/subclass arrays and invalid
+   `rank_rtol` fail the accepted solver contracts rather than becoming evidence.
+9. Tampered source hashes, data fingerprints, chosen model or sealed bytes fail
+   replay; reported metrics must reconstruct from the stored prediction rows.
+
+These are public workflow and numerical contracts, not a security boundary
+against a person regenerating public seeds or bypassing Python guards. Tests
+must execute the rejection paths and count factory calls, not merely inspect
+source for a guard. Fix the eventual named gate/test inventory in a reviewed
+protocol before running; do not invent an observed pass count in this plan.
+
+**Recorded evidence and acceptance.** Proposed project source files are
+`data.py`, `models.py` (accepted-QR adapter), `risk.py`, `experiment.py`,
+`test_project.py`, and `verify.py`. Results should retain the full protocol,
+hand oracle comparisons, every control outcome, datasets and roles, both fitted
+models/validation predictions, selected sealed bytes/hash, selected test and
+exact population predictions/risk, uncertainty assumptions, runtime/NumPy
+metadata, source/accepted-dependency hashes and actual named test inventory.
+Reject NaN/Infinity JSON. A scoped `--check` must recompute and compare the
+entire record without modifying it; external-working-directory execution and
+tampered-record tests are mandatory. Do not hash the result into itself.
+
+The acceptance order is complete teaching/solutions and reviewed protocol;
+independent mathematics/hand-fixture review; independent implementation,
+numerical/control and external-directory execution review; principal run under
+the accepted protocol with failures preserved; independent evidence replay;
+native controls/hand fixtures and actual browser order, links, interaction,
+reset, explanation and readable narrow layout; parent publication/rebuilt
+snapshot; honest status update. No principal study or delivered claim precedes
+its reviews. Passing does not prove all QR problems, arbitrary regression
+correctness, real-data generalization, causal explanation or full ML completion.
+
+## Later project progression and uncertainty limits
+
+Projects02–13 build the components described in the roadmap. Each declares
+one falsifiable mechanism question, hand fixtures, candidates and tie rules,
+data provenance/role, fit ownership, compute budget, negative controls and
+scope before its principal runs. Examples include train-scaler leakage,
+nearest-neighbor scaling/ties, finite naive-Bayes misspecification, tree split
+membership, correlated ensemble errors, class-prevalence/threshold changes,
+calibration split misuse, PCA leakage/sign ambiguity and kernel PSD violations.
+They do not all share one generic quiz or a success criterion that demands a
+favored model wins. Ensembles and iterative methods must preserve the needed
+sampler/optimizer/model state, not only the latest weights.
+
+The final `projects/14_classical_ml_capstone/` uses a documented small dataset
+selected with the data owner after inspection of its actual license, schema,
+decision-time feature availability, collection process and group/time structure.
+Freeze the target and decision costs before model tuning. Establish a constant
+and a transparent classical baseline; add only a predeclared, justified neural
+comparator with the NN owner. Fit preprocessing within the correct train/fold
+boundary, disclose parameter/compute/data differences, select on validation or
+a reviewed nested procedure, seal the full pipeline, and reserve the final test.
+Record exclusions, identities/overlap, bounded metric assumptions, confidence
+scope, prevalence, subgroup counts/undefined rates, failure slices and provenance.
+No dataset or live acquisition is authorized by this staged plan.
+
+Do not transfer the first project's synthetic iid Hoeffding premise to grouped,
+temporal, shifted or dependent real data. Subgroup intervals require their own
+sampling/conditioning contract and multiplicity accounting; zero subgroup count
+means no measured subgroup rate. A descriptive gap is not a causal fairness
+diagnosis. Comparing multiple models on the test set needs a predeclared joint
+evaluation/uncertainty treatment rather than silently reusing a single-model
+bound. General CI/bootstrap, significance, sequential evaluation and causal
+claims remain coordinated statistics work. The capstone should explain what
+the finite observations support even when results are weak.
+
+## Course-map coverage and immediate handoff
+
+| Required obligation | Planned location |
+| --- | --- |
+| Task definitions, features/labels, population/sample risk | ML01–03; finite risk project |
+| Splits/leakage, baselines, provenance | ML01/03/13/21–22; every project contract |
+| Linear/logistic regression and transparent optimization | ML02/04–06; QR/regularized/logistic projects |
+| Nearest neighbors and naive Bayes | ML07–08; finite categorical project; Gaussian extension explicitly pending |
+| Decision trees and ensembles | ML09–10; membership, bagging/forest/boosting controls |
+| Clustering and dimensionality reduction/PCA | ML15–17; clustering and train-owned PCA projects |
+| Kernels and margin methods | ML18–19; explicit Gram/primal-dual examples; advanced KKT gate retained |
+| Calibration, metrics, threshold choice and costs | ML05/11–12; bounded metric/undefined-denominator contracts |
+| Cross validation and hyperparameter/model selection | ML13/23; pipeline/fold ownership, fixed-predictor versus finite-class scope |
+| Error analysis, shift, imbalance, fairness and subgroups | ML11/14/20; count-first slices, group selection/TPR/FPR/calibration and competing observational criteria, prevalence effects and changed-law controls |
+| Code, native controls, exercises/solutions and actual evidence | Per-lesson contract plus project acceptance sequence; canonical textbook links required |
+| Transparent baseline before neural model, uncertainty/provenance/failure costs | ML21–22 capstone, coordinated data/NN/statistics ownership |
+
+Next authorized planning handoff: review this file, confirm the finite risk
+proof/zero-mass convention and first protocol gates, coordinate dependencies
+with mathematics, then separately authorize complete staged ML01/ML02 teaching
+and isolated project implementation. No shared manifest/map/status edits,
+new mathematics ownership, publication or principal execution are performed
+by this planning artifact. Keep 070/071 numerical SVD/PCA and both project07
+and project08 numerical/API gates, 072–074 and later statistics/optimization
+gates marked pending until their owners provide accepted material. ML17's
+general runnable PCA must retain the project08 dependency after 071 freeze;
+the finite two-dimensional 071 lab cannot replace it or its sampling conditions.

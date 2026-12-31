@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One joint table, margins and conditional laws</title>
+<meta name="viz:lesson" content="053">
+<meta name="viz:lesson-path" content="prereq/lessons/06_probability/053_random_variables_joint_and_marginal_laws.md">
+<meta name="viz:unit" content="Probability">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Pick and rescale a row or column, then test whether the joint table equals the product of its margins.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>One joint table, margins and conditional laws</h1>
+  <p class="viz-idea">Pick and rescale a row or column, then test whether the joint table equals the product of its margins.</p>
+  <p class="viz-lesson">Belongs to lesson 053, <i>Random variables, joint and marginal laws</i>, the parts "the joint table, written out in full", "conditional laws, by pick the row or column, then renormalise" and "independence as the table equals the product of its margins"
+    (<code>prereq/lessons/06_probability/053_random_variables_joint_and_marginal_laws.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction as F\njoint = [[F(n, 12) for n in row] for row in [[2, 1, 3], [1, 3, 2]]]\np_X = [sum(row) for row in joint]\np_Y = [sum(row[y] for row in joint) for y in range(3)]\nproduct = [[x * y for y in p_Y] for x in p_X]\nshow = lambda xs: [str(x) for x in xs]\nprint(\"p_X:\", show(p_X), \"p_Y:\", show(p_Y))\nprint(\"X given Y=1:\", show([row[1] / p_Y[1] for row in joint]))\nprint(\"Y given X=1:\", show([v / p_X[1] for v in joint[1]]))\nprint(\"product rows:\", [show(row) for row in product])\ngap = max(abs(joint[x][y] - product[x][y]) for x in range(2) for y in range(3))\nprint(\"max difference:\", gap, \"halfway:\", gap / 2, \"independent:\", gap * 0)", "out": "p_X: ['1/2', '1/2'] p_Y: ['1/4', '1/3', '5/12']\nX given Y=1: ['1/4', '3/4']\nY given X=1: ['1/6', '1/2', '1/3']\nproduct rows: [['1/8', '1/6', '5/24'], ['1/8', '1/6', '5/24']]\nmax difference: 1/12 halfway: 1/24 independent: 0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="053_joint_table_margins_and_conditioning.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The missing corner completes the square</title>
+<meta name="viz:lesson" content="013">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/013_quadratics_and_completing_the_square.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Cut the linear term into equal strips and move one to reveal the corner that completes a square.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>The missing corner completes the square</h1>
+  <p class="viz-idea">Cut the linear term into equal strips and move one to reveal the corner that completes a square.</p>
+  <p class="viz-lesson">Belongs to lesson 013, <i>Quadratics and completing the square</i>, the part "The picture first: why it is called &quot;completing the square&quot;"
+    (<code>prereq/lessons/02_algebra/013_quadratics_and_completing_the_square.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "x, b = 2, 6\nhalf = b / 2\nsquare = half ** 2\noriginal = x ** 2 + b * x + 2\ncompleted = (x + half) ** 2 - square + 2\nprint(\"half, corner:\", half, square)\nprint(\"areas:\", x ** 2, b * x, (x + half) ** 2)\nprint(\"original, completed:\", original, completed)\nx = -3\nprint(\"minimizer, minimum:\", x, x ** 2 + b * x + 2)\nprint(\"b = 4 corner, minimum:\", (4 / 2) ** 2, 2 - (4 / 2) ** 2)", "out": "half, corner: 3.0 9.0\nareas: 4 12 25.0\noriginal, completed: 18 18.0\nminimizer, minimum: -3 -7\nb = 4 corner, minimum: 4.0 -2.0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="013_completing_the_square.js"></script>
+</body>
+</html>

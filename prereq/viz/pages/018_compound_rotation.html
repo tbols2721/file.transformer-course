@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small complex factors approach a rotation</title>
+<meta name="viz:lesson" content="018">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/018_complex_numbers_and_rotations.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Repeat small complex multiplications and watch their endpoint approach a pure rotation on the unit circle.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Small complex factors approach a rotation</h1>
+  <p class="viz-idea">Repeat small complex multiplications and watch their endpoint approach a pure rotation on the unit circle.</p>
+  <p class="viz-lesson">Belongs to lesson 018, <i>Complex numbers and rotations</i>, the part "from cis(θ) to e^(iθ)"
+    (<code>prereq/lessons/02_algebra/018_complex_numbers_and_rotations.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nimport cmath\ntheta = 1.0\ntarget = complex(math.cos(theta), math.sin(theta))\nprint(\"n real imag modulus angle distance\")\nfor n in [1, 2, 4, 16, 64, 256, 1024]:\n    step = complex(1, theta / n)\n    value = complex(1, 0)\n    for _ in range(n):\n        value *= step\n    values = [value.real, value.imag, abs(value), cmath.phase(value), abs(value - target)]\n    print(n, \" \".join(f\"{v:.6f}\" for v in values))\nprint(\"target:\", f\"{target.real:.6f}\", f\"{target.imag:.6f}\")\nprint(\"n=2 squared modulus:\", (3 / 4) ** 2 + 1)", "out": "n real imag modulus angle distance\n1 1.000000 1.000000 1.414214 0.785398 0.486265\n2 0.750000 1.000000 1.250000 0.927295 0.262877\n4 0.628906 0.937500 1.128906 0.979915 0.130661\n16 0.558547 0.867404 1.031681 0.998701 0.031708\n64 0.544608 0.848026 1.007842 0.999919 0.007843\n256 0.541363 0.843113 1.001955 0.999995 0.001955\n1024 0.540566 0.841882 1.000488 1.000000 0.000488\ntarget: 0.540302 0.841471\nn=2 squared modulus: 1.5625"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="018_compound_rotation.js"></script>
+</body>
+</html>

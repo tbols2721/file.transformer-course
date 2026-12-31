@@ -1,0 +1,17 @@
+[project]
+name = "transformer-reconstruction-notebooks"
+version = "0.1.0"
+description = "Separate IPython/Jupyter environment for the taught Transformer reconstruction"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "numpy==2.5.3",
+  "jupyterlab>=4.6,<5",
+  "ipykernel>=7,<8",
+  "nbformat>=5.10,<6",
+  "nbclient>=0.10,<0.11",
+  "matplotlib>=3.10,<4",
+  "ipywidgets>=8.1,<9",
+]
+
+[tool.uv]
+package = false

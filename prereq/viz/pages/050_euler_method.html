@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euler steps: follow the slope, measure the error</title>
+<meta name="viz:lesson" content="050">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/050_differential_equations_and_euler_error.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Build Euler steps along the slope field, then halve the step at a fixed end time to measure the error.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Euler steps: follow the slope, measure the error</h1>
+  <p class="viz-idea">Build Euler steps along the slope field, then halve the step at a fixed end time to measure the error.</p>
+  <p class="viz-lesson">Belongs to lesson 050, <i>Differential equations and Euler error</i>, the part "Step by step: Euler steps approximate the integral"
+    (<code>prereq/lessons/05_calculus/050_differential_equations_and_euler_error.md</code>). This is Example A, y′ = −y and y(0) = 1. The lesson calls the step Δ; the solver calls it h. The stability view refits its axes.</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nfor count in (4, 8, 64, 128):\n    step = 1.0 / count\n    state = 1.0\n    for _ in range(count):\n        state = state + step * (-state)\n    exact = math.exp(-1.0)\n    error = abs(state - exact)\n    print(f\"N={count} step={step:.6f} Y_N={state:.6f} exact={exact:.6f} error={error:.6f} error/step={error / step:.4f}\")\nstep, state = 2.5, 1.0\nvalues = [state]\nfor _ in range(4):\n    state = state + step * (-state)\n    values.append(state)\nprint(\"step=2.5 values:\", values)\nprint(f\"T=10 exact={math.exp(-10):.6f}\")", "out": "N=4 step=0.250000 Y_N=0.316406 exact=0.367879 error=0.051473 error/step=0.2059\nN=8 step=0.125000 Y_N=0.343609 exact=0.367879 error=0.024271 error/step=0.1942\nN=64 step=0.015625 Y_N=0.364987 exact=0.367879 error=0.002893 error/step=0.1851\nN=128 step=0.007812 Y_N=0.366438 exact=0.367879 error=0.001442 error/step=0.1845\nstep=2.5 values: [1.0, -1.5, 2.25, -3.375, 5.0625]\nT=10 exact=0.000045"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="050_euler_method.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+name: day0-compose
+services:
+  web:
+    image: python:3.12-slim
+    container_name: day0-web
+    working_dir: /site
+    command: [python, -u, -m, http.server, '8000', --bind, 0.0.0.0]
+    volumes:
+      - ./site:/site:ro
+    ports:
+      - '127.0.0.1:8765:8000'
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+  client:
+    image: alpine:3
+    container_name: day0-client
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes:
+      - ./client.sh:/client.sh:ro
+    command: [sh, /client.sh]

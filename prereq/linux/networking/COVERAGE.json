@@ -1,0 +1,838 @@
+{
+  "schema": 1,
+  "status": "delivered",
+  "source_state": "Effective Source02 technical/teaching, fixed216 pure and scoped canonical desktop independently accepted.",
+  "source_gate": {
+    "path": "verification/linux-networking-source02-independent-2026-10-06/correction01-closure.json",
+    "sha256": "dd19595c01dfb33f90dc1a9dd44983a04b2d5726980a5538afedabaebd2064f5",
+    "bytes": 1889
+  },
+  "source_coverage": {
+    "path": "staging/systems/linux_networking_source02/source02/correction01/current/COVERAGE.json",
+    "sha256": "a002303b82389261ecf0de59b0b6294c80676f15c63c315ed7819d1a62f00e5c",
+    "bytes": 25373
+  },
+  "effective_hand_declarations": {
+    "path": "staging/systems/linux_networking_source02/source02/correction01/current/HAND_EXPECTATIONS.json",
+    "sha256": "80f91f9ebba1aabccbd22f5671391065f928436ef80b52c2d308ab2328e1da66",
+    "bytes": 81119
+  },
+  "hand_declaration_count": 216,
+  "model_canonical_sha256": "2925e0730098eeaa9176f2b4c7cefc188e2400b2c8052cb4b2ef3dd830200ab8",
+  "primary_units": 10,
+  "complete_SSH_readings": 7,
+  "unique_mechanisms": 26,
+  "mount_instances": 36,
+  "worked_cases": 166,
+  "solved_cases": 147,
+  "historical_additional_worked": 12,
+  "historical_additional_solved": 24,
+  "readings": [
+    {
+      "physical": "units/NET-A.md.txt",
+      "canonical": "linux/networking/units/01_address_bits_and_prefixes.md",
+      "key": "NET-A",
+      "role": "primary_unit",
+      "order": 1,
+      "title": "NET-A \u2014 Address bits, prefixes and subnet reasoning",
+      "worked_ids": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "A-09",
+        "A-10",
+        "A-11",
+        "A-12"
+      ],
+      "worked_count": 12,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "address-prefix",
+        "subnet-allocation",
+        "allocation-ledger"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": null,
+      "next": "NET-B",
+      "generated_panel_ids": [
+        "network-net-a-address-prefix",
+        "network-net-a-subnet-allocation",
+        "network-net-a-allocation-ledger"
+      ],
+      "canonical_sha256": "25e825e122a77a7508a958e3f581f6910e7b737b43f7a97d3f1439bc7b16846f"
+    },
+    {
+      "physical": "units/NET-B.md.txt",
+      "canonical": "linux/networking/units/02_frames_neighbors_and_bidirectional_routes.md",
+      "key": "NET-B",
+      "role": "primary_unit",
+      "order": 2,
+      "title": "NET-B \u2014 Frames, neighbors and the reply route",
+      "worked_ids": [
+        "B-01",
+        "B-02",
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06",
+        "B-07",
+        "B-08",
+        "B-09",
+        "B-10",
+        "B-11",
+        "B-12"
+      ],
+      "worked_count": 12,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "next-hop-route",
+        "ipv6-neighbor",
+        "policy-route"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-A",
+      "next": "NET-C",
+      "generated_panel_ids": [
+        "network-net-b-next-hop-route",
+        "network-net-b-ipv6-neighbor",
+        "network-net-b-policy-route"
+      ],
+      "canonical_sha256": "4936a5acd1d3f7df28668553f9e339cae7a1d0df07878c22e5377075ebb1e46f"
+    },
+    {
+      "physical": "units/NET-C.md.txt",
+      "canonical": "linux/networking/units/03_sockets_tcp_udp_and_stream_contracts.md",
+      "key": "NET-C",
+      "role": "primary_unit",
+      "order": 3,
+      "title": "NET-C \u2014 Sockets, TCP streams and UDP messages",
+      "worked_ids": [
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-06",
+        "C-07",
+        "C-08",
+        "C-09",
+        "C-10",
+        "C-11",
+        "C-12",
+        "C-13"
+      ],
+      "worked_count": 13,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "socket-layer",
+        "stream-framing"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-B",
+      "next": "NET-D",
+      "generated_panel_ids": [
+        "network-net-c-socket-layer",
+        "network-net-c-stream-framing"
+      ],
+      "canonical_sha256": "a4482c1d6d702b10e2d9d644871b6093c02fa7211df1a6ed8e8a54f84df1bca0"
+    },
+    {
+      "physical": "units/NET-D.md.txt",
+      "canonical": "linux/networking/units/04_dns_dhcp_tls_and_application_identity.md",
+      "key": "NET-D",
+      "role": "primary_unit",
+      "order": 4,
+      "title": "NET-D \u2014 Names, TLS identity and application success",
+      "worked_ids": [
+        "D-01",
+        "D-02",
+        "D-03",
+        "D-04",
+        "D-05",
+        "D-06",
+        "D-07",
+        "D-08",
+        "D-09",
+        "D-10",
+        "D-11",
+        "D-12",
+        "D-13",
+        "D-14"
+      ],
+      "worked_count": 14,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "resolver-timeline"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-C",
+      "next": "SSH-SESSIONS",
+      "generated_panel_ids": [
+        "network-net-d-resolver-timeline"
+      ],
+      "canonical_sha256": "7d3202ec4baad875bd414e9196a01831a6b61c5ada95f40f1a77387f3e748d35"
+    },
+    {
+      "physical": "ssh/sessions_remote_commands_stdio.md.txt",
+      "canonical": "linux/networking/ssh/sessions_remote_commands_stdio.md",
+      "key": "SSH-SESSIONS",
+      "role": "complete_ssh_reading",
+      "order": 5,
+      "title": "SSH sessions, remote commands and terminal streams",
+      "worked_ids": [
+        "SS-01",
+        "SS-02",
+        "SS-03",
+        "SS-04"
+      ],
+      "worked_count": 4,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "solved_count": 6,
+      "panel_ids": [
+        "ssh-session"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-D",
+      "next": "SSH-IDENTITY",
+      "generated_panel_ids": [
+        "network-ssh-sessions-ssh-session"
+      ],
+      "canonical_sha256": "064c561e6c8a0423e68fd8145e72f45cf0c4e7f21bc7e4d312eeae80c1fe1200"
+    },
+    {
+      "physical": "ssh/keys_host_identity_agents.md.txt",
+      "canonical": "linux/networking/ssh/keys_host_identity_agents.md",
+      "key": "SSH-IDENTITY",
+      "role": "complete_ssh_reading",
+      "order": 6,
+      "title": "SSH keys, host verification and delegated agents",
+      "worked_ids": [
+        "SI-01",
+        "SI-02",
+        "SI-03",
+        "SI-04",
+        "SI-05"
+      ],
+      "worked_count": 5,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "solved_count": 7,
+      "panel_ids": [
+        "ssh-session"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "SSH-SESSIONS",
+      "next": "SSH-CONFIG",
+      "generated_panel_ids": [
+        "network-ssh-identity-ssh-session"
+      ],
+      "canonical_sha256": "a04a836cefeffda36a2efb1c1b0335daebda62f294442dcc77a8c324bd741803"
+    },
+    {
+      "physical": "ssh/client_configuration_proxyjump.md.txt",
+      "canonical": "linux/networking/ssh/client_configuration_proxyjump.md",
+      "key": "SSH-CONFIG",
+      "role": "complete_ssh_reading",
+      "order": 7,
+      "title": "SSH client configuration and ProxyJump ownership",
+      "worked_ids": [
+        "SC-01",
+        "SC-02",
+        "SC-03",
+        "SC-04"
+      ],
+      "worked_count": 4,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "solved_count": 6,
+      "panel_ids": [
+        "ssh-config",
+        "proxy-jump"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "SSH-IDENTITY",
+      "next": "NET-E",
+      "generated_panel_ids": [
+        "network-ssh-config-ssh-config",
+        "network-ssh-config-proxy-jump"
+      ],
+      "canonical_sha256": "fd932747c9af5dd3667f0e3261872c03d63d4d96ca72a8eef5a552fecd56cc61"
+    },
+    {
+      "physical": "units/NET-E.md.txt",
+      "canonical": "linux/networking/units/05_ssh_forwarding_and_connection_ownership.md",
+      "key": "NET-E",
+      "role": "primary_unit",
+      "order": 8,
+      "title": "NET-E \u2014 SSH forwarding: listener, connector and resolver owners",
+      "worked_ids": [
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04",
+        "E-05",
+        "E-06",
+        "E-07",
+        "E-08",
+        "E-09",
+        "E-10",
+        "E-11",
+        "E-12",
+        "E-13",
+        "E-14",
+        "E-15",
+        "E-16",
+        "E-17",
+        "E-18",
+        "E-19",
+        "E-20",
+        "E-21",
+        "E-22"
+      ],
+      "worked_count": 22,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "solved_count": 14,
+      "panel_ids": [
+        "ssh-owner",
+        "ssh-policy",
+        "ssh-session",
+        "ssh-config",
+        "proxy-jump",
+        "transfer-path",
+        "multiplex-owner"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "SSH-CONFIG",
+      "next": "SSH-FORWARDS",
+      "generated_panel_ids": [
+        "network-net-e-ssh-owner",
+        "network-net-e-ssh-policy",
+        "network-net-e-ssh-session",
+        "network-net-e-ssh-config",
+        "network-net-e-proxy-jump",
+        "network-net-e-transfer-path",
+        "network-net-e-multiplex-owner"
+      ],
+      "canonical_sha256": "99145cab0d8581570d630cfc8c5bc1a5b0f825513572c2e4af84424e9b748e3b"
+    },
+    {
+      "physical": "ssh/local_remote_dynamic_forwarding.md.txt",
+      "canonical": "linux/networking/ssh/local_remote_dynamic_forwarding.md",
+      "key": "SSH-FORWARDS",
+      "role": "complete_ssh_reading",
+      "order": 9,
+      "title": "Local, remote and dynamic SSH forwarding in practice",
+      "worked_ids": [
+        "SF-01",
+        "SF-02",
+        "SF-03",
+        "SF-04"
+      ],
+      "worked_count": 4,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "solved_count": 6,
+      "panel_ids": [
+        "ssh-owner",
+        "ssh-policy"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-E",
+      "next": "SSH-TRANSFER",
+      "generated_panel_ids": [
+        "network-ssh-forwards-ssh-owner",
+        "network-ssh-forwards-ssh-policy"
+      ],
+      "canonical_sha256": "9f50767e9624ffe3e7fa1eb76d8421e8e8edd16b2fdf4f9e032fc3c93eb6eaa0"
+    },
+    {
+      "physical": "ssh/sftp_scp_rsync.md.txt",
+      "canonical": "linux/networking/ssh/sftp_scp_rsync.md",
+      "key": "SSH-TRANSFER",
+      "role": "complete_ssh_reading",
+      "order": 10,
+      "title": "SFTP, scp and rsync: paths, protocols and evidence",
+      "worked_ids": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-04"
+      ],
+      "worked_count": 4,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "solved_count": 6,
+      "panel_ids": [
+        "transfer-path"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "SSH-FORWARDS",
+      "next": "SSH-LIFECYCLE",
+      "generated_panel_ids": [
+        "network-ssh-transfer-transfer-path"
+      ],
+      "canonical_sha256": "01cfa3d65775af1922ad397274c1a385d0424aaa4cc47784b0ef360722287f86"
+    },
+    {
+      "physical": "ssh/multiplexing_keepalives_cleanup.md.txt",
+      "canonical": "linux/networking/ssh/multiplexing_keepalives_cleanup.md",
+      "key": "SSH-LIFECYCLE",
+      "role": "complete_ssh_reading",
+      "order": 11,
+      "title": "SSH multiplexing, keepalives and owned cleanup",
+      "worked_ids": [
+        "SL-01",
+        "SL-02",
+        "SL-03",
+        "SL-04"
+      ],
+      "worked_count": 4,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "solved_count": 6,
+      "panel_ids": [
+        "multiplex-owner"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "SSH-TRANSFER",
+      "next": "SSH-BOOK",
+      "generated_panel_ids": [
+        "network-ssh-lifecycle-multiplex-owner"
+      ],
+      "canonical_sha256": "b1ef32010b63b476cd4e170309df5cc7fc7a2bf6277322735e8337c7941012d3"
+    },
+    {
+      "physical": "ssh/book_access_diagnostics.md.txt",
+      "canonical": "linux/networking/ssh/book_access_diagnostics.md",
+      "key": "SSH-BOOK",
+      "role": "complete_ssh_reading",
+      "order": 12,
+      "title": "Read the book through SSH and diagnose each boundary",
+      "worked_ids": [
+        "SB-01",
+        "SB-02",
+        "SB-03",
+        "SB-04"
+      ],
+      "worked_count": 4,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "G1",
+        "G2",
+        "P1",
+        "P2"
+      ],
+      "solved_count": 6,
+      "panel_ids": [
+        "ssh-owner",
+        "ssh-policy"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "SSH-LIFECYCLE",
+      "next": "NET-F",
+      "generated_panel_ids": [
+        "network-ssh-book-ssh-owner",
+        "network-ssh-book-ssh-policy"
+      ],
+      "canonical_sha256": "158d713349a4463790234d034fc12812f044b861aca7737e6a089277d433caaf"
+    },
+    {
+      "physical": "units/NET-F.md.txt",
+      "canonical": "linux/networking/units/06_kernel_forwarding_and_nftables_policy.md",
+      "key": "NET-F",
+      "role": "primary_unit",
+      "order": 13,
+      "title": "NET-F \u2014 Kernel forwarding, hooks and packet policy",
+      "worked_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12"
+      ],
+      "worked_count": 12,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "kernel-hooks",
+        "ordered-filter"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "SSH-BOOK",
+      "next": "NET-G",
+      "generated_panel_ids": [
+        "network-net-f-kernel-hooks",
+        "network-net-f-ordered-filter"
+      ],
+      "canonical_sha256": "f2814699f432c845e90a05c444331065e01914dbf0042c01954d00cda7f2d399"
+    },
+    {
+      "physical": "units/NET-G.md.txt",
+      "canonical": "linux/networking/units/07_nat_conntrack_and_inverse_reply_paths.md",
+      "key": "NET-G",
+      "role": "primary_unit",
+      "order": 14,
+      "title": "NET-G \u2014 NAT, published ports and the entire return path",
+      "worked_ids": [
+        "G-01",
+        "G-02",
+        "G-03",
+        "G-04",
+        "G-05",
+        "G-06",
+        "G-07",
+        "G-08",
+        "G-09",
+        "G-10",
+        "G-11",
+        "G-12",
+        "G-13",
+        "G-14"
+      ],
+      "worked_count": 14,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "nat-reply",
+        "binding-ledger"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-F",
+      "next": "NET-H",
+      "generated_panel_ids": [
+        "network-net-g-nat-reply",
+        "network-net-g-binding-ledger"
+      ],
+      "canonical_sha256": "18045f1327a7d2471440866706c1f6d5d9e3c4355fd543cd185c7eddd080751e"
+    },
+    {
+      "physical": "units/NET-H.md.txt",
+      "canonical": "linux/networking/units/08_namespaces_links_vlans_and_container_paths.md",
+      "key": "NET-H",
+      "role": "primary_unit",
+      "order": 15,
+      "title": "NET-H \u2014 Namespaces, veth links, bridges and VLAN ownership",
+      "worked_ids": [
+        "H-01",
+        "H-02",
+        "H-03",
+        "H-04",
+        "H-05",
+        "H-06",
+        "H-07",
+        "H-08",
+        "H-09",
+        "H-10",
+        "H-11",
+        "H-12"
+      ],
+      "worked_count": 12,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "topology-owner",
+        "namespace-refs"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-G",
+      "next": "NET-I",
+      "generated_panel_ids": [
+        "network-net-h-topology-owner",
+        "network-net-h-namespace-refs"
+      ],
+      "canonical_sha256": "cb15e13767b4978cf523353453587c7d6e1a091127054613c97e81842caeb596"
+    },
+    {
+      "physical": "units/NET-I.md.txt",
+      "canonical": "linux/networking/units/09_tunnels_mtu_and_capacity.md",
+      "key": "NET-I",
+      "role": "primary_unit",
+      "order": 16,
+      "title": "NET-I \u2014 Encapsulation, path MTU and capacity arithmetic",
+      "worked_ids": [
+        "I-01",
+        "I-02",
+        "I-03",
+        "I-04",
+        "I-05",
+        "I-06",
+        "I-07",
+        "I-08",
+        "I-09",
+        "I-10",
+        "I-11",
+        "I-12"
+      ],
+      "worked_count": 12,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "tunnel-budget",
+        "window-bound"
+      ],
+      "afterHeading": "Worked cases",
+      "previous": "NET-H",
+      "next": "NET-J",
+      "generated_panel_ids": [
+        "network-net-i-tunnel-budget",
+        "network-net-i-window-bound"
+      ],
+      "canonical_sha256": "58c2e40d294c8d7e24dd690816d8fc769e7031bb80e6d5dd99d7ecdca1da8238"
+    },
+    {
+      "physical": "units/NET-J.md.txt",
+      "canonical": "linux/networking/units/10_diagnosis_and_reversible_repair.md",
+      "key": "NET-J",
+      "role": "primary_unit",
+      "order": 17,
+      "title": "NET-J \u2014 Diagnosis, reversible repair and evidence",
+      "worked_ids": [
+        "J-01",
+        "J-02",
+        "J-03",
+        "J-04",
+        "J-05",
+        "J-06",
+        "J-07",
+        "J-08",
+        "J-09",
+        "J-10",
+        "J-11",
+        "J-12",
+        "J-13",
+        "J-14"
+      ],
+      "worked_count": 14,
+      "solved_ids": [
+        "D1",
+        "D2",
+        "D3",
+        "G1",
+        "G2",
+        "G3",
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "solved_count": 10,
+      "panel_ids": [
+        "diagnosis",
+        "evidence-hypotheses"
+      ],
+      "afterHeading": "Worked incident casebooks",
+      "previous": "NET-I",
+      "next": null,
+      "generated_panel_ids": [
+        "network-net-j-diagnosis",
+        "network-net-j-evidence-hypotheses"
+      ],
+      "canonical_sha256": "6544252759a790949485e3bab68cff210a1262bc4ba58a351017d5fe4bd7af18"
+    }
+  ],
+  "canonical_resources": [
+    {
+      "path": "linux/networking/README.md",
+      "sha256": "feddacbb44ea8bfaa275d06a8e2065a5a82d90b207002e2e5fb1768f3e0e58c6"
+    },
+    {
+      "path": "linux/networking/guides/CODE_READING.md",
+      "sha256": "2cf634b5f87de0b5afdfddc1157770810dd7a3593b67deb5fb829d6ebacd4578"
+    },
+    {
+      "path": "linux/networking/guides/NEW_PRIMARY_CLAIMS.md",
+      "sha256": "ca830f935c451234959144845b83fad7eb334ef189725b5c8e0d5167907cd5da"
+    },
+    {
+      "path": "linux/networking/guides/PRIMARY_SOURCES.md",
+      "sha256": "3fa28f3780e6f577846e2035b6e59b9103ae66424430c913b9f8989bc0380516"
+    },
+    {
+      "path": "linux/networking/guides/WORKED_CASES.md",
+      "sha256": "1b6875b02fc343ba282388933b43c2601472e6a14cd96211b4f3abbdc94aad08"
+    },
+    {
+      "path": "linux/networking/guides/VALIDATION_PLAN.md",
+      "sha256": "034b974f6c514b72336f9e5c8d774996836022015927bdb31d1b83e83f28f31e"
+    },
+    {
+      "path": "linux/networking/labs/SSH_PROTOCOL.md",
+      "sha256": "cddb7717758e99eb7559b814dcdac63d7603e20e6213d6a924431922cdc84b58"
+    },
+    {
+      "path": "linux/networking/labs/ROUTING_NAT_PROTOCOL.md",
+      "sha256": "32eebb5a7ff8bf4bb63b6cee4d2de67679cde2837008e3c3b0aa53c865d6221f"
+    }
+  ],
+  "pure_acceptance": {
+    "path": "verification/linux-networking-source02-independent-2026-10-06/pure-result01-acceptance.json",
+    "sha256": "d3772d5375dd5573861d264b1090325c0586fc4e92fe21c8d522cae27c0fe437",
+    "bytes": 8050
+  },
+  "canonical_browser_acceptance": {
+    "path": "verification/linux-networking-canonical-independent-2026-10-06/native_composite01/canonical_native_acceptance.json",
+    "sha256": "3f46e2a86725d1d885f962bcc39ea1f98a98bebd4a913d596327a8ec70f8e6df",
+    "bytes": 14125
+  },
+  "guest_protocols": "Unexecuted future specifications, no live host/guest networking actions.",
+  "limits": "Source identity/inventory only; declarations are not passing tests. Separate numbering; old courses and parked NN14 untouched.",
+  "pure_runtime_scope": "Actual Node18.19.1/systemPython3.12.3 fixed216; browser/canonicalNode24 attribution and native networking are separate."
+}

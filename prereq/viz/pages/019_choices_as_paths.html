@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choices become paths</title>
+<meta name="viz:lesson" content="019">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/019_counting_and_combinatorics.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Count complete choice paths, then group the paths that describe the same subset or the same polynomial term.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Choices become paths</h1>
+  <p class="viz-idea">Count complete choice paths, then group the paths that describe the same subset or the same polynomial term.</p>
+  <p class="viz-lesson">Belongs to lesson 019, <i>Counting and combinatorics</i>, the parts &quot;say what one outcome is, then multiply or add&quot;, &quot;divide out the orders that describe the same subset&quot; and &quot;choose a or b from every factor&quot;
+    (<code>prereq/lessons/02_algebra/019_counting_and_combinatorics.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from itertools import permutations, product\nfrom math import factorial, comb\nhats_for = {\"red\": [\"cap\", \"beanie\"], \"blue\": [\"cap\", \"beanie\"], \"green\": [\"cap\", \"beanie\"]}\nprint(\"outfits:\", sum(len(v) for v in hats_for.values()))\nhats_for[\"blue\"] = [\"cap\"]\nprint(\"restricted outfits:\", sum(len(v) for v in hats_for.values()))\nfor k in [1, 2, 3]:\n    ordered = list(permutations(\"ABCDE\", k))\n    groups = {}\n    for word in ordered:\n        key = \"\".join(sorted(word))\n        groups[key] = groups.get(key, 0) + 1\n    print(f\"k = {k}: ordered {len(ordered)}, orders per subset {factorial(k)}, subsets {len(groups)}\")\n    assert set(groups.values()) == {factorial(k)}\nfor n in [0, 2, 3]:\n    row = [sum(word.count(\"b\") == k for word in product(\"ab\", repeat=n)) for k in range(n + 1)]\n    assert row == [comb(n, k) for k in range(n + 1)]\n    print(f\"n = {n}: coefficients {row}, paths {sum(row)}\")\nprint(\"C(3,1):\", comb(2, 1), \"+\", comb(2, 0), \"=\", comb(3, 1))", "out": "outfits: 6\nrestricted outfits: 5\nk = 1: ordered 5, orders per subset 1, subsets 5\nk = 2: ordered 20, orders per subset 2, subsets 10\nk = 3: ordered 60, orders per subset 6, subsets 10\nn = 0: coefficients [1], paths 1\nn = 2: coefficients [1, 2, 1], paths 4\nn = 3: coefficients [1, 3, 3, 1], paths 8\nC(3,1): 2 + 1 = 3"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="019_choices_as_paths.js"></script>
+</body>
+</html>

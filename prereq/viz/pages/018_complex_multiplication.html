@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex multiplication turns and scales</title>
+<meta name="viz:lesson" content="018">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/018_complex_numbers_and_rotations.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Multiply the lengths and add the angles; similar triangles show why a complex product turns and scales.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Complex multiplication turns and scales</h1>
+  <p class="viz-idea">Multiply the lengths and add the angles; similar triangles show why a complex product turns and scales.</p>
+  <p class="viz-lesson">Belongs to lesson 018, <i>Complex numbers and rotations</i>, the part "multiply the lengths, add the angles"
+    (<code>prereq/lessons/02_algebra/018_complex_numbers_and_rotations.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nimport cmath\ndef cis(theta):\n    return complex(math.cos(theta), math.sin(theta))\ndef pair(value):\n    return \" \".join(f\"{(0.0 if abs(v) < 5e-7 else v):.6f}\" for v in (value.real, value.imag))\nz = 2 * cis(math.pi / 6)\nw = 3 * cis(math.pi / 3)\nproduct = z * w\nprint(\"z:\", pair(z))\nprint(\"w:\", pair(w))\nprint(\"zw:\", pair(product))\nprint(\"moduli:\", \" \".join(f\"{abs(v):.6f}\" for v in (z, w, product)))\nprint(\"angles (radians):\", \" \".join(f\"{cmath.phase(v):.6f}\" for v in (z, w, product)))\nw = 3 * cis(math.pi)\nprint(\"angle sum / principal:\", f\"{7 * math.pi / 6:.6f}\", f\"{cmath.phase(z * w):.6f}\")\nfor k in range(5):\n    print(\"i power\", k, \"times z:\", pair((1j ** k) * z))\nprint(\"i squared:\", pair(1j * 1j))", "out": "z: 1.732051 1.000000\nw: 1.500000 2.598076\nzw: 0.000000 6.000000\nmoduli: 2.000000 3.000000 6.000000\nangles (radians): 0.523599 1.047198 1.570796\nangle sum / principal: 3.665191 -2.617994\ni power 0 times z: 1.732051 1.000000\ni power 1 times z: -1.000000 1.732051\ni power 2 times z: -1.732051 -1.000000\ni power 3 times z: 1.000000 -1.732051\ni power 4 times z: 1.732051 1.000000\ni squared: -1.000000 0.000000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="018_complex_multiplication.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# EXAMPLE ONLY. This file is NOT under .github/workflows/, so GitHub never runs it here.
+#
+# Drift detection: every weekday morning, plan each environment with the read-only role.
+# Exit code 2 from `terraform plan -detailed-exitcode` means reality no longer matches the
+# code (someone changed something by hand, or a dependency changed). The job then fails,
+# which notifies the repository's watchers; it never applies anything.
+name: terraform-drift
+
+on:
+  schedule:
+    - cron: "17 6 * * 1-5" # 06:17 UTC, Monday to Friday; scheduled runs use the default branch
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, stage, prod]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DRIFT_ROLE_ARN }}
+          role-session-name: drift-${{ matrix.environment }}-${{ github.run_id }}
+          aws-region: us-east-1
+      - name: Plan and report drift
+        working-directory: terraform/environments/${{ matrix.environment }}
+        run: |
+          ACCOUNT=$(sed -n 's/^account_id *= *"\([0-9]*\)"/\1/p' terraform.tfvars)
+          ROLE="arn:aws:iam::${ACCOUNT}:role/terraform-plan"
+          printf 'assume_role = { role_arn = "%s" }\n' "$ROLE" > role.s3.tfbackend
+          terraform init -input=false -backend-config=${{ matrix.environment }}.s3.tfbackend -backend-config=role.s3.tfbackend
+          set +e
+          terraform plan -input=false -lock=false -detailed-exitcode -no-color -var="terraform_role_arn=${ROLE}" > drift.txt 2>&1
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            { echo "### Drift in ${{ matrix.environment }}"; echo '```'; tail -c 60000 drift.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          exit "$code"

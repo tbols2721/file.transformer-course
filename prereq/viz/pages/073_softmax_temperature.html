@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift the logits, change the temperature</title>
+<meta name="viz:lesson" content="073">
+<meta name="viz:lesson-path" content="prereq/lessons/09_information_and_learning/073_stable_log_sum_exp_softmax_and_log_loss.md">
+<meta name="viz:unit" content="Information and learning">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A common shift preserves softmax probabilities; temperature changes the score differences and therefore the probabilities.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Shift the logits, change the temperature</h1>
+  <p class="viz-idea">A common shift preserves softmax probabilities; temperature changes the score differences and therefore the probabilities.</p>
+  <p class="viz-lesson">Belongs to lesson 073, <i>Stable log-sum-exp, softmax and log loss</i>, the part "Idea 5: temperature divides the scores"
+    (<code>prereq/lessons/09_information_and_learning/073_stable_log_sum_exp_softmax_and_log_loss.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\ndef softmax(scores):\n    m = max(scores)\n    weights = [math.exp(z-m) for z in scores]\n    total = sum(weights)\n    return [w/total for w in weights], m + math.log(total)\nbase = [2, 1, 0]\nfor T, c in [(1, 0), (1, 100), (1, -2), (0.25, 0), (10, 0), (1, 1000), (1, -1000)]:\n    scores = [z/T+c for z in base]\n    probs, A = softmax(scores)\n    print(\"T, c:\", T, c, \"p:\", *(f\"{p:.6f}\" for p in probs))\n    print(\"max, A, upper:\", *(f\"{v:.6f}\" for v in [max(scores), A, max(scores)+math.log(3)]))\ntry:\n    math.exp(1000)\nexcept OverflowError:\n    print(\"direct exp(1000): overflow\")\nprint(\"direct exp(-1000):\", math.exp(-1000))\nfor T, c in [(1, 100), (0.5, 0)]:\n    probs, A = softmax([z/T+c for z in [math.log(2), 0, 0]])\n    print(\"exact example, first probability:\", f\"{probs[0]:.6f}\")", "out": "T, c: 1 0 p: 0.665241 0.244728 0.090031\nmax, A, upper: 2.000000 2.407606 3.098612\nT, c: 1 100 p: 0.665241 0.244728 0.090031\nmax, A, upper: 102.000000 102.407606 103.098612\nT, c: 1 -2 p: 0.665241 0.244728 0.090031\nmax, A, upper: 0.000000 0.407606 1.098612\nT, c: 0.25 0 p: 0.981690 0.017980 0.000329\nmax, A, upper: 8.000000 8.018479 9.098612\nT, c: 10 0 p: 0.367165 0.332225 0.300610\nmax, A, upper: 0.200000 1.201943 1.298612\nT, c: 1 1000 p: 0.665241 0.244728 0.090031\nmax, A, upper: 1002.000000 1002.407606 1003.098612\nT, c: 1 -1000 p: 0.665241 0.244728 0.090031\nmax, A, upper: -998.000000 -997.592394 -996.901388\ndirect exp(1000): overflow\ndirect exp(-1000): 0.0\nexact example, first probability: 0.500000\nexact example, first probability: 0.666667"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="073_softmax_temperature.js"></script>
+</body>
+</html>

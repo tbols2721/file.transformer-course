@@ -1,0 +1,36 @@
+{
+  "base": "c46747f6c8eede1caf0848a575aae7a3ef94f888",
+  "headings": [
+    "# Chapter 5: Sequences before Transformers",
+    "### \ud83e\udde0 Think: the question behind this chapter",
+    "## 5.1 What makes sequences special",
+    "## 5.2 Tokenization: chopping text into pieces",
+    "### How BPE learns its vocabulary (worked example)",
+    "### Special tokens",
+    "## 5.3 Embeddings and the context problem",
+    "## 5.4 Generating sequences: the autoregressive idea",
+    "## 5.5 Recurrent Neural Networks (RNNs)",
+    "### Problem 1: it's sequential, so it can't be parallelized",
+    "### Problem 2: long-range dependencies are hard (vanishing gradients)",
+    "## 5.6 LSTMs and GRUs: RNNs with gates",
+    "## 5.7 Sequence-to-sequence (seq2seq) and its bottleneck",
+    "## 5.8 The first attention: let the decoder look back (2014\u20132015)",
+    "## 5.9 Convolutional sequence models",
+    "## 5.10 The leap: attention is all you need",
+    "### \ud83d\udd2c Do: an experiment, end to end",
+    "### \ud83d\udee0 Build: the artefact",
+    "### \ud83d\udde3 Speak: explain it out loud",
+    "### \ud83d\udcd3 Act: the researcher's log",
+    "# Research log entry: Chapter 5, sequences before Transformers",
+    "## \u2705 Check yourself"
+  ],
+  "prefix_sha256": "d59a8cde02ef75a007a60d4d73fb44e7ff0cbfe342fa15b401e9baf2bd47bd83",
+  "suffix_sha256": "c2c9296e5c7475679c5c140fd0c7f2dcab16861870e7ac0ba98f85dea3b9e5ea",
+  "authorized_suffix_changes": [
+    {
+      "before": "This chapter has no code file of its own; the script reuses the BPE code from Chapter 14",
+      "after": "This BPE experiment reuses the tokenizer code from Chapter 14",
+      "reason": "Parent integration review authorized correcting the stale no-code-file claim after adding sequence_memory.py; tokenizer experiment behavior is unchanged."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind samples into Fourier coefficients</title>
+<meta name="viz:lesson" content="066">
+<meta name="viz:lesson-path" content="prereq/lessons/08_deeper_linear_algebra/066_complex_roots_factorization_and_eigenvalues.md">
+<meta name="viz:unit" content="Deeper linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Multiply each sample by a rotating unit number, add the arrows, and record the length of their sum.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Wind samples into Fourier coefficients</h1>
+  <p class="viz-idea">Multiply each sample by a rotating unit number, add the arrows, and record the length of their sum.</p>
+  <p class="viz-lesson">Belongs to lesson 066, <i>Complex roots, factorization, and eigenvalues</i>, the part "Step by step: the discrete Fourier transform, from the eigenvectors of a cyclic shift"
+    (<code>prereq/lessons/08_deeper_linear_algebra/066_complex_roots_factorization_and_eigenvalues.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import cmath\nimport math\nfor x in ([1, 2, 3, 4], [math.cos(2 * math.pi * 3 * n / 16) for n in range(16)]):\n    N = len(x)\n    X = []\n    for k in range(N):\n        total = sum(x[n] * cmath.rect(1.0, -2 * math.pi * k * n / N) for n in range(N))\n        X.append(total)\n    clean = lambda v: 0.0 if abs(v) < 0.0000005 else v\n    print(\"N =\", N)\n    for k, value in enumerate(X):\n        print(f\"{k}: {clean(value.real):.6f} {clean(value.imag):+.6f}i |X|={abs(value):.6f}\")", "out": "N = 4\n0: 10.000000 +0.000000i |X|=10.000000\n1: -2.000000 +2.000000i |X|=2.828427\n2: -2.000000 +0.000000i |X|=2.000000\n3: -2.000000 -2.000000i |X|=2.828427\nN = 16\n0: 0.000000 +0.000000i |X|=0.000000\n1: 0.000000 +0.000000i |X|=0.000000\n2: 0.000000 +0.000000i |X|=0.000000\n3: 8.000000 +0.000000i |X|=8.000000\n4: 0.000000 +0.000000i |X|=0.000000\n5: 0.000000 +0.000000i |X|=0.000000\n6: 0.000000 +0.000000i |X|=0.000000\n7: 0.000000 +0.000000i |X|=0.000000\n8: 0.000000 +0.000000i |X|=0.000000\n9: 0.000000 +0.000000i |X|=0.000000\n10: 0.000000 +0.000000i |X|=0.000000\n11: 0.000000 +0.000000i |X|=0.000000\n12: 0.000000 +0.000000i |X|=0.000000\n13: 8.000000 +0.000000i |X|=8.000000\n14: 0.000000 +0.000000i |X|=0.000000\n15: 0.000000 +0.000000i |X|=0.000000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="066_dft_winding.js"></script>
+</body>
+</html>

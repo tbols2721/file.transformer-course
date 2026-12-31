@@ -1,0 +1,5 @@
+# Observed Spark environment; not an installation recipe
+torch==2.14.1+cu130
+numpy==2.5.2
+matplotlib==3.11.2
+pytest==9.1.1

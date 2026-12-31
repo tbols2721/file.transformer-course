@@ -1,0 +1,22 @@
+{
+  "_what_this_is": "A DATED EXAMPLE, not a price list. us-east-1, on-demand, standard tier. Read on 2026-12-08. Prices change: look each number up again on the pricing page before you rely on a total.",
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+  "looked_up_on": "2026-12-08",
+  "default": "claude-haiku-4-5-us",
+  "models": {
+    "claude-haiku-4-5-us": {
+      "label": "Claude Haiku 4.5 through the us. geographic profile, us-east-1",
+      "input_per_million_usd": "1.10",
+      "output_per_million_usd": "5.50",
+      "cache_read_per_million_usd": "0.11",
+      "cache_write_per_million_usd": "1.375"
+    },
+    "claude-haiku-4-5-global": {
+      "label": "Claude Haiku 4.5 through the global. profile, us-east-1",
+      "input_per_million_usd": "1.00",
+      "output_per_million_usd": "5.00",
+      "cache_read_per_million_usd": "0.10",
+      "cache_write_per_million_usd": "1.25"
+    }
+  }
+}

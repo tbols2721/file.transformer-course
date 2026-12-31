@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scores become attention weights</title>
+<meta name="viz:lesson" content="DOC03">
+<meta name="viz:lesson-path" content="prereq/documents/03_transformer/TUTORIAL.md">
+<meta name="viz:unit" content="Papers rebuilt">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Turn each query’s scores into a weighted average, then remove future connections with the causal mask.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Scores become attention weights</h1>
+  <p class="viz-idea">Turn each query’s scores into a weighted average, then remove future connections with the causal mask.</p>
+  <p class="viz-lesson">Belongs to lesson DOC03, <i>The Transformer</i>, the part "equation (1), scaled dot-product attention"
+    (<code>prereq/documents/03_transformer/TUTORIAL.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nQ = [[1, 0], [0, 1], [1, 1]]\nK = [[1, 1], [2, 0], [0, 2]]\nV = [[1, 0], [0, 1], [2, 2]]\nd_k = 2\nfor scaling, mask in ((True, False), (False, False), (True, True)):\n    print(\"scaling\", scaling, \"mask\", mask)\n    for i, q in enumerate(Q):\n        scores = [sum(a * b for a, b in zip(q, k)) / (math.sqrt(d_k) if scaling else 1) for k in K]\n        scores = [-math.inf if mask and j > i else s for j, s in enumerate(scores)]\n        exps = [math.exp(s - max(scores)) for s in scores]\n        weights = [e / sum(exps) for e in exps]\n        out = [sum(w * v[c] for w, v in zip(weights, V)) for c in range(2)]\n        print(\"scores\", [round(s, 6) for s in scores])\n        print(\"weights\", [round(w, 6) for w in weights], f\"sum {sum(weights):.6f}\")\n        print(\"output\", [round(o, 6) for o in out])\ntargets = [2, 4, 1]\nprint(\"shift\", [0] + targets[:-1], \"targets\", targets)", "out": "scaling True mask False\nscores [0.707107, 1.414214, 0.0]\nweights [0.283995, 0.575975, 0.140029] sum 1.000000\noutput [0.564054, 0.856034]\nscores [0.707107, 0.0, 1.414214]\nweights [0.283995, 0.140029, 0.575975] sum 1.000000\noutput [1.435946, 1.29198]\nscores [1.414214, 1.414214, 1.414214]\nweights [0.333333, 0.333333, 0.333333] sum 1.000000\noutput [1.0, 1.0]\nscaling False mask False\nscores [1.0, 2.0, 0.0]\nweights [0.244728, 0.665241, 0.090031] sum 1.000000\noutput [0.42479, 0.845302]\nscores [1.0, 0.0, 2.0]\nweights [0.244728, 0.090031, 0.665241] sum 1.000000\noutput [1.57521, 1.420512]\nscores [2.0, 2.0, 2.0]\nweights [0.333333, 0.333333, 0.333333] sum 1.000000\noutput [1.0, 1.0]\nscaling True mask True\nscores [0.707107, -inf, -inf]\nweights [1.0, 0.0, 0.0] sum 1.000000\noutput [1.0, 0.0]\nscores [0.707107, 0.0, -inf]\nweights [0.669762, 0.330238, 0.0] sum 1.000000\noutput [0.669762, 0.330238]\nscores [1.414214, 1.414214, 1.414214]\nweights [0.333333, 0.333333, 0.333333] sum 1.000000\noutput [1.0, 1.0]\nshift [0, 2, 4] targets [2, 4, 1]"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="DOC03_attention_weights.js"></script>
+</body>
+</html>

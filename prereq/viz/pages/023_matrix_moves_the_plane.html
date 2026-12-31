@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The columns move the plane</title>
+<meta name="viz:lesson" content="023">
+<meta name="viz:lesson-path" content="prereq/lessons/03_linear_algebra/023_matrices_and_linear_maps.md">
+<meta name="viz:unit" content="Linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Move the basis vectors to the matrix columns and carry every sum of them along with the grid.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>The columns move the plane</h1>
+  <p class="viz-idea">Move the basis vectors to the matrix columns and carry every sum of them along with the grid.</p>
+  <p class="viz-lesson">Belongs to lesson 023, <i>Matrices, composition and linear maps</i>, the part "what &quot;linear&quot; demands, and how a bias breaks it"
+    (<code>prereq/lessons/03_linear_algebra/023_matrices_and_linear_maps.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "M = [[2, 1], [0, -1]]\nx = (1, 1)\ndef apply(A, v):\n    return tuple(sum(row[j] * v[j] for j in range(2)) for row in A)\ncol1, col2 = apply(M, (1, 0)), apply(M, (0, 1))\nprint(\"columns =\", col1, col2)\nprint(\"Mx =\", apply(M, x))\nprint(\"column sum =\", tuple(x[0] * col1[i] + x[1] * col2[i] for i in range(2)))\nt = 0.5\nB = [[(1 - t) * int(i == j) + t * M[i][j] for j in range(2)] for i in range(2)]\nprint(\"t =\", t, \"B =\", B, \"Bx =\", apply(B, x))\nprint(\"prediction Mx =\", apply(M, (1, -1)))\nprint(\"flattened input =\", apply([[1, 1], [0, 0]], (1, -1)))", "out": "columns = (2, 0) (1, -1)\nMx = (3, -1)\ncolumn sum = (3, -1)\nt = 0.5 B = [[1.5, 0.5], [0.0, 0.0]] Bx = (2.0, 0.0)\nprediction Mx = (1, 1)\nflattened input = (0, 0)"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="023_matrix_moves_the_plane.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+environment               = "stage"
+account_id                = "123456789003"
+repository                = "acme/platform-infra"
+cost_center               = "cc-1234"
+inference_profile_id      = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+foundation_model_id       = "anthropic.claude-haiku-4-5-20251001-v1:0"
+inference_profile_regions = ["us-east-1", "us-east-2", "us-west-2"]
+reserved_concurrency      = 5
+throttle_rate_per_second  = 5
+throttle_burst            = 10
+monthly_budget_usd        = "40"

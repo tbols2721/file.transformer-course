@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two local rates multiply</title>
+<meta name="viz:lesson" content="040">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/040_product_quotient_and_chain_rules.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Follow a small interval through an inner function and an outer function, then compare the measured rate with their derivative product.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Two local rates multiply</h1>
+  <p class="viz-idea">Follow a small interval through an inner function and an outer function, then compare the measured rate with their derivative product.</p>
+  <p class="viz-lesson">Belongs to lesson 040, <i>Product, quotient, and chain rules</i>, the part "Step by step: the chain rule and its proof, with the zero increment in view"
+    (<code>prereq/lessons/05_calculus/040_product_quotient_and_chain_rules.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction as F\nu = lambda x: 3 * x * x - 1\nf = lambda v: v * v\nc = F(1)\na = u(c)\nprint(\"u(c), u_prime(c), f_prime(a), product:\", a, 6*c, 2*a, 2*a*6*c)\nfor h in (F(1, 10), F(1, 100), F(1, 1000)):\n    delta = u(c + h) - a\n    first, second = 2*a + delta, delta/h\n    direct = (f(u(c + h)) - f(a)) / h\n    print(f\"h={float(h):.3f} inner={float(second):.6f} outer={float(first):.6f} ratio={float(direct):.6f}\")\nprint(\"predictions:\", float(2*a*6*c*F(1, 20)), float(6 + 3*F(1, 50)))\nu = lambda x: F(0) if x >= 0 else x*x\nh = F(1, 10)\nprint(\"zero inner change:\", u(h)-u(0), \"direct quotient:\", (f(u(h))-f(u(0)))/h)", "out": "u(c), u_prime(c), f_prime(a), product: 2 6 4 24\nh=0.100 inner=6.300000 outer=4.630000 ratio=29.169000\nh=0.010 inner=6.030000 outer=4.060300 ratio=24.483609\nh=0.001 inner=6.003000 outer=4.006003 ratio=24.048036\npredictions: 1.2 6.06\nzero inner change: 0 direct quotient: 0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="040_chain_rule.js"></script>
+</body>
+</html>

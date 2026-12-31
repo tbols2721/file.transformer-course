@@ -1,0 +1,36 @@
+# On a pull request that touches the service: show what Terraform would change.
+# The job assumes a READ-ONLY role through GitHub's OIDC provider. No AWS key is stored in GitHub.
+# Read-only with one exception: planning takes the state lock, so the role may write and delete the
+# .tflock object next to the state file in the state bucket.
+name: plan
+on:
+  pull_request:
+    paths:
+      - "code/cloud/app/**"
+
+permissions:
+  id-token: write   # lets the job ask GitHub for a signed identity token
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: notesqa-plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/notesqa-plan
+          aws-region: us-east-1
+      - run: terraform -chdir=code/cloud/app/terraform init -input=false -backend-config=envs/prod.s3.tfbackend
+      - run: terraform -chdir=code/cloud/app/terraform plan -input=false -var-file=envs/prod.tfvars -out=tfplan
+      - run: terraform -chdir=code/cloud/app/terraform show -no-color tfplan > plan.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.txt

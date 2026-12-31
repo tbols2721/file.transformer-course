@@ -1,0 +1,3 @@
+# Accepted frozen protocol
+
+Read the full accepted frozen protocol (not included in public edition). `PROTOCOL_DRAFT.md` is its preserved historical filename, not a current scientific-draft status. The exact settings, ten scientific source identities, fixed 330-cell manifest, independent runnable acceptance, separate root release, first observations and prescribed exact replays remain bound to the original package. This learner pointer does not copy, rename, rehash or alter that scientific artifact. Read the report (not included in public edition) for observations and the actual manual model (not included in public edition) for equations in code.

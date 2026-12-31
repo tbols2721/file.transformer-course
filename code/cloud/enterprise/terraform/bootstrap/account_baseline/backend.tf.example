@@ -1,0 +1,14 @@
+# Step 2 of the bootstrap (see the lesson, "The bootstrap chicken-and-egg problem").
+# After the first `terraform apply` with local state has created the bucket:
+#   1. copy this file to backend.tf and fill in the bucket name from `terraform output`
+#   2. run `terraform init -migrate-state` and answer "yes" to copy the local state up
+#   3. delete the local terraform.tfstate* files only after `terraform state list` works
+terraform {
+  backend "s3" {
+    bucket       = "tfstate-acme-dev-123456789007"
+    key          = "bootstrap/account_baseline.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

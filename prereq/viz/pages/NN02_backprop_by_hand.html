@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backpropagation, one local product at a time</title>
+<meta name="viz:lesson" content="NN02">
+<meta name="viz:lesson-path" content="prereq/research/neural_networks/02_gradients_and_backpropagation.md">
+<meta name="viz:unit" content="Neural networks">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Fill the forward cache, then follow the loss backward to compute each parameter gradient.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Backpropagation, one local product at a time</h1>
+  <p class="viz-idea">Fill the forward cache, then follow the loss backward to compute each parameter gradient.</p>
+  <p class="viz-lesson">Belongs to lesson NN02, <i>Gradients and backpropagation</i>, the parts "the chain rule follows a path through a computation", "derive the output error signal", "propagate the signal through hidden neurons" and "a complete hand gradient"
+    (<code>prereq/research/neural_networks/02_gradients_and_backpropagation.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\ndef check(x, y, W, b, v, c):\n    a = [b[j] + sum(w * t for w, t in zip(row, x)) for j, row in enumerate(W)]\n    h = [math.tanh(t) for t in a]\n    z = c + sum(w * t for w, t in zip(v, h))\n    p = 1 / (1 + math.exp(-z))\n    loss = max(0, z) - y * z + math.log1p(math.exp(-abs(z)))\n    delta = p - y\n    hidden_delta = [delta * w * (1 - t * t) for w, t in zip(v, h)]\n    gradient = [d * t for d in hidden_delta for t in x] + hidden_delta + [delta * t for t in h] + [delta]\n    show = lambda values: \" \".join(f\"{(0.0 if t == 0 else t):.6f}\" for t in values)\n    print(\"a; h; z; p; loss:\", show(a + h + [z, p, loss]))\n    print(\"delta; hidden_delta:\", show([delta] + hidden_delta))\n    print(\"gradient W; b; v; c:\", show(gradient))\ncheck([2, -1], 0, [[0.5, 0.2], [-0.3, 0.4]], [0.1, -0.2], [0.6, -0.5], 0.3)\ncheck([2], 1, [[0]], [0], [3], 0)", "out": "a; h; z; p; loss: 0.900000 -1.200000 0.716298 -0.833655 1.146606 0.758890 1.422504\ndelta; hidden_delta: 0.758890 0.221710 -0.115738\ngradient W; b; v; c: 0.443420 -0.221710 -0.231477 0.115738 0.221710 -0.115738 0.543592 -0.632653 0.758890\na; h; z; p; loss: 0.000000 0.000000 0.000000 0.500000 0.693147\ndelta; hidden_delta: -0.500000 -1.500000\ngradient W; b; v; c: -3.000000 -1.500000 0.000000 -0.500000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="NN02_backprop_by_hand.js"></script>
+</body>
+</html>

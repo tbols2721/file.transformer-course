@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two sides and the sign flip</title>
+<meta name="viz:lesson" content="007">
+<meta name="viz:lesson-path" content="prereq/lessons/01_foundations/007_expressions_equations_and_inequalities.md">
+<meta name="viz:unit" content="Foundations">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Move both sides together and watch which inputs still make the comparison true.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Two sides and the sign flip</h1>
+  <p class="viz-idea">Move both sides together and watch which inputs still make the comparison true.</p>
+  <p class="viz-lesson">Belongs to lesson 007, <i>Expressions, equations and inequalities</i>, the parts "solving one linear equation and why each move is allowed", "variables on both sides, and the three possible outcomes" and "inequalities, the sign flip, and interval notation"
+    (<code>prereq/lessons/01_foundations/007_expressions_equations_and_inequalities.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nx = Fraction(3)\nleft, right = 3 * x + 2, Fraction(11)\nprint(\"start:\", left, right)\nleft, right = left - 2, right - 2\nprint(\"subtract 2:\", left, right)\nprint(\"divide by 3:\", left / 3, right / 3)\nx = Fraction(5)\nleft, right = 2 * (x + 3), 5 * x - 9\nprint(\"both sides:\", left, right)\nprint(\"subtract 2x:\", left - 2 * x, right - 2 * x)\nprint(\"then add 9:\", left - 2 * x + 9, right - 2 * x + 9)\nprint(\"then divide by 3:\", (left - 2 * x + 9) / 3, (right - 2 * x + 9) / 3)\nprint(\"parallel height gap:\", 4 - 3, \"identical gap:\", 3 - 3)\nfor x in [2, 3, 4]:\n    print(x, 2 * x + 1 < 7, -2 * x - 1 > -7)\nprint(\"included endpoint:\", Fraction(12, -3))\nfor x in [-5, -4, -3]:\n    print(x, -3 * x >= 12, x <= -4)", "out": "start: 11 11\nsubtract 2: 9 9\ndivide by 3: 3 3\nboth sides: 16 16\nsubtract 2x: 6 6\nthen add 9: 15 15\nthen divide by 3: 5 5\nparallel height gap: 1 identical gap: 0\n2 True True\n3 False False\n4 False False\nincluded endpoint: -4\n-5 True True\n-4 True True\n-3 False False"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="007_two_sides_and_the_sign_flip.js"></script>
+</body>
+</html>

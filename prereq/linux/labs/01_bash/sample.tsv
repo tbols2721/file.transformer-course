@@ -1,0 +1,4 @@
+id	status	bytes
+job1	ok	0008
+job2	fail	09
+job3	ok	0

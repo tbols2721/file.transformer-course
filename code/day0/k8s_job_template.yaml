@@ -1,0 +1,25 @@
+# Documentation only: no cluster was created or contacted.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: day0-proof
+spec:
+  backoffLimit: 0 # Fail once rather than repeatedly consume resources.
+  activeDeadlineSeconds: 120
+  ttlSecondsAfterFinished: 600 # Retrieve logs before automatic cleanup.
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: proof
+          image: python:3.12-slim # CPU proof; a training image needs CUDA/PyTorch.
+          command: ["python", "-c", "import platform; print(platform.node())"]
+          resources:
+            requests:
+              cpu: "1"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "256Mi"
+              nvidia.com/gpu: 1 # Requires administrator-installed NVIDIA device plugin.
+# No persistent volume here. Training must mount lab-approved durable storage.

@@ -1,0 +1,4 @@
+# Example rules for §27b.6; no *.pt exclusion, because datasets use that suffix.
+*.tmp
+__pycache__/
+.venv/

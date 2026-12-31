@@ -1,0 +1,484 @@
+# 073 Stable log-sum-exp, softmax, and finite-logit log loss
+
+## Prerequisites
+
+Read [014 on exponentials and logarithms](../../../lessons/02_algebra/014_exponentials_and_logarithms.md),
+[041 on elementary derivatives](../../../lessons/05_calculus/041_elementary_and_inverse_derivatives.md),
+[046 on the multivariable chain rule](../../../lessons/05_calculus/046_multivariable_chain_rule_and_reverse_mode.md),
+[048 on convexity and smoothness](../../../lessons/05_calculus/048_convexity_smoothness_and_gradient_descent.md),
+and [063](../../../lessons/07_scientific_python/063_floating_point_rounding_and_error.md)–[064](../../../lessons/07_scientific_python/064_numpy_dtypes_ownership_and_numerical_contracts.md)
+on represented numbers and numerical interfaces. Probability-support,
+entropy, cross-entropy and KL chapter 072 is being authored separately;
+its acceptance is not asserted here. The finite-dimensional definitions and
+proofs needed for this lesson are supplied locally.
+
+## Learning goals
+
+Turn arbitrary finite scores into a probability vector. Derive the common
+shift identity, log probabilities, log-loss gradient and Hessian. Prove
+convexity, identify the null direction, and distinguish smoothness from
+strong convexity. Determine when a target has a finite logit optimizer and
+when only an unattained boundary infimum exists. Compute stable log
+probabilities without taking the logarithm of an underflowed probability.
+Distinguish exact real identities, stored inputs and rounded outputs.
+
+## Mental model
+
+A **logit** is an unconstrained real score assigned to a class. Only score
+differences affect the normalized probabilities. Adding the same number
+to all scores changes their common reference level, not their mathematical
+relative preference. Exponentiation converts score differences to positive
+ratios; normalization makes those positive numbers sum to one.
+
+A **target** is a fixed probability vector describing the desired class
+weights. A one-hot target puts weight one on one class and zero on the rest.
+A soft target can put positive weight on several classes. Log loss is the
+target-weighted negative log probability. A tiny predicted probability for
+a positive-target class receives a large penalty.
+
+The exact normalization and the numerical representation are separate.
+Finite real logits predict every class with positive probability. A computer
+can store a tiny positive probability as zero; that is information loss,
+not a proof that the exact model excluded the class. A flat computed tail
+does not prove that an exact loss attained its infimum.
+
+## Speaking the language
+
+| Symbol or term | Read aloud | Meaning |
+| --- | --- | --- |
+| K≥2 | “K at least two” | Number of classes in this lesson |
+| z∈ℝ^K | “z in real K-space” | Column vector of finite real logits |
+| A(z) | “A of z” | Log-sum-exp, the logarithm of the exponential normalizer |
+| p_i(z) | “p sub i of z” | Probability assigned to class i |
+| ℓ_i(z) | “ell sub i of z” | Log probability of class i |
+| t_i | “t sub i” | Nonnegative target weight, with total one |
+| S={i:t_i>0} | “S is the support of t” | Classes with positive target weight |
+| 1 | “the all-ones vector” | Column vector with every entry one |
+| δ_ij | “Kronecker delta i j” | One when i=j, zero otherwise |
+| ∇L, H | “gradient of L, Hessian” | First-derivative vector and second-derivative matrix |
+| span{1} | “span of ones” | All common-shift directions c1 |
+| 1⊥ | “ones perpendicular” | Vectors with coordinate sum zero |
+| infimum | “infimum” | Greatest lower bound; it need not be reached |
+| gauge | “gauge” | A chosen reference representative of a common-shift class |
+
+Every vector here is a column unless a transpose is shown. Products such
+as tᵀz are scalars. The Hessian has shape(K,K); its nullspace concerns
+directions in logit space. These shape statements precede implementation.
+
+## Normalize scores and recover log ratios
+
+For finite real z define
+
+```text
+A(z) = log(Σ_i exp(z_i))
+p_i(z) = exp(z_i)/Σ_j exp(z_j) = exp(z_i−A(z))
+ℓ_i(z) = log p_i(z) = z_i−A(z).
+```
+
+Every exponential is positive, so p_i>0 and Σ_i p_i=1. Thus p lies in the
+strictly positive interior of the probability simplex. Its **log odds**
+obey log(p_i/p_j)=z_i−z_j. This explains which part of the scores matters.
+For z=(log 2,0,0), the exponential weights are(2,1,1), so
+p=(1/2,1/4,1/4). The raw scores need not themselves be probabilities.
+
+For any real c, exp(z_i+c)=exp(c)exp(z_i). The normalizer gains a common
+factor exp(c), hence
+
+```text
+A(z+c1)=A(z)+c
+p(z+c1)=p(z)
+ℓ(z+c1)=ℓ(z).
+```
+
+These are identities in real arithmetic. Computing z+c in float64 is an
+additional operation which can change stored differences. Its limitations
+do not contradict the identities.
+
+## Derive the gradient and Hessian before naming the loss
+
+Differentiate the exponential sum and then the logarithm:
+∂A/∂z_i=exp(z_i)/Σ_j exp(z_j)=p_i. Differentiating
+p_i=exp(z_i−A(z)) gives
+
+```text
+∂p_i/∂z_j = p_i(δ_ij−p_j).
+```
+
+The Kronecker delta comes from ∂z_i/∂z_j. In matrix form the derivative
+of p, which is also the Hessian of A, is
+
+```text
+H(z)=diag(p)−ppᵀ.
+```
+
+Now fix t_i≥0 and Σ_i t_i=1. Define log loss (cross-entropy with this fixed
+target) by
+
+```text
+L_t(z)=−Σ_i t_i log p_i(z)=A(z)−tᵀz
+∇L_t(z)=p(z)−t
+H_L(z)=diag(p)−ppᵀ.
+```
+
+A zero target weight contributes zero because each finite-logit log p_i
+is finite. The target is fixed during differentiation. Since Σp_i=Σt_i=1,
+the gradient sums to zero. Since H1=p−p(Σp_i)=0, common shifts form a
+null direction. Also L_t(z+c1)=L_t(z); the target unit sum is essential.
+Changing t into arbitrary weights of a different total changes this formula.
+
+For a fixed feature vector x∈ℝ^d and scores z=Wᵀx+b with W of shape(d,K),
+the chain rule gives ∇_W L=x(p−t)ᵀ and ∇_b L=p−t. This is a derivative
+for fixed features and this affine score map. It does not claim that a
+network with trainable nonlinear features is a convex optimization problem,
+or that every collection of targets can be fit by one such W.
+
+## The Hessian is a variance and the shift is its only exact null direction
+
+For v∈ℝ^K put a=Σ_i p_i v_i. Expand the quadratic form:
+
+```text
+vᵀHv = Σ_i p_i v_i² − (Σ_i p_i v_i)²
+      = Σ_i p_i(v_i−a)² ≥ 0.
+```
+
+It is the variance of the coordinate values v_i under weights p_i.
+Therefore H is positive semidefinite and L is convex. Because every exact
+p_i>0, the sum vanishes exactly when all v_i=a: v is constant. Thus the
+nullspace is precisely span{1}. A full-space positive-definite claim would
+contradict the shift identity.
+
+Choose the gauge 1ᵀz=0 by subtracting the real arithmetic mean. On the
+subspace 1⊥, every nonzero direction has positive curvature. Along any
+nonconstant segment in that subspace the second derivative is positive,
+so the restriction is strictly convex. This removes the shift ambiguity;
+it does not supply a global positive curvature lower bound.
+
+Indeed, with p_min=min_i p_i and 1ᵀv=0,
+
+```text
+vᵀHv ≥ p_min Σ_i(v_i−a)²
+      = p_min(‖v‖²+K a²) ≥ p_min‖v‖².
+```
+
+If |z_i|≤M, each numerator is at least exp(−M) and the denominator is at
+most K exp(M), so p_min≥exp(−2M)/K. This supplies a positive lower bound
+on that bounded convex domain within the gauge. It becomes arbitrarily
+small as logits separate without bound. For binary probabilities tending
+to(1,0), H tends to zero, even on the remaining one-dimensional gauge.
+Strict convexity on the gauge is compatible with no global strong convexity.
+
+There is, however, a global upper curvature bound. Row i of H has absolute
+sum p_i(1−p_i)+Σ_{j≠i}p_i p_j=2p_i(1−p_i)≤1/2. For an eigenpair Hv=λv,
+choose a coordinate r with |v_r| maximal and nonzero. Then
+|λ||v_r|≤Σ_j |H_rj||v_j|≤(1/2)|v_r|. Hence all eigenvalues lie in[0,1/2]
+and ‖H‖₂≤1/2. Integrating the Hessian along a segment gives
+‖∇L(y)−∇L(x)‖≤(1/2)‖y−x‖. This is a global smoothness bound, not a
+global strong-convexity bound. Binary p=(1/2,1/2) attains curvature 1/2.
+
+## Positive targets have finite optimizers; target zeros have only an infimum
+
+If every t_i>0, choose z_i=log t_i+c. Since Σt_i=1, normalization yields
+p=t, so ∇L=0. Convexity makes it a global minimizer. Conversely any finite
+minimizer has zero gradient, so p=t and z_i=log t_i+c. These are exactly
+the finite minimizers; choosing a gauge makes the representative unique.
+The minimum is H(t)=−Σ_i t_i log t_i.
+
+Now suppose some target entries are zero. A finite real logit still has
+p_i>0 there, so p=t cannot hold. The differentiable convex function has
+no stationary point and no finite minimizer. We must still determine its
+infimum; absence of a stationary point alone does not determine its value.
+
+Let S={i:t_i>0}, a nonempty proper subset. Define H(t) using the convention
+0 log 0=0. For u>0, log u≤u−1: the derivative of u−1−log u is 1−1/u,
+negative below 1, positive above 1, and the minimum at 1 is 0. Apply this with
+u=p_i/t_i on S:
+
+```text
+L_t(z)−H(t) = Σ_{i∈S} t_i log(t_i/p_i)
+           ≥ Σ_{i∈S}(t_i−p_i)
+           = 1−Σ_{i∈S}p_i > 0.
+```
+
+The strict inequality uses positive probability outside S. For the reverse
+approximation choose z_i=log t_i on S and z_i=−a outside S, where a grows
+to infinity. If r=|Sᶜ|, its normalizer is 1+r exp(−a) and
+
+```text
+L_t(z)=H(t)+log(1+r exp(−a)) → H(t).
+```
+
+Therefore the infimum is H(t), and every finite logit loss is strictly
+above it. The missing optimizer would require excluded-class logits to
+separate infinitely from the supported ones. Changing the reference gauge
+does not make those relative differences finite.
+
+For t=(1/2,1/2,0), z=(0,0,−a) gives
+L=log(2+exp(−a))>log 2 for every finite a. Its loss gap is
+log(1+exp(−a)/2), a form which can be computed with log1p. For a binary
+one-hot target t=(1,0), z=(0,−a) gives L=log(1+exp(−a))>0, tending to zero.
+The broader closed-simplex entropy/KL interpretation belongs to 072;
+finite logits specifically describe its strictly positive interior.
+
+## Worked exact derivative example
+
+Use rational probabilities to inspect derivatives without rounding them.
+These correspond to z=(log 2,0,0). Predict the null residual and curvature
+in direction v=(1,−1,0) before running.
+
+```python-stage
+from fractions import Fraction as F
+
+p = [F(1, 2), F(1, 4), F(1, 4)]
+h = [[(p[i] if i == j else F(0)) - p[i] * p[j]
+      for j in range(3)] for i in range(3)]
+v = [1, -1, 0]
+print("probabilities", [str(x) for x in p])
+print("Hessian first row", [str(x) for x in h[0]])
+print("ones residual", [str(sum(row)) for row in h])
+print("curvature", sum(v[i] * h[i][j] * v[j]
+                       for i in range(3) for j in range(3)))
+```
+
+Expected output:
+
+```text
+probabilities ['1/2', '1/4', '1/4']
+Hessian first row ['1/4', '-1/8', '-1/8']
+ones residual ['0', '0', '0']
+curvature 11/16
+```
+
+The curvature is(1/2+1/4)−(1/2−1/4)²=11/16. The direction has squared
+norm 2, so its Rayleigh quotient is 11/32, within the upper bound 1/2.
+
+## Compute centered log probabilities directly
+
+Let m=max_i z_i, d_i=z_i−m and s=Σ_i exp(d_i). In exact arithmetic
+d_i≤0, at least one d_i=0, and 1≤s≤K. Thus
+
+```text
+A(z)=m+log s
+log p_i=d_i−log s
+L_t=log s−Σ_i t_i d_i.
+```
+
+Subtract the maximum before exponentiating. To compute log probabilities,
+keep the centered expression; forming a large A and then subtracting it
+from each large z can lose the small log normalization. Do not instead
+compute log of stored softmax probabilities: those can underflow to zero.
+
+The following scalar example uses the centered formula and shows the
+represented-input distinction without claiming rigorous machine bounds.
+
+```python-stage
+import math
+
+def log_probs(z):
+    d = [x - max(z) for x in z]
+    if not all(math.isfinite(x) for x in d):
+        raise ValueError("unsupported difference range")
+    log_s = math.log(math.fsum(math.exp(x) for x in d))
+    return [x - log_s for x in d]
+
+base = log_probs([0.0, 1.0, 2.0])
+shifted = log_probs([1000.0, 1001.0, 1002.0])
+print("log probabilities", [f"{x:.6f}" for x in shifted])
+print("moderate shift identical", base == shifted)
+tiny = math.exp(-1000.0)
+print("stored tiny probability", tiny)
+print("stable target loss", f"{-log_probs([0.0, -1000.0])[1]:.6f}")
+try:
+    math.log(tiny)
+except ValueError:
+    print("log of stored zero rejected")
+stored = [x + 1e16 for x in [0.0, 1.0, 2.0]]
+print("stored relative differences", [x - stored[0] for x in stored])
+print("tied huge log probabilities", [f"{x:.6f}" for x in log_probs([1e308, 1e308])])
+try:
+    log_probs([1e308, -1e308])
+except ValueError:
+    print("opposite extreme range rejected")
+```
+
+Expected output:
+
+```text
+log probabilities ['-2.407606', '-1.407606', '-0.407606']
+moderate shift identical True
+stored tiny probability 0.0
+stable target loss 1000.000000
+log of stored zero rejected
+stored relative differences [0.0, 0.0, 2.0]
+tied huge log probabilities ['-0.693147', '-0.693147']
+opposite extreme range rejected
+```
+
+Several boundaries remain despite the stabilization:
+
+- Direct exp(1000) overflows in binary64. Centered exp(−2),exp(−1),1
+  remain representable and give the same stored differences as the unshifted
+  example.
+- At z=(0,−1000), the exact second probability is positive but its stored
+  value is zero. Its log probability is near −1000 and its classification
+  loss near 1000. Computing log(stored0) cannot recover that finite value.
+- At z=(10^308,10^308), centered log probabilities remain−log 2. The
+  rounded A=m+log 2 can equal m, so z−A returns 0 and incorrectly predicts
+  log probabilities of zero for both classes.
+- At opposite extremes, z−max(z) itself overflows. Finite input does not
+  imply finite intermediates; the helper rejects this unsupported range.
+- At offset 10^16, forming z+c has already erased the middle increment.
+  The centered formula correctly normalizes the stored logits, whose relative
+  differences are(0,0,2). It cannot restore the intended differences(0,1,2).
+
+For a one-hot target and a sufficiently separated finite logit, computed
+p can be exactly one-hot and the computed gradient/Hessian can vanish.
+The exact loss still has no finite minimizer. Similarly, a rounded loss
+gap can become zero. Underflow changes what the computer can distinguish,
+not the support or attainment theorem.
+
+## A deliberate runnable numerical interface
+
+The staged [float64 helper](stable_logits.py) implements the centered formula
+without calling a library softmax or optimizer. Its accepted logits are
+ordinary base np.ndarray vectors of native float64, length at least 2,
+finite entries; it owns returned storage and preserves caller values.
+Read-only and noncontiguous ordinary arrays are accepted. Lists, wrong
+dtypes/shapes, ndarray subclasses and nonfinite input are rejected.
+
+For cross_entropy, the stored target entries must be finite, nonnegative,
+same shape and sum to one **exactly as binary rational numbers**. It checks
+that sum with Fraction; it does not silently renormalize. For example,
+(1/2,1/4,1/4) is accepted, while three stored copies of float64(1/3) are
+excluded by this deliberately strict teaching policy. This is an API choice,
+not a claim that ordinary numerical classification libraries must use it.
+The exact mathematical uniform target is valid, and one-hot/half/quarter
+fixtures meet this representation policy. Approximate soft labels and
+smoothing remain valid mathematical ideas; a reusable multiclass API needs
+its own declared normalization/mass policy.
+
+Nonfinite centered differences, log probabilities, aggregates or loss
+reject. Negative exponential/division underflow is permitted and counted
+separately. Exact finite-logit support stays full. Returned derivatives are
+rounded quantities, and the target-based finite-minimizer-exists flag says
+whether this fixed-target objective has some finite optimizer; it does not
+say that the supplied logits already minimize it. A frozen dataclass does
+not make its contained arrays immutable or create a security boundary.
+
+## Translation practice
+
+Translate “only score differences matter” into log(p_i/p_j)=z_i−z_j and
+p(z+c1)=p(z). Translate “the common reference is redundant” into H1=0.
+Translate “the loss is convex but full-space curvature is singular” into
+vᵀHv≥0 with equality on span{1}. Translate “target zero” into no finite
+logit minimizer, rather than into permission to declare an exact predicted
+probability zero from a stored underflow. Translate “stable” into this
+specific finite-range/intermediate/underflow contract, not exact arithmetic.
+
+## Exercises
+
+1. Normalize z=(log 3,log 2,0). Recover the score difference from p₁/p₂.
+2. Prove all four common-shift identities, including the target premise
+   required for loss invariance. What happens if the target total is2?
+3. Derive the softmax Jacobian and log-loss gradient entry by entry. State
+   their shapes and show the gradient coordinate sum.
+4. At p=(1/2,1/4,1/4), compute the full Hessian and its curvature on
+   v=(1,−1,0). Explain why the all-ones direction has zero curvature.
+5. Prove the variance identity, characterize every exact null vector,
+   and explain strict convexity on the mean-zero gauge.
+6. Establish the bounded-logit lower curvature bound and the global
+   1/2 upper bound. Why does the latter not imply global strong convexity?
+7. For t=(1/2,1/4,1/4), find every finite optimizer, its gauge-fixed
+   representative and minimum loss.
+8. For t=(1/2,1/2,0), prove no finite optimizer exists and compute its
+   infimum using z=(0,0,−a). Express the loss gap with log1p.
+9. At z=(0,−1000), t=(0,1), explain why log(stored softmax) can fail
+   while a centered log loss remains finite. Does the exact support change?
+10. Analyze both z=(10^308,10^308) and z=(10^308,−10^308). Which
+    failure is cancellation and which is unsupported difference range?
+11. Analyze the stored inputs produced by adding 10^16 to(0,1,2).
+    Decide which reference probabilities a correct numerical test must use.
+12. For z=Wᵀx+b derive the weight/bias gradients. Explain why a computed
+    zero gradient under underflow does not prove finite attainment. Apply
+    the exact target-support theorem separately and name the helper's
+    target-sum policy.
+
+## Worked solutions
+
+1. Exponential weights are(3,2,1), total6, so p=(1/2,1/3,1/6).
+   p₁/p₂=3/2 and log(p₁/p₂)=log 3−log 2=z₁−z₂.
+2. Factor exp(c) from the normalizer to get A(z+c1)=A(z)+c. It cancels
+   in p, and subtracting shifted A from shifted z gives identical log p.
+   L=A−tᵀz changes by c(1−Σt_i); it is invariant for unit-sum t.
+   If total 2, that expression changes by −c. The original weighted loss
+   −Σt_i log p_i remains invariant, but its correct algebraic expression
+   is 2A−tᵀz, not A−tᵀz. The unit-sum premise prevents that mismatch.
+3. ∂A/∂z_j=p_j. Thus ∂p_i/∂z_j=p_i(δ_ij−p_j). The Jacobian is
+   shape(K,K); ∂L/∂z_j=p_j−t_j is a shape(K,) coordinate vector.
+   Its sum is1−1=0. Its derivative is diag(p)−ppᵀ because t is fixed.
+4. H rows are(1/4,−1/8,−1/8), (−1/8,3/16,−1/16),
+   (−1/8,−1/16,3/16). Each row sums to zero. The curvature is
+   1/4+3/16−2(−1/8)=11/16. The weighted variance of constant ones
+   is zero, agreeing with H1=0.
+5. Expand Σp_i(v_i−a)² using Σp_i=1 and a=Σp_i v_i to recover
+   Σp_i v_i²−a²=vᵀHv. Every coefficient p_i is positive, so equality
+   requires every v_i=a. A nonzero mean-zero vector cannot be constant.
+   Along each nonconstant mean-zero segment the scalar second derivative
+   is therefore positive, establishing strict convexity of the restriction.
+6. For mean-zero v, Σ(v_i−a)²=‖v‖²+K a². Multiplying by p_min
+   yields the lower bound; |z_i|≤M gives p_min≥exp(−2M)/K.
+   Each Hessian absolute row sum is2p_i(1−p_i)≤1/2; selecting a maximal
+   coordinate of an eigenvector bounds every eigenvalue by 1/2. Integrating
+   H along segments yields a 1/2-Lipschitz gradient. In binary logits with
+   p approaching(1,0), H approaches zero on the gauge as well, so there
+   is no global positive lower curvature bound on its unbounded domain.
+7. All finite optimizers are z=(log(1/2),log(1/4),log(1/4))+c1.
+   Their mean-zero representative is(2log 2/3,−log 2/3,−log 2/3).
+   The minimum is(1/2)log 2+(1/2)log 4=(3/2)log 2. There is a
+   unique representative after fixing the gauge, not a unique full vector.
+8. A finite p₃ is positive while t₃=0, so stationarity p=t is impossible.
+   Along the stated family p₁=p₂=1/(2+exp(−a)), and
+   L=log(2+exp(−a))=log 2+log1p(exp(−a)/2). The last term is positive
+   for every finite real a and tends to zero. The support lower-bound proof
+   establishes log 2 as the infimum over all logits, not merely this family.
+9. The exact second probability is exp(−1000)/(1+exp(−1000))>0.
+   Its stored value underflows to zero, making log(stored p₂) invalid or−∞.
+   Centered log p₂=−1000−log(1+exp(−1000)) remains near −1000,
+   giving finite loss near 1000. Exact support still contains both classes.
+10. For the tied vector d=(0,0), log probabilities are−log 2.
+    Forming rounded A≈10^308 then subtracting it loses this normalization;
+    that is cancellation of huge nearly equal represented quantities.
+    For opposite extremes, the second centered difference is−2·10^308,
+    outside finite float64 range. The deliberate helper rejects it rather
+    than pretending that all finite input logits have supported differences.
+11. The stored vector is(10^16,10^16,10^16+2). Relative to its first
+    entry it has differences(0,0,2), and centered differences(−2,−2,0).
+    A reference for the actual input normalizes those stored differences.
+    The intended real shift preserves(0,1,2), but that middle increment was
+    lost before normalization. Testing against that unavailable intended
+    vector would misattribute input representation loss to the algorithm.
+12. Since ∂z_j/∂W_ij=x_i, ∂L/∂W_ij=x_i(p_j−t_j), hence
+    ∇_W L=x(p−t)ᵀ of shape(d,K) and ∇_b L=p−t of shape(K,).
+    Underflow can make stored p equal a one-hot target, giving computed
+    gradient0, while exact finite p still has every entry positive. The
+    exact zero-target objective has no finite minimizer. The helper accepts
+    only nonnegative targets whose stored float64 values sum to one exactly
+    as binary rationals; it rejects approximate thirds and does not silently
+    normalize them. These are representation and attainment statements,
+    not conclusions inferred from a small computed gradient.
+
+## Checkpoint
+
+Explain why all finite exact logits have full support, why a common shift
+is a null direction, why the gauge is strictly convex without global strong
+convexity, and why positive and zero targets have different optimizer
+boundaries. Predict which finite-input cases overflow, underflow or erase
+differences before running. Use log probabilities directly, retain the
+finite-range rejection and underflow diagnostics, and interpret a computed
+zero tail through the exact theorem rather than as proof of attainment.
+
+The fixed [numerical protocol](PROTOCOL.md) declares the runnable helper
+and interaction's evidence scope. Follow the [source-hashed replay](verify073.py),
+[saved results](evidence073.json) and [observed limits](REPORT.md) to connect
+the formulas with code and execution. The separate entropy/support chapter 072
+will provide the broader probability interpretation once accepted; shared
+publication and later classification project integration are parent-owned.

@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "status": "in_progress",
+  "priority": "Bash first and deepest, with complete Linux engineering and systems programming scope retained",
+  "delivered_lessons": [
+    "lessons/01_bash/001_shell_commands_and_argument_vectors.md",
+    "lessons/01_bash/002_quoting_expansion_and_data_boundaries.md",
+    "lessons/01_bash/003_status_tests_and_control_flow.md",
+    "lessons/01_bash/004_pipelines_redirections_and_process_state.md",
+    "lessons/01_bash/005_functions_arrays_and_interfaces.md",
+    "lessons/01_bash/006_robust_scripts_and_failure_design.md",
+    "lessons/02_build_shell/007_building_a_small_shell.md",
+    "lessons/03_build_terminal/008_building_a_pty_terminal.md",
+    "lessons/04_bash_data/009_parameter_expansion_and_patterns.md",
+    "lessons/04_bash_data/010_records_bytes_and_argument_parsing.md",
+    "lessons/05_processes/011_traps_signals_and_child_ownership.md",
+    "lessons/05_processes/012_waiting_and_bounded_concurrency.md",
+    "lessons/06_files/013_paths_traversal_and_race_windows.md",
+    "lessons/06_files/014_text_processing_and_relational_streams.md",
+    "lessons/07_descriptors/015_descriptor_references_and_exec_inheritance.md",
+    "lessons/08_job_control/016_process_groups_sessions_and_terminal_ownership.md"
+  ],
+  "required_artifacts": [
+    "README.md",
+    "START_HERE.md",
+    "COURSE_MAP.md",
+    "BUILD_STATUS.md",
+    "references/TEACHING_STANDARD.md",
+    "references/ENVIRONMENT.md",
+    "references/SOURCES.md",
+    "tools/check_course.py",
+    "tools/check_bash_lab.py",
+    "labs/01_bash/README.md",
+    "labs/01_bash/record_audit.sh",
+    "labs/01_bash/REPORT.md",
+    "assessments/01_bash.md",
+    "assessments/01_bash_solutions.md",
+    "projects/01_mini_shell/README.md",
+    "projects/01_mini_shell/PROTOCOL.md",
+    "projects/01_mini_shell/mini_shell.py",
+    "projects/01_mini_shell/test_mini_shell.py",
+    "projects/01_mini_shell/verify.py",
+    "projects/01_mini_shell/REPORT.md",
+    "projects/02_terminal/README.md",
+    "projects/02_terminal/terminal.py",
+    "projects/02_terminal/test_terminal.py",
+    "projects/02_terminal/REPORT.md",
+    "projects/01_mini_shell/results.json",
+    "projects/02_terminal/verify.py",
+    "projects/02_terminal/results.json",
+    "labs/01_bash/results.json",
+    "tools/test_course_checker.py",
+    "labs/01_bash/sample.tsv",
+    "labs/01_bash/results_python314.json",
+    "projects/02_terminal/integration_results.json",
+    "tools/check_bash_data.py",
+    "verification/bash_data_check.json",
+    "labs/02_inventory/inventory.sh",
+    "labs/02_inventory/README.md",
+    "labs/02_inventory/REPORT.md",
+    "labs/02_inventory/fixture.json",
+    "labs/02_inventory/verify.py",
+    "labs/02_inventory/results.json",
+    "tools/check_bash_files.py",
+    "verification/bash_files_check.json",
+    "labs/03_descriptors/PRIMARY_SOURCES.md",
+    "labs/03_descriptors/README.md",
+    "labs/03_descriptors/PROTOCOL.md",
+    "labs/03_descriptors/REPORT.md",
+    "tools/check_descriptors.py",
+    "labs/03_descriptors/descriptor_lab.py",
+    "labs/03_descriptors/child_probe.py",
+    "labs/03_descriptors/bash_fixtures.sh",
+    "labs/03_descriptors/contract.py",
+    "labs/03_descriptors/test_descriptor_lab.py",
+    "labs/03_descriptors/test_receipt.py",
+    "labs/03_descriptors/evidence/native_results_relocated_attempt01.json",
+    "labs/03_descriptors/evidence/relocation-verification.json",
+    "labs/04_job_control/PRIMARY_SOURCES.md",
+    "labs/04_job_control/README.md",
+    "labs/04_job_control/PROTOCOL.md",
+    "labs/04_job_control/native_support.py",
+    "labs/04_job_control/worker_fixture.py",
+    "labs/04_job_control/session_fixture.py",
+    "labs/04_job_control/contract.py",
+    "labs/04_job_control/test_job_control.py",
+    "labs/04_job_control/test_receipt.py",
+    "tools/check_job_control.py",
+    "labs/04_job_control/REPORT.md",
+    "labs/04_job_control/evidence/native_results_relocated_attempt01.json",
+    "networking/README.md",
+    "networking/units/01_address_bits_and_prefixes.md",
+    "networking/units/02_frames_neighbors_and_bidirectional_routes.md",
+    "networking/units/03_sockets_tcp_udp_and_stream_contracts.md",
+    "networking/units/04_dns_dhcp_tls_and_application_identity.md",
+    "networking/ssh/sessions_remote_commands_stdio.md",
+    "networking/ssh/keys_host_identity_agents.md",
+    "networking/ssh/client_configuration_proxyjump.md",
+    "networking/units/05_ssh_forwarding_and_connection_ownership.md",
+    "networking/ssh/local_remote_dynamic_forwarding.md",
+    "networking/ssh/sftp_scp_rsync.md",
+    "networking/ssh/multiplexing_keepalives_cleanup.md",
+    "networking/ssh/book_access_diagnostics.md",
+    "networking/units/06_kernel_forwarding_and_nftables_policy.md",
+    "networking/units/07_nat_conntrack_and_inverse_reply_paths.md",
+    "networking/units/08_namespaces_links_vlans_and_container_paths.md",
+    "networking/units/09_tunnels_mtu_and_capacity.md",
+    "networking/units/10_diagnosis_and_reversible_repair.md",
+    "networking/guides/CODE_READING.md",
+    "networking/guides/NEW_PRIMARY_CLAIMS.md",
+    "networking/guides/PRIMARY_SOURCES.md",
+    "networking/guides/WORKED_CASES.md",
+    "networking/guides/VALIDATION_PLAN.md",
+    "networking/labs/SSH_PROTOCOL.md",
+    "networking/labs/ROUTING_NAT_PROTOCOL.md",
+    "networking/COVERAGE.json"
+  ],
+  "planned_stages": [
+    "Advanced Bash language and CLI design",
+    "Text processing and safe traversal",
+    "Processes signals and job control",
+    "Extended shell and C implementation",
+    "Full terminal protocol Unicode and graphical renderer",
+    "C and machine representation",
+    "Linux APIs",
+    "Concurrency and asynchronous IO",
+    "Networking and network operations",
+    "Storage filesystems and boot",
+    "Services and operations",
+    "Kernel development",
+    "Observability and performance",
+    "Isolation and defensive architecture",
+    "Offensive analysis and repair",
+    "Detection response and forensics",
+    "Distributed systems and platform design",
+    "Integrated engineering portfolio"
+  ],
+  "bash_example_counts": {
+    "lessons/01_bash/001_shell_commands_and_argument_vectors.md": 9,
+    "lessons/01_bash/002_quoting_expansion_and_data_boundaries.md": 12,
+    "lessons/01_bash/003_status_tests_and_control_flow.md": 14,
+    "lessons/01_bash/004_pipelines_redirections_and_process_state.md": 9,
+    "lessons/01_bash/005_functions_arrays_and_interfaces.md": 9,
+    "lessons/01_bash/006_robust_scripts_and_failure_design.md": 9,
+    "lessons/02_build_shell/007_building_a_small_shell.md": 3,
+    "lessons/03_build_terminal/008_building_a_pty_terminal.md": 0,
+    "lessons/04_bash_data/009_parameter_expansion_and_patterns.md": 10,
+    "lessons/04_bash_data/010_records_bytes_and_argument_parsing.md": 10,
+    "lessons/05_processes/011_traps_signals_and_child_ownership.md": 10,
+    "lessons/05_processes/012_waiting_and_bounded_concurrency.md": 9,
+    "lessons/06_files/013_paths_traversal_and_race_windows.md": 12,
+    "lessons/06_files/014_text_processing_and_relational_streams.md": 14,
+    "lessons/07_descriptors/015_descriptor_references_and_exec_inheritance.md": 0,
+    "lessons/08_job_control/016_process_groups_sessions_and_terminal_ownership.md": 0
+  },
+  "publication_candidate_lessons": [],
+  "descriptor_reference_delivery": {
+    "status": "implemented_independently_reviewed_verified_desktop",
+    "lesson": "lessons/07_descriptors/015_descriptor_references_and_exec_inheritance.md",
+    "native": "labs/03_descriptors/evidence/native_results_relocated_attempt01.json",
+    "report": "labs/03_descriptors/REPORT.md",
+    "scope": "Fixed owned file/pipe/direct-child observations; browser state models; no general supervision, containment, hard deadline or mastery claim",
+    "independent_acceptance": "../textbook/systems/reviews/canonical-linux015-focused-acceptance.json"
+  },
+  "job_control_publication": {
+    "status": "canonical_native_and_scoped_desktop_accepted",
+    "lesson": "lessons/08_job_control/016_process_groups_sessions_and_terminal_ownership.md",
+    "report": "labs/04_job_control/REPORT.md",
+    "copy_receipt": "../verification/linux016-integration-2026-10-04/copy_receipt.json",
+    "native_source_checkpoint": "../verification/linux016-integration-2026-10-04/native_source_checkpoint.json",
+    "scope": "Fixed owned process-group/session/terminal fixtures and browser state models; no full shell job-control implementation or general supervisor claim.",
+    "native": "labs/04_job_control/evidence/native_results_relocated_attempt01.json",
+    "native_independent_acceptance": "../verification/linux016-integration-2026-10-04/reviews/relocated-native-acceptance.json",
+    "desktop_independent_acceptance": "../verification/linux016-integration-2026-10-04/reviews/canonical-browser-acceptance.json"
+  },
+  "networking_track": {
+    "status": "delivered",
+    "overview": "networking/README.md",
+    "readings": [
+      {
+        "path": "networking/units/01_address_bits_and_prefixes.md",
+        "key": "NET-A",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/units/02_frames_neighbors_and_bidirectional_routes.md",
+        "key": "NET-B",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/units/03_sockets_tcp_udp_and_stream_contracts.md",
+        "key": "NET-C",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/units/04_dns_dhcp_tls_and_application_identity.md",
+        "key": "NET-D",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/ssh/sessions_remote_commands_stdio.md",
+        "key": "SSH-SESSIONS",
+        "kind": "SSH reading"
+      },
+      {
+        "path": "networking/ssh/keys_host_identity_agents.md",
+        "key": "SSH-IDENTITY",
+        "kind": "SSH reading"
+      },
+      {
+        "path": "networking/ssh/client_configuration_proxyjump.md",
+        "key": "SSH-CONFIG",
+        "kind": "SSH reading"
+      },
+      {
+        "path": "networking/units/05_ssh_forwarding_and_connection_ownership.md",
+        "key": "NET-E",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/ssh/local_remote_dynamic_forwarding.md",
+        "key": "SSH-FORWARDS",
+        "kind": "SSH reading"
+      },
+      {
+        "path": "networking/ssh/sftp_scp_rsync.md",
+        "key": "SSH-TRANSFER",
+        "kind": "SSH reading"
+      },
+      {
+        "path": "networking/ssh/multiplexing_keepalives_cleanup.md",
+        "key": "SSH-LIFECYCLE",
+        "kind": "SSH reading"
+      },
+      {
+        "path": "networking/ssh/book_access_diagnostics.md",
+        "key": "SSH-BOOK",
+        "kind": "SSH reading"
+      },
+      {
+        "path": "networking/units/06_kernel_forwarding_and_nftables_policy.md",
+        "key": "NET-F",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/units/07_nat_conntrack_and_inverse_reply_paths.md",
+        "key": "NET-G",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/units/08_namespaces_links_vlans_and_container_paths.md",
+        "key": "NET-H",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/units/09_tunnels_mtu_and_capacity.md",
+        "key": "NET-I",
+        "kind": "Networking unit"
+      },
+      {
+        "path": "networking/units/10_diagnosis_and_reversible_repair.md",
+        "key": "NET-J",
+        "kind": "Networking unit"
+      }
+    ],
+    "companions": [
+      {
+        "path": "networking/guides/CODE_READING.md",
+        "kind": "Code guide"
+      },
+      {
+        "path": "networking/guides/NEW_PRIMARY_CLAIMS.md",
+        "kind": "Primary sources"
+      },
+      {
+        "path": "networking/guides/PRIMARY_SOURCES.md",
+        "kind": "Primary sources"
+      },
+      {
+        "path": "networking/guides/WORKED_CASES.md",
+        "kind": "Worked examples"
+      },
+      {
+        "path": "networking/guides/VALIDATION_PLAN.md",
+        "kind": "Validation and scope"
+      },
+      {
+        "path": "networking/labs/SSH_PROTOCOL.md",
+        "kind": "Future guest protocol"
+      },
+      {
+        "path": "networking/labs/ROUTING_NAT_PROTOCOL.md",
+        "kind": "Future guest protocol"
+      }
+    ],
+    "coverage": "networking/COVERAGE.json"
+  }
+}

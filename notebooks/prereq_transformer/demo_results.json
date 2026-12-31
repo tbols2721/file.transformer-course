@@ -1,0 +1,2733 @@
+{
+  "baselines": {
+    "test": {
+      "constant": {
+        "exact": 0,
+        "examples": 24,
+        "reference_tokens": 108,
+        "token_matches": 37
+      },
+      "unchanged": {
+        "exact": 6,
+        "examples": 24,
+        "reference_tokens": 108,
+        "token_matches": 52
+      }
+    },
+    "train": {
+      "constant": {
+        "exact": 1,
+        "examples": 64,
+        "reference_tokens": 301,
+        "token_matches": 106
+      },
+      "unchanged": {
+        "exact": 3,
+        "examples": 64,
+        "reference_tokens": 301,
+        "token_matches": 123
+      }
+    },
+    "validation": {
+      "constant": {
+        "exact": 0,
+        "examples": 24,
+        "reference_tokens": 114,
+        "token_matches": 48
+      },
+      "unchanged": {
+        "exact": 2,
+        "examples": 24,
+        "reference_tokens": 114,
+        "token_matches": 54
+      }
+    }
+  },
+  "config": {
+    "d_ff": 32,
+    "d_model": 16,
+    "dropout": 0.1,
+    "epsilon": 1e-05,
+    "heads": 2,
+    "layers": 2,
+    "shared_vocab": false,
+    "tie_embeddings": false,
+    "vocab_size": 7
+  },
+  "constant_target": {
+    "tokens": [
+      3,
+      3,
+      3,
+      6,
+      2
+    ],
+    "training_count": 1
+  },
+  "final_teacher_forced": {
+    "test": {
+      "correct_tokens": 31,
+      "loss": 1.569817209061658,
+      "selected_tokens": 108,
+      "token_accuracy": 0.28703703703703703
+    },
+    "train": {
+      "correct_tokens": 94,
+      "loss": 1.477020587413893,
+      "selected_tokens": 301,
+      "token_accuracy": 0.3122923588039867
+    },
+    "validation": {
+      "correct_tokens": 42,
+      "loss": 1.4919621042290419,
+      "selected_tokens": 114,
+      "token_accuracy": 0.3684210526315789
+    }
+  },
+  "generated": {
+    "test": {
+      "complete": 0,
+      "exact": 0,
+      "examples": 24,
+      "reference_tokens": 108,
+      "token_matches": 30
+    },
+    "train": {
+      "complete": 2,
+      "exact": 0,
+      "examples": 64,
+      "reference_tokens": 301,
+      "token_matches": 82
+    },
+    "validation": {
+      "complete": 0,
+      "exact": 0,
+      "examples": 24,
+      "reference_tokens": 114,
+      "token_matches": 41
+    }
+  },
+  "identities": {
+    "test": [
+      9,
+      111,
+      32,
+      278,
+      321,
+      15,
+      268,
+      298,
+      140,
+      180,
+      62,
+      232,
+      270,
+      128,
+      116,
+      134,
+      119,
+      0,
+      17,
+      303,
+      10,
+      35,
+      330,
+      106
+    ],
+    "train": [
+      113,
+      285,
+      90,
+      26,
+      127,
+      331,
+      178,
+      141,
+      25,
+      229,
+      190,
+      195,
+      187,
+      147,
+      306,
+      132,
+      182,
+      217,
+      262,
+      146,
+      299,
+      71,
+      107,
+      151,
+      272,
+      271,
+      41,
+      59,
+      31,
+      101,
+      18,
+      315,
+      157,
+      36,
+      159,
+      240,
+      236,
+      207,
+      39,
+      77,
+      176,
+      293,
+      51,
+      4,
+      284,
+      267,
+      149,
+      170,
+      279,
+      280,
+      118,
+      219,
+      282,
+      125,
+      156,
+      14,
+      1,
+      171,
+      245,
+      56,
+      34,
+      214,
+      87,
+      177
+    ],
+    "validation": [
+      124,
+      323,
+      58,
+      22,
+      294,
+      28,
+      29,
+      104,
+      88,
+      228,
+      86,
+      302,
+      247,
+      326,
+      227,
+      163,
+      85,
+      312,
+      93,
+      136,
+      19,
+      84,
+      60,
+      274
+    ]
+  },
+  "initial_train_teacher_forced": {
+    "correct_tokens": 35,
+    "loss": 2.1961472541970806,
+    "selected_tokens": 301,
+    "token_accuracy": 0.11627906976744186
+  },
+  "parameter_inventory": [
+    {
+      "name": "decoder.0.cross.Wk",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.cross.Wo",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.cross.Wq",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.cross.Wv",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.ff.W1",
+      "shape": [
+        16,
+        32
+      ]
+    },
+    {
+      "name": "decoder.0.ff.W2",
+      "shape": [
+        32,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.ff.b1",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "name": "decoder.0.ff.b2",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.norm1.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.norm1.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.norm2.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.norm2.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.norm3.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.norm3.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.self.Wk",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.self.Wo",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.self.Wq",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.0.self.Wv",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.cross.Wk",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.cross.Wo",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.cross.Wq",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.cross.Wv",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.ff.W1",
+      "shape": [
+        16,
+        32
+      ]
+    },
+    {
+      "name": "decoder.1.ff.W2",
+      "shape": [
+        32,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.ff.b1",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "name": "decoder.1.ff.b2",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.norm1.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.norm1.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.norm2.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.norm2.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.norm3.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.norm3.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.self.Wk",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.self.Wo",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.self.Wq",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "decoder.1.self.Wv",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.ff.W1",
+      "shape": [
+        16,
+        32
+      ]
+    },
+    {
+      "name": "encoder.0.ff.W2",
+      "shape": [
+        32,
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.ff.b1",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "name": "encoder.0.ff.b2",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.norm1.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.norm1.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.norm2.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.norm2.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.self.Wk",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.self.Wo",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.self.Wq",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.0.self.Wv",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.ff.W1",
+      "shape": [
+        16,
+        32
+      ]
+    },
+    {
+      "name": "encoder.1.ff.W2",
+      "shape": [
+        32,
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.ff.b1",
+      "shape": [
+        32
+      ]
+    },
+    {
+      "name": "encoder.1.ff.b2",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.norm1.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.norm1.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.norm2.bias",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.norm2.gain",
+      "shape": [
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.self.Wk",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.self.Wo",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.self.Wq",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encoder.1.self.Wv",
+      "shape": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "output.W",
+      "shape": [
+        16,
+        7
+      ]
+    },
+    {
+      "name": "output.b",
+      "shape": [
+        7
+      ]
+    },
+    {
+      "name": "source_embedding",
+      "shape": [
+        7,
+        16
+      ]
+    },
+    {
+      "name": "target_embedding",
+      "shape": [
+        7,
+        16
+      ]
+    }
+  ],
+  "parameter_sha256": "9dd50e68f33c3e3d2ad80e7993ccde759fc8099717683e321d5ccc0c502226da",
+  "protocol_sha256": "4dd41a8f666957012369e372c15f0beb6dd78e00109bf2a72c977f9c60205f2b",
+  "rotated_test_source": {
+    "generated": {
+      "complete": 0,
+      "exact": 0,
+      "examples": 24,
+      "reference_tokens": 108,
+      "token_matches": 18
+    },
+    "teacher_forced": {
+      "correct_tokens": 18,
+      "loss": 1.8104102604465937,
+      "selected_tokens": 108,
+      "token_accuracy": 0.16666666666666666
+    }
+  },
+  "runtime": {
+    "executable": "/home/learner/file.oai/documents/03_transformer/notebooks/.venv/bin/python",
+    "numpy": "2.5.3",
+    "python": "3.14.8"
+  },
+  "schema": "transformer_notebook_frozen_demo_v1",
+  "source_sha256": {
+    "DEMO_PROTOCOL.md": "4dd41a8f666957012369e372c15f0beb6dd78e00109bf2a72c977f9c60205f2b",
+    "backward.py": "a653f0efaea742b42f6acba4ac9e2d1b7767c778eaa85c7cb4127bcbad45723e",
+    "decoding.py": "64b510802408574492dee6a17ef4557a666732eb9e76ddc929df8b61a629f602",
+    "record_demo.py": "07491e6773a67f686e506e53dd6e1ef0e245c11483739e075da86843b1b78ffa",
+    "reference.py": "8aa12c98acfb76745ae84f416a599319f6911b364e1e686e0302a1f982ca25d7",
+    "reference_provenance.json": "af264c2ca5036203589ac86d8b73283233e120636f40bde93981ffcd96f58518",
+    "training.py": "15051ad6f6da8d23ebc98522d6530c67b184e49881f3176908989d64a25810dc"
+  },
+  "trace": [
+    {
+      "gradient_norm": 2.980695095815095,
+      "indices": [
+        23,
+        57,
+        54,
+        36,
+        7,
+        48,
+        11,
+        4
+      ],
+      "loss": 2.3153680307475724,
+      "rate": 0.002795084971874737,
+      "selected_tokens": 40,
+      "step": 1
+    },
+    {
+      "gradient_norm": 1.88440510728027,
+      "indices": [
+        42,
+        45,
+        19,
+        41,
+        22,
+        49,
+        28,
+        6
+      ],
+      "loss": 1.9939045259722252,
+      "rate": 0.005590169943749474,
+      "selected_tokens": 38,
+      "step": 2
+    },
+    {
+      "gradient_norm": 1.9001607339581295,
+      "indices": [
+        32,
+        56,
+        8,
+        2,
+        42,
+        34,
+        46,
+        6
+      ],
+      "loss": 1.845361866936693,
+      "rate": 0.008385254915624212,
+      "selected_tokens": 36,
+      "step": 3
+    },
+    {
+      "gradient_norm": 1.1986249606676136,
+      "indices": [
+        2,
+        36,
+        58,
+        38,
+        12,
+        31,
+        30,
+        10
+      ],
+      "loss": 1.7843484600441728,
+      "rate": 0.011180339887498949,
+      "selected_tokens": 38,
+      "step": 4
+    },
+    {
+      "gradient_norm": 1.949552936902312,
+      "indices": [
+        37,
+        55,
+        23,
+        27,
+        4,
+        51,
+        47,
+        1
+      ],
+      "loss": 1.7076303590038715,
+      "rate": 0.013975424859373685,
+      "selected_tokens": 37,
+      "step": 5
+    },
+    {
+      "gradient_norm": 1.0980280591027067,
+      "indices": [
+        46,
+        11,
+        62,
+        34,
+        41,
+        53,
+        19,
+        37
+      ],
+      "loss": 1.6877931959967618,
+      "rate": 0.016770509831248424,
+      "selected_tokens": 40,
+      "step": 6
+    },
+    {
+      "gradient_norm": 1.6665897967760477,
+      "indices": [
+        9,
+        2,
+        1,
+        15,
+        43,
+        58,
+        47,
+        32
+      ],
+      "loss": 1.8194711779052097,
+      "rate": 0.01956559480312316,
+      "selected_tokens": 38,
+      "step": 7
+    },
+    {
+      "gradient_norm": 1.0505825065984524,
+      "indices": [
+        28,
+        25,
+        41,
+        19,
+        47,
+        52,
+        17,
+        13
+      ],
+      "loss": 1.6523978375788062,
+      "rate": 0.022360679774997897,
+      "selected_tokens": 39,
+      "step": 8
+    },
+    {
+      "gradient_norm": 0.8622299547472337,
+      "indices": [
+        61,
+        52,
+        26,
+        36,
+        47,
+        19,
+        49,
+        12
+      ],
+      "loss": 1.6634379943457271,
+      "rate": 0.025155764746872634,
+      "selected_tokens": 39,
+      "step": 9
+    },
+    {
+      "gradient_norm": 0.7477281077975987,
+      "indices": [
+        37,
+        14,
+        59,
+        49,
+        58,
+        54,
+        46,
+        23
+      ],
+      "loss": 1.5752922104824965,
+      "rate": 0.02795084971874737,
+      "selected_tokens": 39,
+      "step": 10
+    },
+    {
+      "gradient_norm": 0.9488883956676841,
+      "indices": [
+        32,
+        3,
+        14,
+        41,
+        0,
+        25,
+        51,
+        34
+      ],
+      "loss": 1.6656132845305147,
+      "rate": 0.030745934690622107,
+      "selected_tokens": 39,
+      "step": 11
+    },
+    {
+      "gradient_norm": 0.8481129319991059,
+      "indices": [
+        21,
+        26,
+        31,
+        41,
+        2,
+        58,
+        59,
+        50
+      ],
+      "loss": 1.5164519376435948,
+      "rate": 0.03354101966249685,
+      "selected_tokens": 37,
+      "step": 12
+    },
+    {
+      "gradient_norm": 1.1517281030852462,
+      "indices": [
+        32,
+        37,
+        9,
+        58,
+        33,
+        1,
+        54,
+        26
+      ],
+      "loss": 1.6014417689484137,
+      "rate": 0.036336104634371584,
+      "selected_tokens": 38,
+      "step": 13
+    },
+    {
+      "gradient_norm": 1.1407047758255973,
+      "indices": [
+        10,
+        36,
+        33,
+        58,
+        18,
+        35,
+        5,
+        15
+      ],
+      "loss": 1.698755349778288,
+      "rate": 0.03913118960624632,
+      "selected_tokens": 39,
+      "step": 14
+    },
+    {
+      "gradient_norm": 0.7076375955815347,
+      "indices": [
+        57,
+        46,
+        50,
+        22,
+        19,
+        60,
+        39,
+        44
+      ],
+      "loss": 1.6323759858293232,
+      "rate": 0.04192627457812106,
+      "selected_tokens": 38,
+      "step": 15
+    },
+    {
+      "gradient_norm": 0.48432160223535053,
+      "indices": [
+        29,
+        21,
+        14,
+        11,
+        48,
+        63,
+        7,
+        23
+      ],
+      "loss": 1.5120341947911151,
+      "rate": 0.044721359549995794,
+      "selected_tokens": 39,
+      "step": 16
+    },
+    {
+      "gradient_norm": 0.6414186910425611,
+      "indices": [
+        25,
+        2,
+        57,
+        40,
+        24,
+        32,
+        14,
+        36
+      ],
+      "loss": 1.607388919434208,
+      "rate": 0.04751644452187053,
+      "selected_tokens": 40,
+      "step": 17
+    },
+    {
+      "gradient_norm": 1.3789184935690812,
+      "indices": [
+        15,
+        19,
+        51,
+        3,
+        2,
+        34,
+        37,
+        28
+      ],
+      "loss": 1.5979819279631762,
+      "rate": 0.05031152949374527,
+      "selected_tokens": 38,
+      "step": 18
+    },
+    {
+      "gradient_norm": 0.9469862489954297,
+      "indices": [
+        43,
+        37,
+        29,
+        49,
+        27,
+        59,
+        25,
+        8
+      ],
+      "loss": 1.5489501202326215,
+      "rate": 0.053106614465620004,
+      "selected_tokens": 35,
+      "step": 19
+    },
+    {
+      "gradient_norm": 1.2176950488481388,
+      "indices": [
+        4,
+        37,
+        33,
+        35,
+        0,
+        5,
+        10,
+        50
+      ],
+      "loss": 1.5238881894023384,
+      "rate": 0.05590169943749474,
+      "selected_tokens": 39,
+      "step": 20
+    },
+    {
+      "gradient_norm": 1.0554192407825194,
+      "indices": [
+        41,
+        18,
+        28,
+        7,
+        32,
+        33,
+        15,
+        20
+      ],
+      "loss": 1.699881580369744,
+      "rate": 0.0545544725589981,
+      "selected_tokens": 38,
+      "step": 21
+    },
+    {
+      "gradient_norm": 0.6471330206180137,
+      "indices": [
+        61,
+        63,
+        29,
+        48,
+        33,
+        60,
+        58,
+        59
+      ],
+      "loss": 1.5254483759231412,
+      "rate": 0.05330017908890261,
+      "selected_tokens": 37,
+      "step": 22
+    },
+    {
+      "gradient_norm": 0.6366329305083674,
+      "indices": [
+        29,
+        59,
+        38,
+        35,
+        0,
+        14,
+        51,
+        56
+      ],
+      "loss": 1.551058847834463,
+      "rate": 0.05212860351426869,
+      "selected_tokens": 36,
+      "step": 23
+    },
+    {
+      "gradient_norm": 0.5855022597933196,
+      "indices": [
+        21,
+        18,
+        17,
+        35,
+        51,
+        48,
+        30,
+        16
+      ],
+      "loss": 1.577662595943189,
+      "rate": 0.05103103630798288,
+      "selected_tokens": 38,
+      "step": 24
+    },
+    {
+      "gradient_norm": 1.7285633309663038,
+      "indices": [
+        19,
+        5,
+        36,
+        61,
+        20,
+        42,
+        3,
+        33
+      ],
+      "loss": 1.6410117597449307,
+      "rate": 0.05,
+      "selected_tokens": 37,
+      "step": 25
+    },
+    {
+      "gradient_norm": 0.7693236546592858,
+      "indices": [
+        4,
+        38,
+        25,
+        37,
+        58,
+        49,
+        56,
+        54
+      ],
+      "loss": 1.705474848476773,
+      "rate": 0.04902903378454601,
+      "selected_tokens": 37,
+      "step": 26
+    },
+    {
+      "gradient_norm": 0.7530412478388885,
+      "indices": [
+        45,
+        51,
+        29,
+        47,
+        19,
+        33,
+        32,
+        27
+      ],
+      "loss": 1.7290963788648301,
+      "rate": 0.048112522432468816,
+      "selected_tokens": 38,
+      "step": 27
+    },
+    {
+      "gradient_norm": 0.7895017583820133,
+      "indices": [
+        56,
+        44,
+        51,
+        17,
+        5,
+        9,
+        4,
+        49
+      ],
+      "loss": 1.759565140441794,
+      "rate": 0.04724555912615341,
+      "selected_tokens": 38,
+      "step": 28
+    },
+    {
+      "gradient_norm": 0.6054753646302392,
+      "indices": [
+        3,
+        39,
+        8,
+        57,
+        41,
+        15,
+        23,
+        50
+      ],
+      "loss": 1.6213944678271661,
+      "rate": 0.046423834544262965,
+      "selected_tokens": 37,
+      "step": 29
+    },
+    {
+      "gradient_norm": 0.4712951497669531,
+      "indices": [
+        7,
+        59,
+        50,
+        45,
+        29,
+        57,
+        4,
+        5
+      ],
+      "loss": 1.6573916714483015,
+      "rate": 0.04564354645876384,
+      "selected_tokens": 39,
+      "step": 30
+    },
+    {
+      "gradient_norm": 0.470999062738143,
+      "indices": [
+        30,
+        42,
+        51,
+        13,
+        54,
+        3,
+        41,
+        11
+      ],
+      "loss": 1.6555028716377587,
+      "rate": 0.04490132550669373,
+      "selected_tokens": 37,
+      "step": 31
+    },
+    {
+      "gradient_norm": 0.4144889540482224,
+      "indices": [
+        6,
+        41,
+        51,
+        31,
+        34,
+        43,
+        50,
+        30
+      ],
+      "loss": 1.6375343844780204,
+      "rate": 0.04419417382415922,
+      "selected_tokens": 37,
+      "step": 32
+    },
+    {
+      "gradient_norm": 0.5570833098786954,
+      "indices": [
+        36,
+        57,
+        23,
+        27,
+        11,
+        6,
+        51,
+        26
+      ],
+      "loss": 1.6833459872331038,
+      "rate": 0.04351941398892446,
+      "selected_tokens": 38,
+      "step": 33
+    },
+    {
+      "gradient_norm": 0.43634734999524927,
+      "indices": [
+        31,
+        40,
+        3,
+        27,
+        36,
+        60,
+        44,
+        19
+      ],
+      "loss": 1.6151501250189846,
+      "rate": 0.04287464628562721,
+      "selected_tokens": 37,
+      "step": 34
+    },
+    {
+      "gradient_norm": 0.3981601450236091,
+      "indices": [
+        29,
+        54,
+        28,
+        50,
+        61,
+        30,
+        58,
+        11
+      ],
+      "loss": 1.6076478549849589,
+      "rate": 0.042257712736425826,
+      "selected_tokens": 38,
+      "step": 35
+    },
+    {
+      "gradient_norm": 0.3368994691014841,
+      "indices": [
+        12,
+        30,
+        42,
+        31,
+        59,
+        63,
+        22,
+        0
+      ],
+      "loss": 1.6054925817549448,
+      "rate": 0.041666666666666664,
+      "selected_tokens": 37,
+      "step": 36
+    },
+    {
+      "gradient_norm": 0.3580029422737444,
+      "indices": [
+        5,
+        24,
+        60,
+        52,
+        28,
+        14,
+        33,
+        58
+      ],
+      "loss": 1.6217365942197677,
+      "rate": 0.04109974682633932,
+      "selected_tokens": 37,
+      "step": 37
+    },
+    {
+      "gradient_norm": 0.5296048603584819,
+      "indices": [
+        47,
+        58,
+        60,
+        45,
+        13,
+        19,
+        34,
+        54
+      ],
+      "loss": 1.5807013438027944,
+      "rate": 0.040555355282690636,
+      "selected_tokens": 39,
+      "step": 38
+    },
+    {
+      "gradient_norm": 0.4847876268348478,
+      "indices": [
+        24,
+        6,
+        58,
+        9,
+        57,
+        43,
+        1,
+        44
+      ],
+      "loss": 1.63745506220654,
+      "rate": 0.04003203845127178,
+      "selected_tokens": 38,
+      "step": 39
+    },
+    {
+      "gradient_norm": 0.4253877524867465,
+      "indices": [
+        49,
+        56,
+        17,
+        52,
+        45,
+        59,
+        33,
+        53
+      ],
+      "loss": 1.5965862697608235,
+      "rate": 0.03952847075210474,
+      "selected_tokens": 36,
+      "step": 40
+    },
+    {
+      "gradient_norm": 0.5959876087808375,
+      "indices": [
+        25,
+        50,
+        42,
+        26,
+        63,
+        39,
+        44,
+        54
+      ],
+      "loss": 1.5852034375891135,
+      "rate": 0.03904344047215152,
+      "selected_tokens": 37,
+      "step": 41
+    },
+    {
+      "gradient_norm": 0.39563133837301445,
+      "indices": [
+        62,
+        6,
+        0,
+        49,
+        7,
+        17,
+        10,
+        38
+      ],
+      "loss": 1.612806282274563,
+      "rate": 0.03857583749052298,
+      "selected_tokens": 39,
+      "step": 42
+    },
+    {
+      "gradient_norm": 0.5117909981587981,
+      "indices": [
+        4,
+        48,
+        30,
+        27,
+        11,
+        10,
+        1,
+        56
+      ],
+      "loss": 1.5684753194306738,
+      "rate": 0.038124642583151166,
+      "selected_tokens": 36,
+      "step": 43
+    },
+    {
+      "gradient_norm": 0.5696565129786353,
+      "indices": [
+        39,
+        4,
+        59,
+        16,
+        31,
+        18,
+        33,
+        55
+      ],
+      "loss": 1.530514899367273,
+      "rate": 0.037688918072220454,
+      "selected_tokens": 35,
+      "step": 44
+    },
+    {
+      "gradient_norm": 0.3567439305318758,
+      "indices": [
+        17,
+        23,
+        15,
+        29,
+        59,
+        27,
+        13,
+        31
+      ],
+      "loss": 1.5804593442888173,
+      "rate": 0.037267799624996496,
+      "selected_tokens": 38,
+      "step": 45
+    },
+    {
+      "gradient_norm": 0.42873322938014574,
+      "indices": [
+        6,
+        5,
+        48,
+        58,
+        28,
+        63,
+        17,
+        29
+      ],
+      "loss": 1.6950281558299587,
+      "rate": 0.036860489038724284,
+      "selected_tokens": 39,
+      "step": 46
+    },
+    {
+      "gradient_norm": 1.0188914332478183,
+      "indices": [
+        15,
+        52,
+        11,
+        31,
+        35,
+        63,
+        27,
+        6
+      ],
+      "loss": 1.5718136855578273,
+      "rate": 0.03646624787447364,
+      "selected_tokens": 39,
+      "step": 47
+    },
+    {
+      "gradient_norm": 0.5121327721094865,
+      "indices": [
+        56,
+        59,
+        31,
+        3,
+        55,
+        29,
+        25,
+        6
+      ],
+      "loss": 1.461861261452304,
+      "rate": 0.03608439182435161,
+      "selected_tokens": 34,
+      "step": 48
+    },
+    {
+      "gradient_norm": 0.37250163425160676,
+      "indices": [
+        21,
+        47,
+        34,
+        59,
+        46,
+        61,
+        50,
+        3
+      ],
+      "loss": 1.5364783803555446,
+      "rate": 0.03571428571428571,
+      "selected_tokens": 37,
+      "step": 49
+    },
+    {
+      "gradient_norm": 0.736312426597745,
+      "indices": [
+        27,
+        15,
+        13,
+        56,
+        43,
+        2,
+        60,
+        19
+      ],
+      "loss": 1.5605597117141872,
+      "rate": 0.035355339059327376,
+      "selected_tokens": 34,
+      "step": 50
+    },
+    {
+      "gradient_norm": 0.4438428964827106,
+      "indices": [
+        49,
+        8,
+        29,
+        4,
+        46,
+        21,
+        27,
+        44
+      ],
+      "loss": 1.5513020595216462,
+      "rate": 0.03500700210070024,
+      "selected_tokens": 37,
+      "step": 51
+    },
+    {
+      "gradient_norm": 0.32995435195125833,
+      "indices": [
+        23,
+        56,
+        13,
+        9,
+        22,
+        52,
+        61,
+        49
+      ],
+      "loss": 1.5468599979593576,
+      "rate": 0.03466876226407682,
+      "selected_tokens": 38,
+      "step": 52
+    },
+    {
+      "gradient_norm": 0.5999569125398991,
+      "indices": [
+        41,
+        31,
+        26,
+        57,
+        2,
+        23,
+        38,
+        40
+      ],
+      "loss": 1.5553673303776798,
+      "rate": 0.03434014098717226,
+      "selected_tokens": 38,
+      "step": 53
+    },
+    {
+      "gradient_norm": 0.4692548957440525,
+      "indices": [
+        28,
+        50,
+        21,
+        17,
+        14,
+        33,
+        5,
+        31
+      ],
+      "loss": 1.5980313628722365,
+      "rate": 0.034020690871988585,
+      "selected_tokens": 37,
+      "step": 54
+    },
+    {
+      "gradient_norm": 0.36111127429297746,
+      "indices": [
+        60,
+        0,
+        4,
+        35,
+        45,
+        41,
+        5,
+        36
+      ],
+      "loss": 1.4743561932327764,
+      "rate": 0.033709993123162106,
+      "selected_tokens": 39,
+      "step": 55
+    },
+    {
+      "gradient_norm": 0.43121111444936644,
+      "indices": [
+        53,
+        60,
+        44,
+        16,
+        49,
+        41,
+        7,
+        17
+      ],
+      "loss": 1.6656949840072468,
+      "rate": 0.03340765523905305,
+      "selected_tokens": 39,
+      "step": 56
+    },
+    {
+      "gradient_norm": 0.555354896147,
+      "indices": [
+        35,
+        58,
+        51,
+        59,
+        33,
+        57,
+        17,
+        44
+      ],
+      "loss": 1.5802572336573706,
+      "rate": 0.033113308926626096,
+      "selected_tokens": 38,
+      "step": 57
+    },
+    {
+      "gradient_norm": 0.5394773512990503,
+      "indices": [
+        35,
+        48,
+        63,
+        51,
+        52,
+        17,
+        61,
+        26
+      ],
+      "loss": 1.5809509309072893,
+      "rate": 0.032826608214930636,
+      "selected_tokens": 39,
+      "step": 58
+    },
+    {
+      "gradient_norm": 0.5353497324656823,
+      "indices": [
+        10,
+        49,
+        33,
+        9,
+        34,
+        57,
+        7,
+        23
+      ],
+      "loss": 1.5768974534568567,
+      "rate": 0.032547227745205964,
+      "selected_tokens": 39,
+      "step": 59
+    },
+    {
+      "gradient_norm": 0.2268939973109152,
+      "indices": [
+        54,
+        19,
+        10,
+        16,
+        32,
+        6,
+        41,
+        23
+      ],
+      "loss": 1.5109861490853387,
+      "rate": 0.032274861218395144,
+      "selected_tokens": 40,
+      "step": 60
+    },
+    {
+      "gradient_norm": 0.5993368094340414,
+      "indices": [
+        13,
+        16,
+        23,
+        54,
+        30,
+        1,
+        56,
+        21
+      ],
+      "loss": 1.6791876309663902,
+      "rate": 0.032009219983223994,
+      "selected_tokens": 36,
+      "step": 61
+    },
+    {
+      "gradient_norm": 0.42473413940429827,
+      "indices": [
+        13,
+        22,
+        16,
+        62,
+        14,
+        18,
+        17,
+        51
+      ],
+      "loss": 1.5541414782066423,
+      "rate": 0.031750031750047626,
+      "selected_tokens": 40,
+      "step": 62
+    },
+    {
+      "gradient_norm": 0.4039221521943981,
+      "indices": [
+        24,
+        35,
+        15,
+        44,
+        46,
+        14,
+        42,
+        19
+      ],
+      "loss": 1.5967998519524167,
+      "rate": 0.031497039417435604,
+      "selected_tokens": 39,
+      "step": 63
+    },
+    {
+      "gradient_norm": 0.3799406664523244,
+      "indices": [
+        24,
+        57,
+        62,
+        34,
+        53,
+        56,
+        16,
+        33
+      ],
+      "loss": 1.476721915636114,
+      "rate": 0.03125,
+      "selected_tokens": 37,
+      "step": 64
+    },
+    {
+      "gradient_norm": 0.4269513624152665,
+      "indices": [
+        40,
+        48,
+        8,
+        33,
+        59,
+        42,
+        61,
+        6
+      ],
+      "loss": 1.582728689381726,
+      "rate": 0.031008683647302113,
+      "selected_tokens": 36,
+      "step": 65
+    },
+    {
+      "gradient_norm": 0.2471436060091216,
+      "indices": [
+        35,
+        9,
+        62,
+        12,
+        21,
+        24,
+        54,
+        51
+      ],
+      "loss": 1.439916111607191,
+      "rate": 0.030772872744833184,
+      "selected_tokens": 39,
+      "step": 66
+    },
+    {
+      "gradient_norm": 0.5600773734585645,
+      "indices": [
+        0,
+        51,
+        6,
+        3,
+        38,
+        17,
+        50,
+        30
+      ],
+      "loss": 1.5444633209890941,
+      "rate": 0.030542361089076306,
+      "selected_tokens": 37,
+      "step": 67
+    },
+    {
+      "gradient_norm": 0.5499630877763001,
+      "indices": [
+        17,
+        8,
+        0,
+        3,
+        58,
+        59,
+        32,
+        9
+      ],
+      "loss": 1.4972130908648473,
+      "rate": 0.03031695312954162,
+      "selected_tokens": 37,
+      "step": 68
+    },
+    {
+      "gradient_norm": 0.4128040044464828,
+      "indices": [
+        21,
+        60,
+        2,
+        35,
+        45,
+        58,
+        30,
+        27
+      ],
+      "loss": 1.4953838816883829,
+      "rate": 0.0300964632714423,
+      "selected_tokens": 36,
+      "step": 69
+    },
+    {
+      "gradient_norm": 0.3670933910409764,
+      "indices": [
+        2,
+        4,
+        48,
+        22,
+        35,
+        53,
+        18,
+        47
+      ],
+      "loss": 1.5297361010749189,
+      "rate": 0.02988071523335984,
+      "selected_tokens": 40,
+      "step": 70
+    },
+    {
+      "gradient_norm": 0.5602625297209134,
+      "indices": [
+        60,
+        33,
+        2,
+        12,
+        56,
+        21,
+        32,
+        46
+      ],
+      "loss": 1.516926270264097,
+      "rate": 0.029669541454846335,
+      "selected_tokens": 35,
+      "step": 71
+    },
+    {
+      "gradient_norm": 0.9947362468692221,
+      "indices": [
+        53,
+        48,
+        42,
+        0,
+        12,
+        44,
+        38,
+        27
+      ],
+      "loss": 1.6591882779813651,
+      "rate": 0.02946278254943948,
+      "selected_tokens": 37,
+      "step": 72
+    },
+    {
+      "gradient_norm": 0.33824475974410834,
+      "indices": [
+        5,
+        14,
+        2,
+        56,
+        32,
+        26,
+        6,
+        51
+      ],
+      "loss": 1.4669682997227058,
+      "rate": 0.029260286799032642,
+      "selected_tokens": 37,
+      "step": 73
+    },
+    {
+      "gradient_norm": 0.40849384946834155,
+      "indices": [
+        3,
+        22,
+        44,
+        47,
+        35,
+        30,
+        31,
+        62
+      ],
+      "loss": 1.5110949379872534,
+      "rate": 0.02906190968595482,
+      "selected_tokens": 38,
+      "step": 74
+    },
+    {
+      "gradient_norm": 0.34113417657476097,
+      "indices": [
+        57,
+        2,
+        42,
+        19,
+        36,
+        12,
+        4,
+        23
+      ],
+      "loss": 1.5036801471403685,
+      "rate": 0.028867513459481287,
+      "selected_tokens": 39,
+      "step": 75
+    },
+    {
+      "gradient_norm": 0.6503588054553779,
+      "indices": [
+        60,
+        43,
+        49,
+        23,
+        42,
+        3,
+        14,
+        15
+      ],
+      "loss": 1.5730118751520938,
+      "rate": 0.02867696673382022,
+      "selected_tokens": 35,
+      "step": 76
+    },
+    {
+      "gradient_norm": 0.4919656917297255,
+      "indices": [
+        36,
+        14,
+        25,
+        15,
+        23,
+        54,
+        8,
+        62
+      ],
+      "loss": 1.6040204435509249,
+      "rate": 0.028490144114909487,
+      "selected_tokens": 39,
+      "step": 77
+    },
+    {
+      "gradient_norm": 0.34798417405290094,
+      "indices": [
+        51,
+        3,
+        5,
+        61,
+        62,
+        9,
+        27,
+        22
+      ],
+      "loss": 1.431335256856731,
+      "rate": 0.028306925853614894,
+      "selected_tokens": 38,
+      "step": 78
+    },
+    {
+      "gradient_norm": 0.3281575872772037,
+      "indices": [
+        61,
+        56,
+        27,
+        4,
+        57,
+        21,
+        18,
+        31
+      ],
+      "loss": 1.438691718792548,
+      "rate": 0.0281271975231506,
+      "selected_tokens": 36,
+      "step": 79
+    },
+    {
+      "gradient_norm": 0.5032632195894499,
+      "indices": [
+        59,
+        10,
+        60,
+        58,
+        1,
+        48,
+        38,
+        32
+      ],
+      "loss": 1.6359539845236468,
+      "rate": 0.02795084971874737,
+      "selected_tokens": 37,
+      "step": 80
+    },
+    {
+      "gradient_norm": 0.28482365375674057,
+      "indices": [
+        6,
+        23,
+        54,
+        25,
+        51,
+        20,
+        33,
+        55
+      ],
+      "loss": 1.4506663297288016,
+      "rate": 0.027777777777777776,
+      "selected_tokens": 37,
+      "step": 81
+    },
+    {
+      "gradient_norm": 0.37321731855786605,
+      "indices": [
+        5,
+        0,
+        59,
+        33,
+        57,
+        55,
+        53,
+        54
+      ],
+      "loss": 1.4870810309994036,
+      "rate": 0.027607881518711637,
+      "selected_tokens": 36,
+      "step": 82
+    },
+    {
+      "gradient_norm": 0.32764770948292726,
+      "indices": [
+        57,
+        33,
+        38,
+        31,
+        42,
+        39,
+        47,
+        61
+      ],
+      "loss": 1.4717858839843112,
+      "rate": 0.027441064997422587,
+      "selected_tokens": 36,
+      "step": 83
+    },
+    {
+      "gradient_norm": 0.4578487886160638,
+      "indices": [
+        59,
+        38,
+        25,
+        39,
+        15,
+        26,
+        53,
+        28
+      ],
+      "loss": 1.6022791586400726,
+      "rate": 0.02727723627949905,
+      "selected_tokens": 35,
+      "step": 84
+    },
+    {
+      "gradient_norm": 0.5381015619105411,
+      "indices": [
+        58,
+        24,
+        61,
+        15,
+        1,
+        49,
+        35,
+        3
+      ],
+      "loss": 1.661252663000929,
+      "rate": 0.02711630722733202,
+      "selected_tokens": 39,
+      "step": 85
+    },
+    {
+      "gradient_norm": 0.3260737741135074,
+      "indices": [
+        17,
+        50,
+        35,
+        55,
+        11,
+        6,
+        32,
+        15
+      ],
+      "loss": 1.5744968836308681,
+      "rate": 0.026958193300859603,
+      "selected_tokens": 38,
+      "step": 86
+    },
+    {
+      "gradient_norm": 0.5424329628050834,
+      "indices": [
+        31,
+        49,
+        21,
+        52,
+        59,
+        12,
+        1,
+        18
+      ],
+      "loss": 1.588947986382059,
+      "rate": 0.02680281337094487,
+      "selected_tokens": 38,
+      "step": 87
+    },
+    {
+      "gradient_norm": 0.3114498466264075,
+      "indices": [
+        7,
+        9,
+        4,
+        14,
+        12,
+        15,
+        62,
+        13
+      ],
+      "loss": 1.5072440513739112,
+      "rate": 0.026650089544451305,
+      "selected_tokens": 40,
+      "step": 88
+    },
+    {
+      "gradient_norm": 0.38676084615010287,
+      "indices": [
+        7,
+        0,
+        61,
+        38,
+        6,
+        14,
+        25,
+        39
+      ],
+      "loss": 1.5229447698097671,
+      "rate": 0.026499947000159,
+      "selected_tokens": 38,
+      "step": 89
+    },
+    {
+      "gradient_norm": 0.3787420721509662,
+      "indices": [
+        23,
+        38,
+        12,
+        5,
+        56,
+        22,
+        36,
+        34
+      ],
+      "loss": 1.5334073452203922,
+      "rate": 0.026352313834736494,
+      "selected_tokens": 37,
+      "step": 90
+    },
+    {
+      "gradient_norm": 3.8367270896419727,
+      "indices": [
+        39,
+        60,
+        15,
+        13,
+        8,
+        51,
+        53,
+        45
+      ],
+      "loss": 1.5282192526356617,
+      "rate": 0.026207120918047958,
+      "selected_tokens": 37,
+      "step": 91
+    },
+    {
+      "gradient_norm": 0.38173394546896744,
+      "indices": [
+        62,
+        31,
+        34,
+        30,
+        0,
+        8,
+        24,
+        11
+      ],
+      "loss": 1.4786645941541585,
+      "rate": 0.026064301757134346,
+      "selected_tokens": 38,
+      "step": 92
+    },
+    {
+      "gradient_norm": 0.390641019070952,
+      "indices": [
+        49,
+        5,
+        30,
+        7,
+        40,
+        43,
+        2,
+        29
+      ],
+      "loss": 1.5392787805317816,
+      "rate": 0.02592379236826063,
+      "selected_tokens": 37,
+      "step": 93
+    },
+    {
+      "gradient_norm": 0.3678824843580824,
+      "indices": [
+        2,
+        62,
+        55,
+        27,
+        18,
+        35,
+        17,
+        42
+      ],
+      "loss": 1.5270478371289884,
+      "rate": 0.025785531156469834,
+      "selected_tokens": 36,
+      "step": 94
+    },
+    {
+      "gradient_norm": 0.8026165874475304,
+      "indices": [
+        2,
+        11,
+        38,
+        45,
+        6,
+        57,
+        23,
+        30
+      ],
+      "loss": 1.5207808982974504,
+      "rate": 0.025649458802128853,
+      "selected_tokens": 38,
+      "step": 95
+    },
+    {
+      "gradient_norm": 0.30680294996086277,
+      "indices": [
+        1,
+        11,
+        14,
+        34,
+        12,
+        4,
+        53,
+        26
+      ],
+      "loss": 1.5098396266173946,
+      "rate": 0.02551551815399144,
+      "selected_tokens": 39,
+      "step": 96
+    },
+    {
+      "gradient_norm": 0.6119158814967534,
+      "indices": [
+        26,
+        33,
+        44,
+        37,
+        60,
+        24,
+        62,
+        20
+      ],
+      "loss": 1.5423265280302765,
+      "rate": 0.025383654128340476,
+      "selected_tokens": 37,
+      "step": 97
+    },
+    {
+      "gradient_norm": 0.416577173372355,
+      "indices": [
+        16,
+        3,
+        63,
+        52,
+        22,
+        36,
+        1,
+        12
+      ],
+      "loss": 1.670515127258509,
+      "rate": 0.02525381361380527,
+      "selected_tokens": 39,
+      "step": 98
+    },
+    {
+      "gradient_norm": 0.9352374928457998,
+      "indices": [
+        60,
+        24,
+        43,
+        38,
+        26,
+        55,
+        17,
+        8
+      ],
+      "loss": 1.5876935987393601,
+      "rate": 0.025125945381480302,
+      "selected_tokens": 32,
+      "step": 99
+    },
+    {
+      "gradient_norm": 0.6854391485181537,
+      "indices": [
+        39,
+        10,
+        11,
+        49,
+        1,
+        62,
+        38,
+        44
+      ],
+      "loss": 1.544479987479202,
+      "rate": 0.025,
+      "selected_tokens": 38,
+      "step": 100
+    },
+    {
+      "gradient_norm": 0.37714759360585914,
+      "indices": [
+        11,
+        50,
+        57,
+        56,
+        45,
+        13,
+        44,
+        46
+      ],
+      "loss": 1.536039857331285,
+      "rate": 0.02487592975524973,
+      "selected_tokens": 38,
+      "step": 101
+    },
+    {
+      "gradient_norm": 0.4555348850882676,
+      "indices": [
+        42,
+        44,
+        28,
+        22,
+        47,
+        62,
+        21,
+        50
+      ],
+      "loss": 1.6749750466033837,
+      "rate": 0.024753688574416857,
+      "selected_tokens": 37,
+      "step": 102
+    },
+    {
+      "gradient_norm": 0.40794240424225015,
+      "indices": [
+        33,
+        53,
+        40,
+        6,
+        25,
+        58,
+        7,
+        12
+      ],
+      "loss": 1.6156484730282914,
+      "rate": 0.02463323195410733,
+      "selected_tokens": 39,
+      "step": 103
+    },
+    {
+      "gradient_norm": 1.897631776465993,
+      "indices": [
+        55,
+        51,
+        43,
+        17,
+        11,
+        28,
+        32,
+        35
+      ],
+      "loss": 1.5106088943623999,
+      "rate": 0.024514516892273006,
+      "selected_tokens": 35,
+      "step": 104
+    },
+    {
+      "gradient_norm": 0.8259863568436779,
+      "indices": [
+        9,
+        13,
+        57,
+        5,
+        38,
+        50,
+        0,
+        8
+      ],
+      "loss": 1.48406965848019,
+      "rate": 0.02439750182371333,
+      "selected_tokens": 38,
+      "step": 105
+    },
+    {
+      "gradient_norm": 0.3806131780309157,
+      "indices": [
+        27,
+        4,
+        11,
+        0,
+        44,
+        40,
+        3,
+        33
+      ],
+      "loss": 1.5065094379085655,
+      "rate": 0.024282146558931603,
+      "selected_tokens": 37,
+      "step": 106
+    },
+    {
+      "gradient_norm": 0.37391067191301985,
+      "indices": [
+        14,
+        44,
+        37,
+        41,
+        47,
+        27,
+        20,
+        63
+      ],
+      "loss": 1.4801083254309373,
+      "rate": 0.02416841222614159,
+      "selected_tokens": 39,
+      "step": 107
+    },
+    {
+      "gradient_norm": 0.4683362859570118,
+      "indices": [
+        34,
+        21,
+        8,
+        60,
+        58,
+        3,
+        47,
+        51
+      ],
+      "loss": 1.5663864421451779,
+      "rate": 0.024056261216234408,
+      "selected_tokens": 36,
+      "step": 108
+    },
+    {
+      "gradient_norm": 0.6919084417413427,
+      "indices": [
+        57,
+        27,
+        58,
+        2,
+        59,
+        18,
+        29,
+        10
+      ],
+      "loss": 1.5650383278398348,
+      "rate": 0.023945657130528784,
+      "selected_tokens": 38,
+      "step": 109
+    },
+    {
+      "gradient_norm": 0.42399175565492847,
+      "indices": [
+        59,
+        58,
+        2,
+        12,
+        20,
+        10,
+        47,
+        32
+      ],
+      "loss": 1.5037249433114064,
+      "rate": 0.02383656473113981,
+      "selected_tokens": 39,
+      "step": 110
+    },
+    {
+      "gradient_norm": 0.4482590897433744,
+      "indices": [
+        13,
+        40,
+        25,
+        31,
+        54,
+        5,
+        4,
+        46
+      ],
+      "loss": 1.4413206031154013,
+      "rate": 0.023728949893812475,
+      "selected_tokens": 40,
+      "step": 111
+    },
+    {
+      "gradient_norm": 0.18822832409145368,
+      "indices": [
+        6,
+        45,
+        10,
+        36,
+        34,
+        62,
+        33,
+        57
+      ],
+      "loss": 1.5457035606771472,
+      "rate": 0.023622779563076703,
+      "selected_tokens": 39,
+      "step": 112
+    },
+    {
+      "gradient_norm": 0.3057981067446179,
+      "indices": [
+        18,
+        12,
+        22,
+        41,
+        6,
+        17,
+        28,
+        44
+      ],
+      "loss": 1.569173686137303,
+      "rate": 0.023518021709589932,
+      "selected_tokens": 39,
+      "step": 113
+    },
+    {
+      "gradient_norm": 1.3189728251257615,
+      "indices": [
+        53,
+        52,
+        6,
+        20,
+        17,
+        30,
+        57,
+        51
+      ],
+      "loss": 1.4952563431043449,
+      "rate": 0.02341464528954235,
+      "selected_tokens": 39,
+      "step": 114
+    },
+    {
+      "gradient_norm": 0.417254751620829,
+      "indices": [
+        55,
+        35,
+        13,
+        59,
+        19,
+        16,
+        62,
+        32
+      ],
+      "loss": 1.4958148787747612,
+      "rate": 0.023312620206007845,
+      "selected_tokens": 37,
+      "step": 115
+    },
+    {
+      "gradient_norm": 0.2625674870444754,
+      "indices": [
+        55,
+        50,
+        15,
+        61,
+        7,
+        51,
+        35,
+        9
+      ],
+      "loss": 1.6133462172419275,
+      "rate": 0.023211917272131483,
+      "selected_tokens": 38,
+      "step": 116
+    },
+    {
+      "gradient_norm": 0.23251548871004574,
+      "indices": [
+        56,
+        51,
+        25,
+        48,
+        43,
+        49,
+        2,
+        16
+      ],
+      "loss": 1.4335876795585234,
+      "rate": 0.023112508176051212,
+      "selected_tokens": 36,
+      "step": 117
+    },
+    {
+      "gradient_norm": 0.49886027450474685,
+      "indices": [
+        44,
+        26,
+        13,
+        35,
+        57,
+        9,
+        28,
+        2
+      ],
+      "loss": 1.5285490675955387,
+      "rate": 0.023014365447458083,
+      "selected_tokens": 38,
+      "step": 118
+    },
+    {
+      "gradient_norm": 0.4113400750113506,
+      "indices": [
+        2,
+        45,
+        8,
+        35,
+        49,
+        31,
+        37,
+        34
+      ],
+      "loss": 1.476157558666042,
+      "rate": 0.022917462425705283,
+      "selected_tokens": 39,
+      "step": 119
+    },
+    {
+      "gradient_norm": 0.2877146503509764,
+      "indices": [
+        53,
+        12,
+        28,
+        41,
+        16,
+        30,
+        56,
+        50
+      ],
+      "loss": 1.5306395954090195,
+      "rate": 0.02282177322938192,
+      "selected_tokens": 36,
+      "step": 120
+    }
+  ],
+  "training_wall_seconds": 0.23104057000000466,
+  "updates": 120
+}

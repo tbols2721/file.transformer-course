@@ -1,0 +1,14 @@
+[
+ {"name":"lm-evaluation-harness","url":"https://github.com/EleutherAI/lm-evaluation-harness","checked":"2026-10-06","scope":"framework and task configuration"},
+ {"name":"HELM","url":"https://crfm.stanford.edu/helm/latest/","checked":"2026-10-06","scope":"page fetched; no readable body, no detailed claim derived"},
+ {"name":"Inspect AI","url":"https://inspect.aisi.org.uk/","checked":"2026-10-06","scope":"evaluation framework"},
+ {"name":"OpenAI evals","url":"https://github.com/openai/evals","checked":"2026-10-06","scope":"framework and registry"},
+ {"name":"BIG-bench","url":"https://github.com/google/BIG-bench","checked":"2026-10-06","scope":"collaborative benchmark tasks"},
+ {"name":"HumanEval","url":"https://github.com/openai/human-eval","checked":"2026-10-06","scope":"functional correctness and code execution"},
+ {"name":"MT-Bench and Arena","url":"https://arxiv.org/abs/2306.05685","checked":"2026-10-06","scope":"judge and preference evaluation"},
+ {"name":"SWE-bench","url":"https://www.swebench.com/","checked":"2026-10-06","scope":"repository-level software task evaluation"},
+ {"name":"RAGAS","url":"https://docs.ragas.io/en/stable/","checked":"2026-10-06","scope":"LLM application evaluation"},
+ {"name":"promptfoo","url":"https://www.promptfoo.dev/docs/intro/","checked":"2026-10-06","scope":"prompt and application testing"},
+ {"name":"Hypothesis","url":"https://hypothesis.readthedocs.io/en/latest/","checked":"2026-10-06","scope":"generated property tests"},
+ {"name":"SacreBLEU","url":"https://github.com/mjpost/sacrebleu","checked":"2026-10-06","scope":"metric implementations and signatures"}
+]

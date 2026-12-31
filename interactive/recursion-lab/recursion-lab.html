@@ -1,0 +1,270 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Recursion Lab — an offline interactive notebook</title><style>:root{--ink:#172d32;--teal:#06786f;--coral:#bf523c;--grid:#dce7e7;--muted:#536770;--wash:#f1f7f6;font:18px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:white}*{box-sizing:border-box}body{margin:0}header,main{max-width:1536px;margin:auto;padding:0 50px}.brand-row{display:flex;gap:32px;align-items:center;border-bottom:1px solid #cbd8db;min-height:70px}.brand{font:bold 42px Georgia,serif}.brand-row>span:last-child{color:var(--muted);font-size:16px}nav{display:flex;border-bottom:1px solid #cbd8db;gap:24px}button,input,select,textarea{font:16px system-ui;color:inherit}button,select,input,summary{min-height:44px}button{border:1px solid #aebfc2;background:white;padding:9px 18px;border-radius:4px;cursor:pointer}button:hover{background:var(--wash)}button.primary{background:var(--teal);border-color:var(--teal);color:white}button:disabled{opacity:.5;cursor:default}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 8px;background:white;min-height:48px}nav button[aria-current=true]{border-color:var(--teal);color:var(--teal);font-weight:650}main{padding-top:20px}h1,h2,h3,summary,.equation{font-family:Georgia,serif}h1{font-size:48px;line-height:1.13;letter-spacing:-1px;margin:0 0 10px}h2{font-size:30px;line-height:1.2;margin:0 0 14px}h3{font-size:22px;margin:16px 0 8px}.subtitle{font-size:21px;color:var(--muted);margin:0 0 18px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input,select,textarea{border:1px solid #aebfc2;border-radius:4px;background:white;padding:9px}input[type=number]{width:78px}input[type=range]{width:140px;accent-color:var(--teal);padding:0;cursor:pointer}.toolbar label{font-size:16px;font-weight:600}#bounds{font-size:14px;color:var(--muted)}#notice{min-height:26px;margin:6px 0;color:#8b3625;font-size:15px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:28px}.visual{min-width:0}.diagram-head{display:flex;justify-content:space-between;gap:16px;font-size:16px;font-weight:600;padding:10px 12px;border:1px solid var(--grid);border-bottom:0}.diagram-head span:first-child{color:var(--teal)}.diagram-head span:last-child{color:var(--coral)}#diagram{min-height:360px;max-height:480px;overflow:auto;padding:14px 20px;background:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--grid)}.diagram-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,160px);gap:16px;margin-bottom:10px;align-items:start}.frame{background:#f1f7f6;border:1.5px solid var(--teal);border-radius:5px;padding:6px 12px;max-width:360px;font-size:15px;line-height:1.4}.frame strong{display:block;font-size:17px}.frame.pending{background:white;border-style:dashed;color:var(--muted)}.frame.returned{border-color:var(--muted);background:white}.return-value{background:#fff4ef;border:1px solid var(--coral);border-radius:5px;padding:8px 12px;color:#903b29;font-size:18px;text-align:center}.dots{display:flex;gap:4px;margin-top:5px}.dot{width:7px;height:7px;background:var(--teal);border-radius:50%}.dot.off{background:#b9c8c7}.rail{border-left:1px solid #cbd8db;padding-left:26px}.rail p{margin:0 0 16px}.equation{font-size:26px;line-height:1.45;background:var(--wash);padding:14px;overflow-wrap:anywhere}.mental{font:21px/1.5 Georgia,serif}.note,.model-label{font-size:14px;color:var(--muted)}#event{font-size:19px;min-height:32px;margin:10px 0 4px}.counts{display:flex;flex-wrap:wrap;gap:10px 24px;border-top:1px solid var(--grid);padding:10px 0;font-size:14px}.counts strong{display:block;font:25px Georgia,serif}.continuation{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:28px;border-top:1px solid #cbd8db;margin-top:24px;padding-top:20px}.continuation>section{min-width:0}.continuation>section+section{border-left:1px solid #cbd8db;padding-left:26px}details{border-bottom:1px solid var(--grid)}summary{cursor:pointer;font-size:20px;font-weight:bold;padding:10px 0;line-height:1.4}details p{font-size:17px;line-height:1.65}.table-scroll{overflow:auto;max-height:360px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--grid);padding:8px;text-align:left;vertical-align:top}caption{text-align:left;font-size:14px;padding:8px 0}pre{background:var(--wash);padding:16px;border-left:3px solid var(--teal);overflow:auto;font:14px/1.65 ui-monospace,monospace}textarea{width:100%;resize:vertical;min-height:100px;margin:8px 0 12px}.prediction label{font-size:14px}#answer{border-left:3px solid var(--teal);padding:12px;background:var(--wash)}footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--grid);padding:20px 0;margin-top:24px;font-size:14px}#tree-presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}#tree-presets[hidden],[hidden]{display:none!important}:focus-visible{outline:3px solid var(--coral);outline-offset:3px}.skip{position:absolute;top:-100px;left:20px;background:white;padding:12px}.skip:focus{top:10px;z-index:5}@media(max-width:1100px){header,main{padding-left:28px;padding-right:28px}h1{font-size:40px}.layout{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}.continuation{grid-template-columns:1fr 1fr}.continuation>section:last-child{grid-column:1/-1;border-left:0;padding-left:0}nav{gap:8px}}@media(max-width:760px){:root{font-size:17px}header,main{padding-left:22px;padding-right:22px}.brand-row{align-items:start;flex-direction:column;gap:2px;padding:12px 0}.brand{font-size:32px}.brand-row>span:last-child{font-size:14px}nav{flex-wrap:wrap;gap:0}nav button{font-size:14px;padding:10px 9px}h1{font-size:34px}.subtitle{font-size:18px}.layout,.continuation{display:block}.rail{border-left:0;padding-left:0;margin-top:24px}.continuation>section+section{border-left:0;border-top:1px solid var(--grid);padding:22px 0 0;margin-top:22px}.toolbar{gap:8px}.toolbar button{padding:9px 14px}input[type=range]{width:120px}.diagram-head{font-size:13px}#diagram{min-height:320px;padding:12px 8px}.diagram-row{gap:8px;grid-template-columns:minmax(0,1fr) 75px}.frame{font-size:13px;padding:7px}.frame strong{font-size:14px}.return-value{font-size:16px;padding:8px 4px}footer{flex-wrap:wrap;gap:14px}pre{font-size:13px}h2{font-size:28px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Preserve the concept’s compact top rhythm while keeping semantic counters. */
+.brand-row{min-height:62px}main{padding-top:14px}.subtitle{margin-bottom:14px}#notice:empty{min-height:0;margin:6px 0}.caller{font-size:12px;color:var(--muted)}
+
+#diagram{max-height:520px}@media(max-width:760px){#diagram{max-height:520px}}
+
+.dot.delegated{visibility:hidden}
+</style></head><body><a class="skip" href="#main">Skip to notebook</a><header><div class="brand-row"><span class="brand">Recursion Lab</span><span>An offline interactive notebook</span></div><nav aria-label="Learning path" id="nav"></nav></header><main id="main"><h1 id="title"></h1><p class="subtitle" id="subtitle"></p><div class="toolbar"><label id="input-label" for="n">n</label><input id="n" type="number" min="0" max="8" step="1" value="4"><input id="n-range" aria-label="n slider" type="range" min="0" max="8" step="1" value="4"><span id="bounds"></span><label for="mode" id="mode-label">Algorithm</label><select id="mode"></select><button id="back">Back</button><button class="primary" id="step">Step</button><button id="reset">Reset</button><button id="repeat">Repeat</button><button id="play">Play</button></div><div id="tree-presets" hidden></div><p id="notice" role="status"></p><div class="layout"><section class="visual" aria-label="Algorithm visualization"><div class="diagram-head"><span>Call history / descent</span><span>Returned values / unwinding</span></div><div id="diagram" tabindex="0" role="region" aria-label="Scrollable call history; use arrow keys to scroll"></div><p id="event" aria-live="polite"></p><p class="model-label">This animation models the Python shown below. It does not run Python.</p><div class="counts" id="counts"></div><details><summary>Exact event history and text alternative</summary><div class="table-scroll"><table><caption>Snapshots show state after the event. IDs identify distinct calls.</caption><thead><tr><th>Event</th><th>Phase</th><th>Description</th><th>Active call IDs</th></tr></thead><tbody id="history"></tbody></table></div></details></section><aside class="rail"><h2 id="rail-title"></h2><p class="equation" id="equation"></p><p id="reading"></p><p class="mental" id="mental"></p><div id="state"></div><p class="note">Step moves one event. Back restores a snapshot. Repeat restarts this input; Reset restores the lab’s defaults. Input edits stop playback and start a fresh trace.</p></aside></div><div class="continuation"><section><h2>Read the definition</h2><div id="explanations"></div></section><section class="prediction"><h2>Predict before stepping</h2><p id="question"></p><label for="attempt">Your prediction (stays only in this open page)</label><textarea id="attempt" rows="4"></textarea><button id="reveal">Explain the answer</button><p id="answer" hidden></p><h3>🔬 Do</h3><p>Write a prediction, step to the base case, then compare the return order and counters. Record calls and maximum active depth as your metrics. These deterministic counts have no sampling variance; a changed algorithm changes them. A mismatched return would falsify your prediction. Animation speed does not measure runtime.</p><h3>📓 Act</h3><p>In your own notes, record what you expected, what the trace showed, and one reason for the difference. Explain the base case, smaller subproblem and returned value in your own words. Nothing is saved by this page.</p></section><section><h2>Python check</h2><p>Copy this complete snippet to a local file named recursion.py, then run <code>python3 recursion.py</code> in its directory. No package or network is needed. The comments show checked output. Validate the outer input before calling the helper.</p><pre><code id="code"></code></pre></section></div><footer><button id="previous">Previous lab</button><span id="position"></span><button id="next">Next lab</button></footer></main><script>/* Transparent model of the Python shown below, never a Python interpreter. */
+(function(root){
+const sample={name:'A',value:2,children:[{name:'B',value:3,children:[{name:'D',value:7,children:[]},{name:'E',value:11,children:[]}]},{name:'C',value:5,children:[{name:'F',value:13,children:[]}]}]};
+function valid(n,max=8){if(!Number.isInteger(n)||n<0||n>max)throw new RangeError(`Use an integer from 0 to ${max}.`);}
+function validateTree(tree){let count=0;const seen=new Set();function walk(t,d){if(!t||seen.has(t)||d>4||++count>12)throw new RangeError('Use a finite tree of 1–12 distinct nodes, at most 4 active levels.');seen.add(t);valid(t.value,20);if(typeof t.name!=='string'||!Array.isArray(t.children))throw new RangeError('Each node needs a name, weight and ordered children.');t.children.forEach(c=>walk(c,d+1));}walk(tree,1);return count;}
+function trace(kind,n,mode='recursive',tree=sample){if(kind==='trees')validateTree(tree);else valid(n);
+ const events=[],stack=[],cache=kind==='branching'?{0:0,1:1}:{},nodes=[];let calls=0,hits=0,misses=0,adds=0,multiplies=0,iterations=0,maxDepth=0,total=0,remaining=n;
+ const emit=(phase,label,value=null,id=null)=>events.push({phase,label,value,id,stack:stack.map(x=>({...x})),calls,hits,misses,adds,multiplies,iterations,maxDepth,total,remaining,cache:{...cache}});
+ const enter=(label,k,parent)=>{const id=nodes.length;nodes.push({id,parent,k,label});calls++;stack.push({label,id,k});maxDepth=Math.max(maxDepth,stack.length);emit('enter',`Enter ${label} · call ${id+1}`,null,id);return id;};
+ const leave=(id,v)=>{if(stack.at(-1).id!==id)throw Error('Unbalanced frames');stack.pop();emit('return',`Return ${v} from call ${id+1}`,v,id);return v;};
+ const run=(k,parent=null)=>{const name=kind==='branching'?'fib':kind==='frames'?'factorial':'triangle',id=enter(`${name}(${k})`,k,parent);let v;
+ const cached=kind==='branching'&&mode!=='naive'&&Object.hasOwn(cache,k);
+ if(kind==='branching'&&mode!=='naive'&&!cached){misses++;emit('miss',`Cache has no fib(${k}); compute it`,null,id);}
+ if(cached){hits++;v=cache[k];emit('hit',`Reuse fib(${k}) = ${v}`,v,id);}
+ else if(k<=(kind==='branching'?1:0)){v=kind==='frames'?1:k;emit('base',`Base case gives ${v}`,v,id);}
+ else{const a=run(k-1,id),b=kind==='branching'?run(k-2,id):k;v=kind==='frames'?b*a:b+a;if(kind==='frames')multiplies++;else adds++;emit('combine',`${kind==='branching'?a:b} ${kind==='frames'?'×':'+'} ${kind==='branching'?b:a} = ${v}`,v,id);if(kind==='branching'&&mode!=='naive'){cache[k]=v;emit('store',`Store fib(${k}) = ${v}`,v,id);}}
+ return leave(id,v);};
+ emit('start',kind==='branching'?'Start with seeded cache {0: 0, 1: 1}':'Before the first call');let result;
+ if(kind==='iteration'&&mode==='iterative'){const id=enter(`triangle_loop(${n})`,n,null);emit('loop','Start total = 0');while(remaining>0){const old=total,k=remaining;total+=remaining;remaining--;iterations++;adds++;emit('loop',`${old} + ${k} = ${total}; remaining = ${remaining}`,total,id);}result=leave(id,total);}
+ else if(kind==='trees'){function visit(t,parent=null){const id=enter(t.name,t.name,parent);let subtotal=t.value;emit('weight',`${t.name} starts with weight ${subtotal}`,subtotal,id);for(const c of t.children){const a=visit(c,id),old=subtotal;subtotal+=a;adds++;emit('combine',`${t.name}: ${old} + ${a} = ${subtotal}`,subtotal,id);}if(!t.children.length)emit('base',`${t.name} is a leaf: empty child sum is 0`,subtotal,id);return leave(id,subtotal);}result=visit(tree);}
+ else{if(kind==='branching'&&mode==='warm'){function fill(k){if(!Object.hasOwn(cache,k))cache[k]=fill(k-1)+fill(k-2);return cache[k];}fill(n);events.length=0;emit('start','Warm cache prepared by an uncounted run of this same input');}result=run(n);}
+ return {events,nodes,result,calls,hits,misses,adds,multiplies,iterations,maxDepth};
+}
+const api={trace,valid,validateTree,sample};if(typeof module!=='undefined')module.exports=api;root.RecursionModel=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>const lessons = [
+  {
+    "name": "Definitions",
+    "title": "Build a definition that stops.",
+    "subtitle": "A base case gives an answer. A smaller input brings us to it.",
+    "kind": "definitions",
+    "n": 4,
+    "max": 8,
+    "equation": "T(0) = 0; T(n) = n + T(n − 1) for n ≥ 1",
+    "reading": "We say: T of zero is zero; T of n is n plus T of n minus one.",
+    "rail": "Descent and return",
+    "mental": "Think of a chain of promises. Each promise asks for one smaller answer before it can finish. The analogy describes dependencies; it does not prove they stop.",
+    "prediction": "For T(3), what value reaches the base case, and which addition finishes last?",
+    "answer": "The input reaches 0. The last addition is 3 + 3 = 6. The caller for 3 waits while T(2) returns 3.",
+    "sections": [
+      [
+        "Read the definition",
+        "A function assigns an output to an allowed input. Here n is a nonnegative integer: 0, 1, 2, and so on. T(n) means the sum of the integers from 1 through n. T(0) is the empty sum, defined as 0. A recursive definition describes one value using values of the same function at smaller inputs. A base case supplies a value without referring to another value. The recursive case gives the rule for the remaining inputs. Both cases are part of the definition. The symbol ≥ means “greater than or equal to.” n − 1 means subtract one from the input, not from the returned answer."
+      ],
+      [
+        "Work a small example",
+        "T(3) = 3 + T(2). Replace T(2) with 2 + T(1), then T(1) with 1 + T(0). The descent exposes unanswered questions: 3 + (2 + (1 + 0)). The unwinding resolves them in the opposite order: 1 + 0 = 1, then 2 + 1 = 3, then 3 + 3 = 6. We say: T of three equals six. The visible trace starts before any call; Step enters one call or resolves one event. The input controls choose a fresh problem. They do not change a half-finished trace."
+      ],
+      [
+        "Why this stops",
+        "Every recursive call reduces a nonnegative integer by one. Such an integer cannot decrease forever while staying nonnegative. After n reductions it reaches 0, where the base case returns. This is a termination argument: an explanation that the computation finishes. A base case alone is insufficient. A rule T(n) = n + T(n + 1) moves away from 0. A rule T(n) = n + T(n) makes no progress. Neither argument reaches the base case for positive n. Negative inputs are excluded because subtracting one would move farther from 0."
+      ],
+      [
+        "A definition is not a program",
+        "The recurrence is a mathematical relationship among values. It does not require a particular execution order, language, call stack, or algorithm. You could calculate T(n) with a loop or the formula n(n + 1)/2. The Python here deliberately implements the recurrence using calls so we can study descent and unwinding. Within 0 through 8 all values are exact integers in both Python and this browser model. This small display range is a teaching bound, not a mathematical restriction on the definition."
+      ],
+      [
+        "Prove the closed formula by induction",
+        "A triangular number counts dots in rows of lengths 1 through n. The diagram removes the last row on each descent; each return assembles its row with the smaller triangle. The formula T(n) = n(n + 1)/2 gives the same result without following calls. We say: n times the quantity n plus one, divided by two. Mathematical induction proves a claim for all nonnegative integers. First check the base: T(0) = 0 = 0(0 + 1)/2. Next assume T(n) = n(n + 1)/2 for some n. Then T(n + 1) = (n + 1) + T(n) = (n + 1) + n(n + 1)/2 = [2(n + 1) + n(n + 1)]/2 = (n + 1)(n + 2)/2. This is the formula with n + 1 in place of n. We proved a base and an implication from any case to its successor. Induction proves a property of the values. Descent to the base proves termination of this implementation. They answer different questions."
+      ],
+      [
+        "Read the Python syntax",
+        "def triangle(n): defines a function named triangle with a parameter n. A parameter is the local name for the argument supplied by a call such as triangle(4). Indentation groups instructions inside the function and inside the if statement. if n == 0: tests whether n equals zero. The double equals sign tests equality; a single equals sign assigns a value to a variable. return 0 sends zero to the caller and ends this call immediately. Otherwise Python evaluates n + triangle(n - 1) before returning it. A function calling itself is recursion. require_n is a separate outer-input guard. type(n) is not int rejects inputs whose type is not exactly an integer; the chained comparison checks both bounds. raise ValueError stops with an explicit invalid-input error. The recursive helper receives only checked inputs and their smaller integer subproblems."
+      ]
+    ]
+  },
+  {
+    "name": "Call frames",
+    "title": "Keep each waiting call distinct.",
+    "subtitle": "A call has its own input and a place to receive an answer.",
+    "kind": "frames",
+    "n": 4,
+    "max": 8,
+    "equation": "0! = 1; n! = n × (n − 1)! for n ≥ 1",
+    "reading": "We say: zero factorial is one; n factorial is n times the factorial of the quantity n minus one.",
+    "rail": "One frame per call",
+    "mental": "Think of a stack of unfinished worksheets. The top worksheet must finish before the sheet beneath it can use the answer. Real Python frames contain more than the inputs drawn here.",
+    "prediction": "If factorial(0) returned 0 instead of 1, what would factorial(4) return?",
+    "answer": "Every pending multiplication would receive a zero: 1 × 0, 2 × 0, 3 × 0, 4 × 0. The result would be 0. The correct empty product is 1, so factorial(4) returns 24.",
+    "sections": [
+      [
+        "Define factorial and the empty product",
+        "The exclamation mark in n! reads “n factorial.” For positive integer n, it means multiply all integers from 1 through n. For example 4! = 4 × 3 × 2 × 1 = 24. The empty product at 0 contains no factors and is defined as 1. One is the multiplicative identity: multiplying by it leaves a value unchanged. Compare the empty sum 0, the additive identity. These choices let the same recursive rules work at the boundary. Factorial counts ways to order distinct items; here we focus on its evaluation."
+      ],
+      [
+        "Define a call frame",
+        "A call frame records one active execution’s local values and where it will resume. Local means belonging to this call. factorial(4) and factorial(3) are different calls with different values of n. The call stack is the sequence of active frames. The most recent unfinished call is its top. The diagram indents newer frames beneath their callers, so the last visible row is the top of the stack. Unique call IDs identify executions, even if two calls have the same argument."
+      ],
+      [
+        "Separate descent and unwinding",
+        "return n * factorial(n - 1) must evaluate the right-hand call before multiplication finishes. The frame retains its own n and a pending multiplication. The descent enters 4, 3, 2, 1, 0. At 0 the base supplies 1. On the return path, 1 × 1 = 1, 2 × 1 = 2, 3 × 2 = 6, 4 × 6 = 24. A combine event shows the calculation with its frame still active. The return event then pops that exact frame. Snapshots show state after each event. Returned results are outputs, not renamed inputs. At input 0 there is one frame and no child calls."
+      ],
+      [
+        "Know the model’s limits",
+        "This animation models the Python shown below. It does not run Python. JavaScript creates deterministic snapshots; the displayed Python can be run in a local terminal. QA checks real Python output and instrumented traces against the snapshots. Back restores an earlier snapshot, rather than executing Python backward. The drawing omits bytecode, addresses, exceptions and internal interpreter frames. It explains logical calls and returns. Python limits recursion depth. A mathematically terminating function can exhaust a machine’s stack at a large input. Do not change the recursion limit. The displayed 0–8 range keeps both arithmetic and depth small."
+      ]
+    ]
+  },
+  {
+    "name": "Iteration",
+    "title": "Trade waiting calls for a running total.",
+    "subtitle": "The same sum can follow two different execution paths.",
+    "kind": "iteration",
+    "n": 4,
+    "max": 8,
+    "equation": "total + T(remaining) = T(original)",
+    "reading": "We say: total plus the triangle of the remaining input equals the triangle of the original input.",
+    "rail": "Same answer, different work",
+    "mental": "Recursion holds unfinished additions. Iteration carries a completed subtotal forward. This comparison fits this sum; it does not mean every recursive algorithm becomes one simple loop.",
+    "prediction": "For n = 4, will the loop add four numbers or enter five recursive calls?",
+    "answer": "The loop adds four numbers in order: 4, 3, 2, 1. The recursive version enters five calls, including triangle(0). Both perform four additions and return 10.",
+    "sections": [
+      [
+        "Define iteration and accumulation",
+        "Iteration repeats instructions. The displayed while loop continues while n > 0. The accumulator total stores the sum already processed. total += n means add the current n and assign the result to total. Then n -= 1 reduces the remaining input by one. Assignment changes a variable; it is not an equation equating its old and new values. For original input 0 the condition is false immediately. The function returns the initial total 0."
+      ],
+      [
+        "Work through the loop",
+        "At original input 4, states (remaining, total) are (4, 0), (3, 4), (2, 7), (1, 9), (0, 10). The arithmetic is 0 + 4 = 4, 4 + 3 = 7, 7 + 2 = 9, 9 + 1 = 10. Recursion assembled the sum in the order 1, 2, 3, 4 during unwinding. This loop accumulates in the order 4, 3, 2, 1. Integer addition gives the same answer. Do not infer that arbitrary numerical calculations can always be reordered without effects, especially with floating-point rounding."
+      ],
+      [
+        "State a loop invariant",
+        "A loop invariant is a claim true before and after each iteration. Here total + T(remaining) = T(original). Initially total = 0 and remaining = original, so the claim holds. Assume it holds with remaining k > 0. One iteration changes total to total + k and remaining to k − 1. Since T(k) = k + T(k − 1), the new total + T(k − 1) equals the old total + T(k). The invariant is preserved. On exit remaining = 0, and T(0) = 0, so total = T(original). Progress to zero proves termination; the invariant proves the answer."
+      ],
+      [
+        "Compare work and frames",
+        "We count the initial function invocation and base calls. Recursion at n enters n + 1 calls, with maximum depth n + 1 including the root. The loop enters one function call with depth 1 and performs n iterations. Both perform n additions, so both use O(n) arithmetic operations under a unit-cost model. We say: order n, meaning a bound proportional to input n. A loop iteration is not a whole call-and-return pair. UI events and animation speed are not time measurements. Recursive frames grow with n; loop variable count stays constant. Arbitrarily large exact integers need more bits, so constant variable count does not guarantee constant bytes. Ordinary Python does not remove these calls through tail-call optimization."
+      ]
+    ]
+  },
+  {
+    "name": "Branching",
+    "title": "See repeated questions in a call tree.",
+    "subtitle": "Fibonacci branches. Memoization keeps answers to repeated inputs.",
+    "kind": "branching",
+    "n": 5,
+    "max": 8,
+    "equation": "F(0) = 0; F(1) = 1; F(n) = F(n − 1) + F(n − 2)",
+    "reading": "We say: F of n equals F of n minus one plus F of n minus two.",
+    "rail": "Calls, hits, and cache state",
+    "mental": "A call tree is a family of questions: each parent asks children. A cache is a notebook of finished answers. Sharing answers changes the work, not the recurrence.",
+    "prediction": "Does fib(5) ask for fib(3) just once? How would remembering fib(3) help?",
+    "answer": "Naive fib(5) reaches fib(3) twice. A memoized run computes its answer once, then returns the saved 2 on its next entry. A cache hit still counts as a function entry.",
+    "sections": [
+      [
+        "Build the sequence",
+        "Fibonacci starts with two base values because each recursive case needs two smaller inputs. F(2) = F(1) + F(0) = 1 + 0 = 1. F(3) = F(2) + F(1) = 1 + 1 = 2. F(4) = 2 + 1 = 3. F(5) = 3 + 2 = 5. These equalities define a sequence. They do not demand exponential recomputation. Naive means the particular implementation that recomputes every requested value. Python evaluates the left recursive call before the right one in the displayed addition. The trace uses that order."
+      ],
+      [
+        "Define the counting convention",
+        "A call is one entry into fib, including the initial call, base cases, and cache hits. An addition is one executed addition combining two returned Fibonacci values. A hit is a call whose input is already in the cache. Trace events include entry, cache miss, base, addition, cache reuse, store, and return; event counts are deliberately separate. For naive input 5 the executed Python reports 15 calls, 7 additions, and 0 hits. Its answer is 5. The recurrence for its call count is C(0) = C(1) = 1 and C(n) = 1 + C(n − 1) + C(n − 2). We say: count this call, then count both child subtrees."
+      ],
+      [
+        "Cold and warm memoization",
+        "Memoization stores a finished result under its input. The displayed cache begins with {0: 0, 1: 1} for Cold memo. The base values are seeded before the measured call. On entry, the function checks the cache before the base cases. A cold run at 5 reports 9 calls, 4 additions, and 5 hits, returning 5. The cache then has inputs 0 through 5. Warm memo starts by computing the same n with a fresh seeded cache, excludes that preparation from the shown counters, and makes one further call with the filled cache. That measured call reports 1 call, 0 additions, and 1 hit. Changing n or mode constructs a fresh comparison; no cache survives between experiments."
+      ],
+      [
+        "Why branching still terminates",
+        "Each child has a smaller nonnegative input when n ≥ 2. Every path eventually reaches 0 or 1. A branching tree can therefore be finite while very costly. The naive call count grows rapidly because the same inputs recur on separate paths. Cold memo computes each distinct input at most once, so additions grow linearly with n; it keeps a cache and nested call frames that also grow with n. Warm performance depends on what was prepared. Never compare it to a cold algorithm without stating that preparation. Naive input is bounded at 8 here, and all displayed values remain exact integers. No wall-clock benchmark is claimed."
+      ],
+      [
+        "Read cache misses and depth",
+        "A miss is a completed cache lookup that finds the input absent; this call must compute its answer. The entry event increments calls before the lookup event increments either hits or misses. An entered call awaiting lookup is not yet classified. Hits and misses are cumulative decision counts, so neither decreases as Step advances. Cold memo at 5 has 9 entries: 5, 4, 3, 2, 1, 0, 1, 2, 3. Hits occur for 1, 0, 1, 2, 3; misses occur for 5, 4, 3, 2. New stores occur for 2 = 1, 3 = 2, 4 = 3, 5 = 5. Maximum active depth is 5, including the initial frame. Fresh inputs 0 or 1 make one seeded hit at depth 1. Warm input 5 makes one hit at depth 1. Calls so far refer to the selected snapshot. Total calls refer to the completed trace and appear only after its final return. Distinguish both from the number of distinct inputs. Memoization still uses recursive frames."
+      ],
+      [
+        "Read the Python cache",
+        "A Python dictionary associates keys with values. Here keys are integer inputs and values are their computed Fibonacci answers. The expression {0: 0, 1: 1} constructs the two seeded key-value pairs. n in cache tests whether the key n is present. cache[n] reads the value for that key. cache[n] = expression stores the expression’s result under that key; it does not recursively evaluate a key. The dictionary is passed to both child calls so they share the same remembered answers. Each call still has its own local n. A store happens only after both children return. Keeping a separate dictionary for each top-level experiment makes the cold comparison reproducible. Reusing that same dictionary for the next identical top-level call creates the explicitly warm comparison."
+      ]
+    ]
+  },
+  {
+    "name": "Trees",
+    "title": "Total a fictional tree from its leaves.",
+    "subtitle": "Each node contributes a weight. Each subtree returns a total.",
+    "kind": "trees",
+    "n": 0,
+    "max": 20,
+    "equation": "S(v) = w(v) + Σ S(child)",
+    "reading": "We say: the total at node v is its weight plus the sum of each child’s total.",
+    "rail": "Structure supplies progress",
+    "mental": "Treat each subtree as a smaller copy of the problem. The picture is a finite fictional tree, not a view of any folders or files.",
+    "prediction": "In the original tree, does A return only its own weight 2, or all six weights?",
+    "answer": "A returns all six weights: 2 + 3 + 7 + 11 + 5 + 13 = 41. B returns 21 and C returns 18, so A returns 2 + 21 + 18 = 41.",
+    "sections": [
+      [
+        "Define a weighted tree",
+        "A node is an item with a weight and an ordered list of children. An edge connects a parent to a child. The root has no parent. A leaf has no children. A subtree consists of a node and all descendants reached by following child links. This lab uses only fictional data. Labels A through G are names, not filesystem paths. It never reads folders. S(v) names a subtree total; w(v) names the weight of its root. Σ means sum. The empty sum of child totals is 0, so a leaf returns its own weight. The base case is implicit in an empty child loop."
+      ],
+      [
+        "Work the original tree",
+        "The root A has weight 2 and children B and C. B has weight 3 with children D:7 and E:11. C has weight 5 with child F:13. The visit order is A, B, D, E, C, F. This is depth-first traversal: finish a child’s entire subtree before entering its next sibling. D returns 7 and E returns 11; B adds 3 + 7 + 11 = 21. F returns 13; C returns 5 + 13 = 18. Finally A adds 2 + 21 + 18 = 41. Six calls visit six nodes, with maximum depth 3 counting root as level 1."
+      ],
+      [
+        "Change one controlled feature",
+        "The preset E = 4 changes one weight in the original tree. B becomes 3 + 7 + 4 = 14 and A becomes 2 + 14 + 18 = 34. Calls and depth stay 6 and 3. Add G:4 after F under C: C becomes 5 + 13 + 4 = 22 and A becomes 45, with 7 calls. Remove B and its descendants from the original: A becomes 2 + 18 = 20 with 3 calls. Single Z:7 returns 7 in one call at depth 1. Every preset starts from the original or its named single-node alternative; presets do not accumulate edits. Weight editing changes E within 0–20 and rebuilds the trace."
+      ],
+      [
+        "Prove termination and understand work",
+        "Weights do not control termination. Child subtrees are strictly smaller in a finite acyclic tree. Acyclic means no chain of child edges returns to an ancestor. This ensures progress to leaves. The model validates node uniqueness, at most 12 nodes, and at most 4 active levels before tracing. Presets never reparent nodes; there is no control that can introduce a cycle. Each visited node makes one call. Each child edge triggers one addition after return. Stack depth follows a single path, not the total number of nodes. A broad shallow tree can have many calls but few simultaneously active frames."
+      ],
+      [
+        "Connect divide, solve, combine",
+        "Divide-and-conquer solves smaller pieces and combines answers. Here a parent delegates each subtree and adds its answer. Definitions give the recurrence; frames keep a local subtotal; ordered traversal determines which child runs first. A correctness argument says each child returns its complete subtree total and the parent adds those totals to its own weight exactly once. The termination argument is separate: finite smaller subtrees end at leaves. Unlike naive Fibonacci, these subtrees contain distinct nodes. Equal weights do not make them the same subproblem. A cache by weight would be incorrect because children could differ. Your final explanation should identify the base case, progress measure, returned value and counting convention before discussing efficiency."
+      ]
+    ]
+  }
+];
+</script><script>const snippets = {
+  "branching": "def require_n(n):\n    if type(n) is not int or not 0 <= n <= 8:\n        raise ValueError(\"Use an integer from 0 to 8\")\n\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\ndef memo(n, cache):\n    if n in cache:\n        return cache[n]\n    cache[n] = memo(n - 1, cache) + memo(n - 2, cache)\n    return cache[n]\n\nrequire_n(5)\ncache = {0: 0, 1: 1}  # seed both base values\nprint(fib(5))         # naive: 5\nprint(memo(5, cache)) # cold measured run: 5\nprint(memo(5, cache)) # warm measured run: 5\n",
+  "definitions": "def require_n(n):\n    if type(n) is not int or not 0 <= n <= 8:\n        raise ValueError(\"Use an integer from 0 to 8\")\n\ndef triangle(n):\n    if n == 0:\n        return 0\n    return n + triangle(n - 1)\n\nrequire_n(4)\nprint(triangle(4))  # 10\n",
+  "frames": "def require_n(n):\n    if type(n) is not int or not 0 <= n <= 8:\n        raise ValueError(\"Use an integer from 0 to 8\")\n\ndef factorial(n):\n    if n == 0:\n        return 1  # empty product\n    return n * factorial(n - 1)\n\nrequire_n(4)\nprint(factorial(4))  # 24\n",
+  "iteration": "def require_n(n):\n    if type(n) is not int or not 0 <= n <= 8:\n        raise ValueError(\"Use an integer from 0 to 8\")\n\ndef triangle(n):\n    if n == 0:\n        return 0\n    return n + triangle(n - 1)\n\ndef triangle_loop(n):\n    total = 0\n    while n > 0:\n        total += n\n        n -= 1\n    return total\n\nrequire_n(4)\nprint(triangle(4), triangle_loop(4))  # 10 10\n",
+  "trees": "def node(name, value, children=()):\n    return {\"name\": name, \"value\": value,\n            \"children\": list(children)}\n\ndef validate_tree(root):\n    seen = set()\n    def check(t, depth):\n        if id(t) in seen or depth > 4 or len(seen) >= 12:\n            raise ValueError(\"Use 1–12 unique nodes, depth at most 4\")\n        seen.add(id(t))\n        if type(t[\"value\"]) is not int or not 0 <= t[\"value\"] <= 20:\n            raise ValueError(\"Weights must be integers from 0 to 20\")\n        for child in t[\"children\"]:\n            check(child, depth + 1)\n    check(root, 1)\n\ndef tree_total(t):\n    total = t[\"value\"]\n    for child in t[\"children\"]:  # left-to-right order\n        total += tree_total(child)\n    return total               # leaf: empty loop\n\ntree = node(\"A\", 2, [\n    node(\"B\", 3, [node(\"D\", 7), node(\"E\", 11)]),\n    node(\"C\", 5, [node(\"F\", 13)])])\nvalidate_tree(tree)  # validate before running\nprint(tree_total(tree))  # 41\n"
+};
+</script><script>const $=id=>document.getElementById(id), M=RecursionModel;
+const defaults=l=>({n:l.n,mode:l.kind==='branching'?'naive':'recursive',tree:structuredClone(M.sample),index:0,attempt:'',revealed:false});
+const states=lessons.map(defaults);let current=0,trace,timer=null,epoch=0;
+const stop=()=>{clearInterval(timer);timer=null;epoch++;$('play').textContent='Play';};
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function build(){stop();const s=states[current],l=lessons[current];trace=M.trace(l.kind,s.n,s.mode,s.tree);s.index=0;render();}
+function render(){const l=lessons[current],s=states[current],e=trace.events[s.index];
+ $('back').disabled=s.index===0;$('step').disabled=s.index===trace.events.length-1;$('play').disabled=s.index===trace.events.length-1;
+ $('event').textContent=`Event ${s.index} · ${e.phase}: ${e.label}`;
+ const returns=new Map(trace.events.slice(0,s.index+1).filter(x=>x.phase==='return').map(x=>[x.id,x.value]));
+ const entered=new Set(trace.events.slice(0,s.index+1).filter(x=>x.phase==='enter').map(x=>x.id));const active=new Set(e.stack.map(x=>x.id));
+ let rows='';for(const node of trace.nodes.filter(node=>entered.has(node.id))){let depth=0,p=node.parent;while(p!==null){depth++;p=trace.nodes[p].parent;}const status=active.has(node.id)?(e.stack.at(-1)?.id===node.id?'Active · executing':'Active · waiting'):returns.has(node.id)?'Completed call':'Waiting frame';
+ const pending=l.kind==='frames'?`${node.k} × factorial(${node.k-1})`:l.kind==='branching'?`fib(${node.k-1}) + fib(${node.k-2})`:`${node.k} + triangle(${node.k-1})`;
+ let detail=l.kind==='trees'?'Ordered child totals':node.k===0?(l.kind==='frames'?'Base: empty product 1':'Base: 0'):l.kind==='branching'&&node.k===1?'Base: 1':pending;
+ if(l.kind==='iteration'&&s.mode==='iterative')detail=`remaining ${e.remaining}, total ${e.total}`;
+ if(l.kind==='branching'&&s.mode!=='naive'&&entered.has(node.id)){const decision=trace.events.slice(0,s.index+1).find(x=>x.id===node.id&&['hit','miss'].includes(x.phase));if(!decision)detail='Awaiting cache lookup';else if(decision.phase==='hit')detail='Cache hit: no child calls';}
+ if(l.kind==='trees'){const lookup=t=>t.name===node.k?t:t.children.map(lookup).find(Boolean);const t=lookup(s.tree);const last=trace.events.slice(0,s.index+1).filter(x=>x.id===node.id&&['weight','combine'].includes(x.phase)).at(-1);detail=`Weight ${t.value}; ${last?'subtotal '+last.value:'not visited'}`;}
+ const dots=l.kind==='definitions'?`<div class="dots" aria-label="${node.k} dots in this row">${Array.from({length:node.k},()=>`<span class="dot ${returns.has(node.id)?'':'delegated'}"></span>`).join('')}</div>`:'';
+ rows+=`<div class="diagram-row"><div class="frame ${returns.has(node.id)?'returned':''}" style="margin-left:${Math.min(depth,4)*12}px"><strong>${escape(node.label)} · #${node.id+1}</strong><span>${status} · ${escape(detail)}<br><span class="caller">${node.parent===null?'Top-level invocation':'Called by #'+(node.parent+1)}</span></span>${dots}</div><div>${returns.has(node.id)?`<div class="return-value" aria-label="Call ${node.id+1} returned ${returns.get(node.id)}">${returns.get(node.id)}</div>`:''}</div></div>`;
+ }
+ $('diagram').innerHTML=rows||'<p class="note">No calls have entered yet. Make a prediction, then Step or Play.</p>';
+ $('counts').innerHTML=[['Calls so far',e.calls],...(s.index===trace.events.length-1?[['Total calls',trace.calls]]:[]),['Active frames',e.stack.length],['Maximum depth so far',e.maxDepth],['Additions so far',e.adds],...(l.kind==='frames'?[['Multiplications so far',e.multiplies]]:[]),...(l.kind==='branching'?[['Hits so far',e.hits],['Misses so far',s.mode==='naive'?'Not applicable':e.misses]]:[]),...(s.mode==='iterative'?[['Iterations so far',e.iterations]]:[])].map(([k,v])=>`<span>${k}<strong>${v}</strong></span>`).join('');
+ $('history').innerHTML=trace.events.slice(0,s.index+1).map((x,i)=>`<tr><td>${i}</td><td>${x.phase}</td><td>${escape(x.label)}</td><td>${x.stack.map(y=>y.id+1).join(', ')||'None'}</td></tr>`).join('');
+ let extra=`<h3>Selected snapshot</h3><p>Active stack: ${e.stack.map(x=>`${escape(x.label)} #${x.id+1}`).join(' → ')||'empty'}. ${s.index===trace.events.length-1?`Final result: ${trace.result}. All ${trace.calls} calls have returned.`:'The top-level answer is still pending.'}</p>`;
+ if(l.kind==='branching')extra+=`<h3>${s.mode==='naive'?'Unused':s.mode==='warm'?'Warm prepared':'Seeded cold'} cache</h3><p>${s.mode==='naive'?'Naive does not read or write the cache.':Object.entries(e.cache).map(([k,v])=>`F(${k}) = ${v}`).join('; ')}</p>${s.mode==='naive'?'':'<p class="note">Calls count entries. Hits and misses count completed cache lookups; a newly entered call can still be awaiting its lookup.</p>'}`;
+ if(l.kind==='iteration'&&s.mode==='iterative')extra+=`<h3>Loop state</h3><p>remaining = ${e.remaining}; total = ${e.total}. Invariant: ${e.total} + T(${e.remaining}) = T(${s.n}) = ${s.n*(s.n+1)/2}.</p>`;
+ $('state').innerHTML=extra;$('position').textContent=`Lab ${current+1} of 5 · ${l.name}`;
+ $('previous').disabled=current===0;$('next').disabled=current===4;
+}
+function show(i){stop();current=i;const l=lessons[i],s=states[i];$('nav').innerHTML=lessons.map((x,j)=>`<button data-lesson="${j}" aria-current="${j===i}">${j+1}　${x.name}</button>`).join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{show(Number(b.dataset.lesson));$('nav').querySelector('[aria-current=true]').focus();});
+ for(const [id,key] of [['title','title'],['subtitle','subtitle'],['rail-title','rail'],['equation','equation'],['reading','reading'],['mental','mental'],['question','prediction'],['answer','answer']])$(id).textContent=l[key];
+ $('code').textContent=snippets[l.kind];$('explanations').innerHTML=l.sections.map(([h,p])=>`<details><summary>${escape(h)}</summary><p>${escape(p)}</p></details>`).join('');$('explanations').querySelector('details').open=true;
+ $('attempt').value=s.attempt;$('reveal').disabled=!s.attempt.trim();$('answer').hidden=!s.revealed;
+ const istree=l.kind==='trees';$('input-label').textContent=istree?'E weight':'n';$('n').value=istree?findE(s.tree)?.value??11:s.n;$('n').max=istree?20:8;$('n-range').max=istree?20:8;$('n-range').value=$('n').value;$('n-range').setAttribute('aria-label',istree?'E weight slider':'n slider');$('bounds').textContent=istree?'Integer weight 0–20':'Integer n 0–8';$('n').disabled=$('n-range').disabled=istree&&!findE(s.tree);
+ const modes=l.kind==='branching'?[['naive','Naive'],['memo','Cold memo'],['warm','Warm rerun']]:l.kind==='iteration'?[['recursive','Recursive'],['iterative','Iterative']]:[['recursive','Recursive']];$('mode').innerHTML=modes.map(([v,k])=>`<option value="${v}">${k}</option>`).join('');$('mode').value=s.mode;$('mode').hidden=$('mode-label').hidden=modes.length===1;
+ $('tree-presets').hidden=!istree;$('tree-presets').innerHTML=istree?['Original','E = 4','Add G:4','Remove B','Single Z:7'].map((x,j)=>`<button data-tree="${j}">${x}</button>`).join(''):'';$('tree-presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{let t=structuredClone(M.sample),j=Number(b.dataset.tree);if(j===1)t.children[0].children[1].value=4;if(j===2)t.children[1].children.push({name:'G',value:4,children:[]});if(j===3)t.children.shift();if(j===4)t={name:'Z',value:7,children:[]};s.tree=t;s.index=0;show(i);$('tree-presets').querySelector(`[data-tree="${j}"]`).focus();});
+ clearInvalid();trace=M.trace(l.kind,s.n,s.mode,s.tree);s.index=Math.min(s.index,trace.events.length-1);render();
+}
+function findE(t){if(t.name==='E')return t;for(const c of t.children){const found=findE(c);if(found)return found;}return null;}
+function clearInvalid(){$('n').removeAttribute('aria-invalid');$('n-range').removeAttribute('aria-invalid');$('notice').textContent='';}
+function edit(source){stop();const raw=source.value.trim(),v=Number(raw),s=states[current],l=lessons[current],max=l.kind==='trees'?20:8;if(raw===''||!Number.isFinite(v)||!Number.isInteger(v)||v<0||v>max){source.setAttribute('aria-invalid','true');$('notice').textContent=`Use an integer from 0 to ${max}. The last valid trace remains visible; stepping is paused.`;$('step').disabled=$('play').disabled=true;return;}clearInvalid();$('n').value=$('n-range').value=v;if(l.kind==='trees')findE(s.tree).value=v;else s.n=v;build();}
+$('n').oninput=()=>edit($('n'));$('n-range').oninput=()=>edit($('n-range'));
+$('mode').onchange=()=>{states[current].mode=$('mode').value;clearInvalid();$('n').value=$('n-range').value=lessons[current].kind==='trees'?findE(states[current].tree)?.value??11:states[current].n;build();};
+$('step').onclick=()=>{stop();states[current].index=Math.min(states[current].index+1,trace.events.length-1);render();};$('back').onclick=()=>{stop();clearInvalid();$('n').value=$('n-range').value=lessons[current].kind==='trees'?findE(states[current].tree)?.value??11:states[current].n;states[current].index=Math.max(0,states[current].index-1);render();};
+$('reset').onclick=()=>{stop();states[current]=defaults(lessons[current]);show(current);};$('repeat').onclick=()=>{clearInvalid();$('n').value=$('n-range').value=lessons[current].kind==='trees'?findE(states[current].tree)?.value??11:states[current].n;build();};
+$('play').onclick=()=>{if(timer){stop();return;}const token=++epoch;$('play').textContent='Pause';timer=setInterval(()=>{if(token!==epoch)return;states[current].index++;render();if(states[current].index===trace.events.length-1)stop();},700);};
+$('attempt').oninput=()=>{states[current].attempt=$('attempt').value;$('reveal').disabled=!$('attempt').value.trim();};$('reveal').onclick=()=>{states[current].revealed=true;$('answer').hidden=false;};$('previous').onclick=()=>show(current-1);$('next').onclick=()=>show(current+1);show(0);
+</script></body></html>

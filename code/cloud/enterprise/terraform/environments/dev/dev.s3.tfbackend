@@ -1,0 +1,8 @@
+# terraform init -backend-config=dev.s3.tfbackend -backend-config=role.s3.tfbackend
+# The workflow writes role.s3.tfbackend with  assume_role = { role_arn = "<plan or apply role>" }
+# because the role differs between plan and apply.
+bucket       = "tfstate-acme-dev-123456789007"
+key          = "apps/qa/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true

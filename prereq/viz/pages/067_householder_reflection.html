@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Householder: a mirror and a sign choice</title>
+<meta name="viz:lesson" content="067">
+<meta name="viz:lesson-path" content="prereq/lessons/08_deeper_linear_algebra/067_numerical_orthogonality_householder_qr_and_least_squares.md">
+<meta name="viz:unit" content="Deeper linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Subtract the normal component twice, then choose the axis target whose normal avoids a cancelling difference.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Householder: a mirror and a sign choice</h1>
+  <p class="viz-idea">Subtract the normal component twice, then choose the axis target whose normal avoids a cancelling difference.</p>
+  <p class="viz-lesson">Belongs to lesson 067, <i>Numerical orthogonality, Householder QR, and least squares</i>, the parts "a reflection built from one direction", "the reflector that sends a chosen vector to the first axis" and "what goes wrong with the other sign"
+    (<code>prereq/lessons/08_deeper_linear_algebra/067_numerical_orthogonality_householder_qr_and_least_squares.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\ndef reflect(v, x):\n    c = 2 * sum(a * b for a, b in zip(v, x)) / sum(a * a for a in v)\n    return [a - c * b for a, b in zip(x, v)]\nz, v = [3, 1], [1, 2]\nHz = reflect(v, z)\nprint(\"Hz:\", [round(a, 6) for a in Hz], \"squared lengths:\", sum(a*a for a in z), round(sum(a*a for a in Hz), 6))\nx = [3, 4]\nfor alpha in [-5, 5]:\n    v = [x[0] - alpha, x[1]]\n    print(\"alpha:\", alpha, \"v:\", v, \"Hx:\", [round(a, 6) for a in reflect(v, x)])\nt = 2.0 ** -30\nx, rho = [1.0, t], math.hypot(1.0, t)\nfor alpha in [rho, -rho]:\n    v = [x[0] - alpha, x[1]]\n    Hx = reflect(v, x)\n    print(f\"tiny alpha {alpha:.6f}: v=({v[0]:.6e}, {v[1]:.6e}), Hx=({Hx[0]:.6e}, {Hx[1]:.6e})\")\nprint(f\"rationalized v1: {-t*t/(1+rho):.6e}\")", "out": "Hz: [1.0, -3.0] squared lengths: 10 10.0\nalpha: -5 v: [8, 4] Hx: [-5.0, 0.0]\nalpha: 5 v: [-2, 4] Hx: [5.0, 0.0]\ntiny alpha 1.000000: v=(0.000000e+00, 9.313226e-10), Hx=(1.000000e+00, -9.313226e-10)\ntiny alpha -1.000000: v=(2.000000e+00, 9.313226e-10), Hx=(-1.000000e+00, 0.000000e+00)\nrationalized v1: -4.336809e-19"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="067_householder_reflection.js"></script>
+</body>
+</html>

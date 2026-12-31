@@ -1,0 +1,36 @@
+{
+  "executed_source_sha256": {
+    "accepted_qr/qr.py": "16420c045026df107607f8b10985b84e2d2cc132e0ca6e7ee82e741a368bfd1f",
+    "data.py": "c2aec9ae72b8610eb1d3dfd512970213df7636111674182fcfc39a65815fd5d8",
+    "experiment.py": "556128455caf2dbd8c2e23bb9edefeabac08fdfa41513838de9ffbcf844f88e0",
+    "inventory.py": "75629c92084d4536dc49b08baad0c69d9c1991a5148dfa0d0e10c099d618f1de",
+    "models.py": "470e97524c313b5d17f0e9fdc5303c536bcc7e6e92ab15f72327978dc2f1f868",
+    "preflight.py": "151119e5db62427b1a82646235832456a2bbc543e57347654bf6ba9c8ed8c1a3",
+    "risk.py": "49c2aa4dad59b27940119d06fe6d9f64137532a07987b38d374cdae2bec28876",
+    "runner.py": "9115ee5fdf0d060885549f3becadacf6f7a2c5d2e57a8b88fa3efa0de0af746a",
+    "source_loader.py": "e936309dcb37c7610a281323394dce2b16f13911fc694a2793e22deb8cbd6a19",
+    "test_project.py": "8d3311faa440aac1ad7f0def5bbc9a542cdca10169bbfd7e398b694920ab1cd0",
+    "verify.py": "b6b732ceb2b9907d0352257829a9822ca07ae61259a24b810adb23bff9736b9b",
+    "workflow.py": "67f454c6d5a70c323e081e2edfdbf4678fc7eb9ddd4cfea12c9970b3387b7c15"
+  },
+  "implementation_accepted": false,
+  "plan_sha256": "1dc765ffcf68a9bb7a968e5138ee5b116effeaec7d57af6c9e0fe549ffcf805d",
+  "principal_streams_generated": false,
+  "schema": 1,
+  "scope": "CHECKED-SOURCE SOURCE REVIEW CANDIDATE; no principal generation or implementation acceptance",
+  "source_sha256": {
+    "PROTOCOL.md": "45d2804d57d1fd4374805b9686bceb5bd891a5c9f608a5ba8e59f8e642306e3f",
+    "accepted_qr/qr.py": "16420c045026df107607f8b10985b84e2d2cc132e0ca6e7ee82e741a368bfd1f",
+    "data.py": "c2aec9ae72b8610eb1d3dfd512970213df7636111674182fcfc39a65815fd5d8",
+    "experiment.py": "556128455caf2dbd8c2e23bb9edefeabac08fdfa41513838de9ffbcf844f88e0",
+    "inventory.py": "75629c92084d4536dc49b08baad0c69d9c1991a5148dfa0d0e10c099d618f1de",
+    "models.py": "470e97524c313b5d17f0e9fdc5303c536bcc7e6e92ab15f72327978dc2f1f868",
+    "preflight.py": "151119e5db62427b1a82646235832456a2bbc543e57347654bf6ba9c8ed8c1a3",
+    "risk.py": "49c2aa4dad59b27940119d06fe6d9f64137532a07987b38d374cdae2bec28876",
+    "runner.py": "9115ee5fdf0d060885549f3becadacf6f7a2c5d2e57a8b88fa3efa0de0af746a",
+    "source_loader.py": "e936309dcb37c7610a281323394dce2b16f13911fc694a2793e22deb8cbd6a19",
+    "test_project.py": "8d3311faa440aac1ad7f0def5bbc9a542cdca10169bbfd7e398b694920ab1cd0",
+    "verify.py": "b6b732ceb2b9907d0352257829a9822ca07ae61259a24b810adb23bff9736b9b",
+    "workflow.py": "67f454c6d5a70c323e081e2edfdbf4678fc7eb9ddd4cfea12c9970b3387b7c15"
+  }
+}

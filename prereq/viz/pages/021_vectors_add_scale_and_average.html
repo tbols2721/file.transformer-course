@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add, scale, and average vectors</title>
+<meta name="viz:lesson" content="021">
+<meta name="viz:lesson-path" content="prereq/lessons/03_linear_algebra/021_vectors_and_shapes.md">
+<meta name="viz:unit" content="Linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Scale each component, add matching components, and watch weighted points travel along a line.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Add, scale, and average vectors</h1>
+  <p class="viz-idea">Scale each component, add matching components, and watch weighted points travel along a line.</p>
+  <p class="viz-lesson">Belongs to lesson 021, <i>Vectors coordinates and shapes</i>, the parts "vector addition combines corresponding components", "a scalar multiplies every component" and "weighted averages and segment points"
+    (<code>prereq/lessons/03_linear_algebra/021_vectors_and_shapes.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "u, v = (3, 1), (1, 2)\nprint(\"u + v:\", tuple(a + b for a, b in zip(u, v)))\nv = (2, 1)\nfor c in (2, 0, -1, -2):\n    print(\"c =\", c, \"cv =\", tuple(c * a for a in v))\nP, Q = (1, 4), (5, 2)\nfor t in (0, 0.25, 0.5, 1, 2, -1):\n    R = tuple((1 - t) * p + t * q for p, q in zip(P, Q))\n    print(f\"t = {t:.2f}: ({R[0]:.2f}, {R[1]:.2f})\")", "out": "u + v: (4, 3)\nc = 2 cv = (4, 2)\nc = 0 cv = (0, 0)\nc = -1 cv = (-2, -1)\nc = -2 cv = (-4, -2)\nt = 0.00: (1.00, 4.00)\nt = 0.25: (2.00, 3.50)\nt = 0.50: (3.00, 3.00)\nt = 1.00: (5.00, 2.00)\nt = 2.00: (9.00, 0.00)\nt = -1.00: (-3.00, 6.00)"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="021_vectors_add_scale_and_average.js"></script>
+</body>
+</html>

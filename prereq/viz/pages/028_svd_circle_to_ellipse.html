@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVD turns a circle into an ellipse</title>
+<meta name="viz:lesson" content="028">
+<meta name="viz:lesson-path" content="prereq/lessons/03_linear_algebra/028_symmetric_matrices_and_svd.md">
+<meta name="viz:unit" content="Linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Follow a circle through a change of input coordinates, an axis stretch, and a change of output coordinates.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>SVD turns a circle into an ellipse</h1>
+  <p class="viz-idea">Follow a circle through a change of input coordinates, an axis stretch, and a change of output coordinates.</p>
+  <p class="viz-lesson">Belongs to lesson 028, <i>Symmetric matrices quadratic forms and SVD</i>, the part "singular values and the SVD of a rectangular matrix"
+    (<code>prereq/lessons/03_linear_algebra/028_symmetric_matrices_and_svd.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nA = [[3, 0], [4, 5]]\nG = [[sum(A[k][i] * A[k][j] for k in range(2)) for j in range(2)] for i in range(2)]\ntrace = G[0][0] + G[1][1]\ndet = G[0][0] * G[1][1] - G[0][1] * G[1][0]\nroot = math.isqrt(trace * trace - 4 * det)\nlam = [(trace + root) / 2, (trace - root) / 2]\nsigma = [math.sqrt(value) for value in lam]\nV = [[1 / math.sqrt(2), 1 / math.sqrt(2)], [-1 / math.sqrt(2), 1 / math.sqrt(2)]]\nAv = [[sum(row[j] * v[j] for j in range(2)) for row in A] for v in V]\nU = [[x / sigma[i] for x in Av[i]] for i in range(2)]\nprint(\"A^T A =\", G, \" eigenvalues =\", lam)\nprint(\"sigma =\", [round(x, 6) for x in sigma])\nprint(\"A v1, A v2 =\", [[round(x, 6) for x in row] for row in Av])\nprint(\"u1, u2 =\", [[round(x, 6) for x in row] for row in U])\nprint(\"sigma product =\", f\"{sigma[0] * sigma[1]:.6f}\", \" abs(det A) =\", abs(A[0][0] * A[1][1] - A[0][1] * A[1][0]))\nprint(\"det V, det U =\", round(V[0][0] * V[1][1] - V[0][1] * V[1][0], 6), round(U[0][0] * U[1][1] - U[0][1] * U[1][0], 6))\nprint(\"length of A(1, 0) =\", f\"{math.hypot(A[0][0], A[1][0]):.6f}\")", "out": "A^T A = [[25, 20], [20, 25]]  eigenvalues = [45.0, 5.0]\nsigma = [6.708204, 2.236068]\nA v1, A v2 = [[2.12132, 6.363961], [-2.12132, 0.707107]]\nu1, u2 = [[0.316228, 0.948683], [-0.948683, 0.316228]]\nsigma product = 15.000000  abs(det A) = 15\ndet V, det U = 1.0 1.0\nlength of A(1, 0) = 5.000000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="028_svd_circle_to_ellipse.js"></script>
+</body>
+</html>

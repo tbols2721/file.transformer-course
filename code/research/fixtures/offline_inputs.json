@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-10-16",
+  "baseline_commit": "4ce2a2ca9e14f2d9aaf7651e08cc06b20da58029",
+  "provenance": "Measured from an existing local file.transformer repository copy. Checkpoint companion metadata is byte-identical to the archived records. Paper and checkpoint payloads have no earlier canonical digest in these records; these are newly recorded exact-byte recovery pins, not regenerated historical outputs.",
+  "entries": [
+    {
+      "path": "runs/47/sweep/lr0.001-s0/last.pt",
+      "bytes": 13518275,
+      "sha256": "38e7fbc079282e0bafad74368e83924d47ee7a4a48cf15c8f3c959d2b4945a12",
+      "kind": "recorded-checkpoint"
+    },
+    {
+      "path": "runs/48/calibration/lr0.001-s0/ckpt/last.pt",
+      "bytes": 197821,
+      "sha256": "e044fab6322b91709a70ad373b99123b781e411a0ccf53533561f6ebb90556d8",
+      "kind": "recorded-checkpoint"
+    },
+    {
+      "path": "runs/48/calibration/lr0.001-s1/ckpt/last.pt",
+      "bytes": 197821,
+      "sha256": "097a98895982f563568d16cf2b36f5826bc1a4d1c860e4e1320179b261a009e0",
+      "kind": "recorded-checkpoint"
+    },
+    {
+      "path": "runs/48/calibration/lr0.001-s2/ckpt/last.pt",
+      "bytes": 197885,
+      "sha256": "611787a1f78a1b245021d7c9c98f936a4f1e9ad90c229f46a8bd78838b5f2993",
+      "kind": "recorded-checkpoint"
+    },
+    {
+      "path": "runs/48/calibration/lr0.003-s0/ckpt/last.pt",
+      "bytes": 197821,
+      "sha256": "92b5b5440068a94f203a0562cec8493f50ed3c4f4c51cf35cf70ca18b45891b6",
+      "kind": "recorded-checkpoint"
+    },
+    {
+      "path": "runs/48/calibration/lr0.003-s1/ckpt/last.pt",
+      "bytes": 197821,
+      "sha256": "f8d64a4d23557397df942ac488ae74ce681b1ab9278740777f080bb61da13d0d",
+      "kind": "recorded-checkpoint"
+    },
+    {
+      "path": "runs/48/calibration/lr0.003-s2/ckpt/last.pt",
+      "bytes": 197885,
+      "sha256": "b150edd993718a4b6dc03011642ac30c718a49b86b37ff783b39dbc4778ccfce",
+      "kind": "recorded-checkpoint"
+    },
+    {
+      "path": "paper/02_architecture/xiong_on_layer_normalization_2002.04745.pdf",
+      "bytes": 779713,
+      "sha256": "e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/03_pretraining_and_scaling/hoffmann_chinchilla_2203.15556.pdf",
+      "bytes": 6004349,
+      "sha256": "3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/03_pretraining_and_scaling/kaplan_scaling_laws_2001.08361.pdf",
+      "bytes": 2493004,
+      "sha256": "a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/04_post_training_and_reasoning/hu_lora_2106.09685.pdf",
+      "bytes": 1609513,
+      "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/04_post_training_and_reasoning/rafailov_dpo_2305.18290.pdf",
+      "bytes": 1299212,
+      "sha256": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/04_post_training_and_reasoning/shao_deepseekmath_grpo_2402.03300.pdf",
+      "bytes": 1844642,
+      "sha256": "6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/05_efficiency_and_systems/dao_flashattention_2205.14135.pdf",
+      "bytes": 2630825,
+      "sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/05_efficiency_and_systems/frantar_gptq_2210.17323.pdf",
+      "bytes": 521818,
+      "sha256": "35e339171cd48bbf8dda246bd018b11aa33a5cda0c4a1587cdae574208f56396",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/05_efficiency_and_systems/leviathan_speculative_decoding_2211.17192.pdf",
+      "bytes": 574982,
+      "sha256": "8967e2daab74178b8a73a6f0b0780c5cbb40f9f6dcbd5c456b24a89c128c52ed",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/05_efficiency_and_systems/rajbhandari_zero_1910.02054.pdf",
+      "bytes": 779206,
+      "sha256": "c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/06_interpretability/olsson_induction_heads_2209.11895.pdf",
+      "bytes": 9957060,
+      "sha256": "9fa4a667e559431efac5bf1d9463f3b0005633e0b78f3ebbacfb901e4ed36e50",
+      "kind": "paper-pdf"
+    },
+    {
+      "path": "paper/attention_is_all_you_need_1706.03762.pdf",
+      "bytes": 2215244,
+      "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "kind": "paper-pdf"
+    }
+  ]
+}

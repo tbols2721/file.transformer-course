@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the useful step in a finite-difference valley</title>
+<meta name="viz:lesson" content="NN04">
+<meta name="viz:lesson-path" content="prereq/research/neural_networks/04_gradient_audits_and_numerical_failures.md">
+<meta name="viz:unit" content="Neural networks">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A symmetric secant reduces truncation, but tiny steps amplify rounding and a kink changes the question.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Find the useful step in a finite-difference valley</h1>
+  <p class="viz-idea">A symmetric secant reduces truncation, but tiny steps amplify rounding and a kink changes the question.</p>
+  <p class="viz-lesson">Belongs to lesson NN04, <i>Gradient audits and numerical failures</i>, the parts "why the error of a symmetric difference shrinks like h squared", "truncation against rounding, measured" and "kinks, boundaries and false alarms"
+    (<code>prereq/research/neural_networks/04_gradient_audits_and_numerical_failures.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nf = lambda t: 1.0 / (1.0 + t * t)\nT = Fraction(7, 10)\nexact = float(-2 * T / (1 + T * T) ** 2)\nprint(f\"f(0.7) = {f(0.7):.6f}; derivative = {exact:.6f}\")\nfor h in (1e-1, 1e-3, 1e-5, 1e-8, 1e-12, 1e-16):\n    forward = (f(0.7 + h) - f(0.7)) / h\n    central = (f(0.7 + h) - f(0.7 - h)) / (2 * h)\n    print(f\"h={h:.0e}: forward={forward:.6f} central={central:.6f}; errors {abs(forward-exact):.3e} {abs(central-exact):.3e}\")\nrelu = lambda t: max(0.0, t)\nfor t, h in ((0.0, 1e-4), (2e-5, 1e-4), (2e-5, 1e-6)):\n    central = (relu(t + h) - relu(t - h)) / (2 * h)\n    print(f\"ReLU t={t:.0e} h={h:.0e}: central={central:.6f}\")\nh = Fraction(1, 4)\nprint(\"cubic central error:\", h * h, \"=\", float(h * h))", "out": "f(0.7) = 0.671141; derivative = -0.630602\nh=1e-01: forward=-0.613848 central=-0.627690; errors 1.675e-02 2.912e-03\nh=1e-03: forward=-0.630460 central=-0.630602; errors 1.424e-04 2.897e-07\nh=1e-05: forward=-0.630601 central=-0.630602; errors 1.421e-06 3.151e-11\nh=1e-08: forward=-0.630602 central=-0.630602; errors 8.678e-10 8.678e-10\nh=1e-12: forward=-0.630607 central=-0.630607; errors 4.453e-06 4.453e-06\nh=1e-16: forward=-1.110223 central=-1.110223; errors 4.796e-01 4.796e-01\nReLU t=0e+00 h=1e-04: central=0.500000\nReLU t=2e-05 h=1e-04: central=0.600000\nReLU t=2e-05 h=1e-06: central=1.000000\ncubic central error: 1/16 = 0.0625"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="NN04_finite_difference_error_valley.js"></script>
+</body>
+</html>

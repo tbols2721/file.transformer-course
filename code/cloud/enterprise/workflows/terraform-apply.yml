@@ -1,0 +1,114 @@
+# EXAMPLE ONLY. This file is NOT under .github/workflows/, so GitHub never runs it here.
+# In your infrastructure repository it would live at .github/workflows/terraform-apply.yml.
+#
+# Apply on merge to main, promoting dev -> stage -> prod. The three jobs are written out
+# in full (no reusable workflow) so you can read every step. Each job names a GitHub
+# environment; the environment's protection rules (required reviewers, allowed branch
+# main) must pass before the job starts, and the OIDC token's sub claim then ends in
+# :environment:<name>, which is the only subject the matching AWS apply role trusts.
+name: terraform-apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - "app/**"
+  workflow_dispatch: {} # manual re-run of the same commit (still goes through environments)
+
+permissions:
+  id-token: write
+  contents: read
+
+# Never run two applies at once against the same state; queue instead of cancelling.
+concurrency:
+  group: terraform-apply
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "1"
+  AWS_REGION: us-east-1
+
+jobs:
+  dev:
+    runs-on: ubuntu-latest
+    # The GitHub environment "dev" holds the protection rules and the variable
+    # AWS_APPLY_ROLE_ARN (the gha-terraform-apply-dev role in shared services).
+    environment: dev
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - name: Get temporary AWS credentials for the dev apply role (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          role-session-name: apply-dev-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Init, plan and apply exactly what was planned
+        working-directory: terraform/environments/dev
+        run: |
+          ACCOUNT=$(sed -n 's/^account_id *= *"\([0-9]*\)"/\1/p' terraform.tfvars)
+          ROLE="arn:aws:iam::${ACCOUNT}:role/terraform-apply"
+          printf 'assume_role = { role_arn = "%s" }\n' "$ROLE" > role.s3.tfbackend
+          terraform init -input=false -backend-config=dev.s3.tfbackend -backend-config=role.s3.tfbackend
+          terraform plan -input=false -lock-timeout=5m -no-color -var="terraform_role_arn=${ROLE}" -out=tfplan
+          terraform apply -input=false -lock-timeout=5m -no-color tfplan
+
+  stage:
+    needs: dev
+    runs-on: ubuntu-latest
+    # The GitHub environment "stage" holds the protection rules and the variable
+    # AWS_APPLY_ROLE_ARN (the gha-terraform-apply-stage role in shared services).
+    environment: stage
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - name: Get temporary AWS credentials for the stage apply role (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          role-session-name: apply-stage-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Init, plan and apply exactly what was planned
+        working-directory: terraform/environments/stage
+        run: |
+          ACCOUNT=$(sed -n 's/^account_id *= *"\([0-9]*\)"/\1/p' terraform.tfvars)
+          ROLE="arn:aws:iam::${ACCOUNT}:role/terraform-apply"
+          printf 'assume_role = { role_arn = "%s" }\n' "$ROLE" > role.s3.tfbackend
+          terraform init -input=false -backend-config=stage.s3.tfbackend -backend-config=role.s3.tfbackend
+          terraform plan -input=false -lock-timeout=5m -no-color -var="terraform_role_arn=${ROLE}" -out=tfplan
+          terraform apply -input=false -lock-timeout=5m -no-color tfplan
+
+  prod:
+    needs: stage
+    runs-on: ubuntu-latest
+    # The GitHub environment "prod" holds the protection rules and the variable
+    # AWS_APPLY_ROLE_ARN (the gha-terraform-apply-prod role in shared services).
+    environment: prod
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - name: Get temporary AWS credentials for the prod apply role (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          role-session-name: apply-prod-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Init, plan and apply exactly what was planned
+        working-directory: terraform/environments/prod
+        run: |
+          ACCOUNT=$(sed -n 's/^account_id *= *"\([0-9]*\)"/\1/p' terraform.tfvars)
+          ROLE="arn:aws:iam::${ACCOUNT}:role/terraform-apply"
+          printf 'assume_role = { role_arn = "%s" }\n' "$ROLE" > role.s3.tfbackend
+          terraform init -input=false -backend-config=prod.s3.tfbackend -backend-config=role.s3.tfbackend
+          terraform plan -input=false -lock-timeout=5m -no-color -var="terraform_role_arn=${ROLE}" -out=tfplan
+          terraform apply -input=false -lock-timeout=5m -no-color tfplan

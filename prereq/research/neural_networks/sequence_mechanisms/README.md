@@ -1,0 +1,25 @@
+# Reconstruct sequence graphs, then interpret their evidence
+
+Begin with the [complete sequence chapter](../14_sequence_networks_and_temporal_gradients.md). Draw the state nodes, write each row-vector contraction and add every reverse route before reading a loop. The chapter keeps twelve worked examples, twenty-four complete exercise/solution pairs and four reconstruction practices. Its four interactive mechanisms use designed finite graphs; they are separate from the trained models in the task report.
+
+Follow this ordered route:
+
+1. [Chapter](../14_sequence_networks_and_temporal_gradients.md): lookup/scatter, unrolled reverse, masks, objective coefficients, carry/reset/detach and declared gates. Use the [question sheet](EXERCISES.md) before revealing the [full answers](SOLUTIONS.md).
+2. [Reconstruction route](READING_ROUTE.md) and [short code map](CODE_GUIDE.md): translate each equation into the actual input/output/cache contract.
+3. [Lookup and masked-tanh guide](CORE_GUIDE.md), then [complete LSTM/GRU guide](GATED_GUIDE.md) and [full gated source display](GATED_SOURCE.md): derive every input, initial-state and shared-bank gradient.
+4. [Head, loss and tied-bank guide](COMPOSITION_GUIDE.md): add the output route, normalize the objective explicitly, then sum both uses of one tied identity. Read [loss and memory interpretation](INTERPRETATION.md) alongside this loss derivation; its logits example is hypothetical.
+5. [Finite task guide](TASK_GUIDE.md), then first-study report (not included in public edition): reconstruct the episode, split, budget and selection policy before assessing all twelve outcomes.
+6. [Interpretation](INTERPRETATION.md), again after the report: distinguish decreasing CE from information retention and token marginals from correlated triple success. The actual selected models all predict `[1,1,1]`; the constructed logits do not identify why their training failed.
+7. [Complete primary-source reading](PRIMARY_READING.md), its [literal record](PRIMARY_READING.json) and the [dated primitive bridge](ACCEPTED_PRIMITIVES.md): distinguish the chosen modern cells and later evidence from historical variants and earlier checkpoints.
+
+The real Python packages remain at their original paths. The initial source (not included in public edition), gated source (not included in public edition), composition source (not included in public edition), task source (not included in public edition) and study driver (not included in public edition) are ordinary learner-readable code, not substitute wrappers. The code map links their independent references and fixed checks. Use public functions with your own correctly typed arrays and separate practice outputs; learner practice needs no agent permission or approved fixture manifest. Preserve the saved first-study record when exploring a different question.
+
+For the mathematical and decoding connections, read [finite cross-entropy](../../../lessons/09_information_and_learning/072_finite_entropy_cross_entropy_and_kl_divergence.md), [stable log-sum-exp and log loss](../../../lessons/09_information_and_learning/073_stable_log_sum_exp_softmax_and_log_loss.md), [Transformer notebook 07](../../../documents/03_transformer/notebooks/07_token_loss_smoothing_and_tying.ipynb) and [notebook 10](../../../documents/03_transformer/notebooks/10_greedy_beam_eos_and_failures.ipynb). Their masking, smoothing, tying and decoding conventions must be read separately; a shared word does not establish a shared API or task.
+
+## What the retained evidence establishes
+
+The initial, gated and composition packages have separately accepted first finite outcomes of twenty-four, thirty-one and twenty-three checks. Initial checks 05/06 are exact linear reference-only checks. The task checks have a retained failed history and cumulative eight-plus-five acceptance, rather than a clean full-suite result. The first fixed task study completed four configurations times three seeds, five hundred updates each. Every selected model has 25% token accuracy and 6.25% complete-triple accuracy on each test cohort. It supplies no successful delayed copying, architectural ranking, observed causal failure mechanism or unbounded-memory result.
+
+The educational desktop evidence combines fifteen accepted checks and one image from a failed initial invocation with twenty-four remaining checks and three images from its corrected suffix. Favicon and controlled-request diagnostics are retained; that is not general console-health clearance. These are accepted staged scopes. This publication proposal does not supply canonical loader, placement, navigation or pixel acceptance.
+
+Read the final staged intake (not included in public edition), saved finite study review (not included in public edition), interpretation review (not included in public edition) and desktop suffix review (not included in public edition) for exact evidence and limitations. The full [NN roadmap](../README.md) remains broader than these finite graphs and this negative study.

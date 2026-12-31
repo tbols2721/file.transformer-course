@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activations and their slopes</title>
+<meta name="viz:lesson" content="041">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/041_elementary_and_inverse_derivatives.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Move an input along an activation and watch its tangent agree with the derivative, except at the ReLU kink.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Activations and their slopes</h1>
+  <p class="viz-idea">Move an input along an activation and watch its tangent agree with the derivative, except at the ReLU kink.</p>
+  <p class="viz-lesson">Belongs to lesson 041, <i>Elementary and inverse derivatives</i>, the part "the activation functions of deep learning, derived, checked and drawn"
+    (<code>prereq/lessons/05_calculus/041_elementary_and_inverse_derivatives.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nsigmoid = lambda x: 1 / (1 + math.exp(-x))\nPhi = lambda x: (1 + math.erf(x / math.sqrt(2))) / 2\nphi = lambda x: math.exp(-x * x / 2) / math.sqrt(2 * math.pi)\nfor x in [0, 2, 10]:\n    s = sigmoid(x)\n    print(f\"sigmoid x={x}: {s:.6f}, slope {s * (1 - s):.6f}\")\nfor x in [0, 3, -math.log(3) / 2]:\n    y = math.tanh(x)\n    print(f\"tanh x={x:.6f}: {y:.6f}, slope {1 - y * y:.6f}\")\nsoftplus = lambda x: max(x, 0) + math.log1p(math.exp(-abs(x)))\nprint(f\"softplus x=0: {softplus(0):.6f}, slope {sigmoid(0):.6f}\")\nrelu = lambda x: max(0, x)\nh = 0.001\nprint(f\"ReLU at 0: left {(relu(0) - relu(-h)) / h:.6f}, right {(relu(h) - relu(0)) / h:.6f}\")\nx = -2\nprint(f\"GELU x={x}: {x * Phi(x):.6f}, slope {Phi(x) + x * phi(x):.6f}\")", "out": "sigmoid x=0: 0.500000, slope 0.250000\nsigmoid x=2: 0.880797, slope 0.104994\nsigmoid x=10: 0.999955, slope 0.000045\ntanh x=0.000000: 0.000000, slope 1.000000\ntanh x=3.000000: 0.995055, slope 0.009866\ntanh x=-0.549306: -0.500000, slope 0.750000\nsoftplus x=0: 0.693147, slope 0.500000\nReLU at 0: left 0.000000, right 1.000000\nGELU x=-2: -0.045500, slope -0.085232"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="041_activations_and_their_slopes.js"></script>
+</body>
+</html>

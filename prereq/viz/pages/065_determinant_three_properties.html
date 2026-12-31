@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three properties of signed area</title>
+<meta name="viz:lesson" content="065">
+<meta name="viz:lesson-path" content="prereq/lessons/08_deeper_linear_algebra/065_determinants_from_multilinearity.md">
+<meta name="viz:unit" content="Deeper linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Change one column and watch signed area obey scaling, addition, and the rule for equal columns.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>The three properties of signed area</h1>
+  <p class="viz-idea">Change one column and watch signed area obey scaling, addition, and the rule for equal columns.</p>
+  <p class="viz-lesson">Belongs to lesson 065, <i>Determinants from multilinearity</i>, the parts "the three defining properties, checked on numbers" and "transpose, then the rules for column and row operations"
+    (<code>prereq/lessons/08_deeper_linear_algebra/065_determinants_from_multilinearity.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction as F\ndef det2(u, v):\n    return u[0] * v[1] - v[0] * u[1]\nu, v, w = (3, 1), (1, 2), (1, -1)\nadd = lambda a, b: tuple(x + y for x, y in zip(a, b))\nscale = lambda t, a: tuple(t * x for x in a)\nprint(\"base, identity:\", det2(u, v), det2((1, 0), (0, 1)))\nprint(\"scale by 5/2:\", det2(scale(F(5, 2), u), v))\nprint(\"addition:\", det2(u, v), \"+\", det2(w, v), \"=\", det2(add(u, w), v))\nprint(\"shear:\", det2(u, add(v, u)))\nprint(\"swap, dependent:\", det2(v, u), det2((2, 1), (4, 2)))\nprint(\"predict:\", det2(scale(2, u), v), det2(add(u, w), v))", "out": "base, identity: 5 1\nscale by 5/2: 25/2\naddition: 5 + 3 = 8\nshear: 5\nswap, dependent: -5 0\npredict: 10 8"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="065_determinant_three_properties.js"></script>
+</body>
+</html>

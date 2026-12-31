@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An identity path inside a sum of gradients</title>
+<meta name="viz:lesson" content="NN12">
+<meta name="viz:lesson-path" content="prereq/research/neural_networks/12_residual_connections_and_path_sums.md">
+<meta name="viz:unit" content="Neural networks">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A residual stack keeps an identity term in its path sum, while the other terms can amplify, shrink or cancel it.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>An identity path inside a sum of gradients</h1>
+  <p class="viz-idea">A residual stack keeps an identity term in its path sum, while the other terms can amplify, shrink or cancel it.</p>
+  <p class="viz-lesson">Belongs to lesson NN12, <i>Residual connections: shapes, path sums and limits</i>, the parts "the derivative of a residual block is one plus the branch derivative", "a stack is a product of Jacobians, and the product is a sum over paths", "what can be promised about the size of the gradient"
+    (<code>prereq/research/neural_networks/12_residual_connections_and_path_sums.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from math import comb\nL, a = 3, 0.5\ncounts = [comb(L, k) for k in range(L + 1)]\nterms = [counts[k] * a ** k for k in range(L + 1)]\nprint(\"plain, residual:\", a ** L, (1 + a) ** L)\nprint(\"counts:\", counts, \"contributions:\", terms, \"sum:\", sum(terms))\na = -1\nterms = [counts[k] * a ** k for k in range(L + 1)]\nprint(\"cancellation:\", terms, \"sum:\", sum(terms))\nfor a in (0.01, -0.5, 0.1, 1.5):\n    print(f\"L=50 a={a}: plain={a ** 50:.6e} residual={(1+a) ** 50:.6e}\")\nr = 0.1\nprint(f\"bounds at L=50: {(1-r) ** 50:.6e} {(1+r) ** 50:.6e}\")", "out": "plain, residual: 0.125 3.375\ncounts: [1, 3, 3, 1] contributions: [1.0, 1.5, 0.75, 0.125] sum: 3.375\ncancellation: [1, -3, 3, -1] sum: 0\nL=50 a=0.01: plain=1.000000e-100 residual=1.644632e+00\nL=50 a=-0.5: plain=8.881784e-16 residual=8.881784e-16\nL=50 a=0.1: plain=1.000000e-50 residual=1.173909e+02\nL=50 a=1.5: plain=6.376215e+08 residual=7.888609e+19\nbounds at L=50: 5.153775e-03 1.173909e+02"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="NN12_identity_path_keeps_the_gradient.js"></script>
+</body>
+</html>

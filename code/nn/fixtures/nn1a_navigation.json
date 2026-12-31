@@ -1,0 +1,17 @@
+{
+  "reference_commit": "0f4feffed769fe85f62ca4ad49fc86a9b748a5c0",
+  "files": {
+    "00_START_HERE.md": {
+      "titles_sha256": "daa53b4be28446870c49e083985b5aa2f2a008b37e9238c019bee9ec0ce08fe2",
+      "anchors_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "00_nn_foundations_1_from_neuron_to_deep_mlp.md": {
+      "titles_sha256": "38e4ee029279beb37165999b06465bb89971e9201b442683e366d3d56a96b67b",
+      "anchors_sha256": "ecf857797b66c640b22bf384f9eea4e7929738338f510c0ed4575bfd1d8762ce"
+    },
+    "03_neural_networks_from_zero.md": {
+      "titles_sha256": "d1b08ffcd7f351f67d32d805d3b327eea450132e9e08e0173b3ff76e0fe9bb0d",
+      "anchors_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

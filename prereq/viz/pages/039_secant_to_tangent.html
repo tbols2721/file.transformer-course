@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A secant turns toward the tangent</title>
+<meta name="viz:lesson" content="039">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/039_derivatives_as_local_linear_maps.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Move a second point toward the base point, then zoom in to see the derivative predict local change.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>A secant turns toward the tangent</h1>
+  <p class="viz-idea">Move a second point toward the base point, then zoom in to see the derivative predict local change.</p>
+  <p class="viz-lesson">Belongs to lesson 039, <i>Derivatives as local linear maps</i>, the part "from an average rate to a rate at one point"
+    (<code>prereq/lessons/05_calculus/039_derivatives_as_local_linear_maps.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\n\ndef f(x):\n    return x * x\na = Fraction(3)\nfor h in [Fraction(1), Fraction(1,2), Fraction(1,4), Fraction(1,8), Fraction(-1,8), Fraction(-1,4), Fraction(-1,2), Fraction(-1), Fraction(1,32)]:\n    quotient = (f(a+h) - f(a)) / h\n    remainder = f(a+h) - f(a) - 6*h\n    print(f\"h={float(h):.5f} quotient={float(quotient):.5f} derivative=6.00000 difference={float(quotient-6):.5f} remainder={float(remainder):.6f}\")\nfor h in [Fraction(-1,2), Fraction(1,2)]:\n    print(f\"corner h={float(h):.5f} quotient={float(abs(h)/h):.5f}\")", "out": "h=1.00000 quotient=7.00000 derivative=6.00000 difference=1.00000 remainder=1.000000\nh=0.50000 quotient=6.50000 derivative=6.00000 difference=0.50000 remainder=0.250000\nh=0.25000 quotient=6.25000 derivative=6.00000 difference=0.25000 remainder=0.062500\nh=0.12500 quotient=6.12500 derivative=6.00000 difference=0.12500 remainder=0.015625\nh=-0.12500 quotient=5.87500 derivative=6.00000 difference=-0.12500 remainder=0.015625\nh=-0.25000 quotient=5.75000 derivative=6.00000 difference=-0.25000 remainder=0.062500\nh=-0.50000 quotient=5.50000 derivative=6.00000 difference=-0.50000 remainder=0.250000\nh=-1.00000 quotient=5.00000 derivative=6.00000 difference=-1.00000 remainder=1.000000\nh=0.03125 quotient=6.03125 derivative=6.00000 difference=0.03125 remainder=0.000977\ncorner h=-0.50000 quotient=-1.00000\ncorner h=0.50000 quotient=1.00000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="039_secant_to_tangent.js"></script>
+</body>
+</html>

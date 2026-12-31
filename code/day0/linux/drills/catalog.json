@@ -1,0 +1,602 @@
+[
+  {
+    "n": 1,
+    "level": 1,
+    "section": 1,
+    "title": "Kernel identity",
+    "task": "Use uname to record the running kernel name. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' Linux > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = Linux",
+    "provenance": "original"
+  },
+  {
+    "n": 2,
+    "level": 1,
+    "section": 1,
+    "title": "Three layers",
+    "task": "Order these outside-to-inside: kernel, application, libc. Separate with spaces. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' 'application libc kernel' > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = 'application libc kernel'",
+    "provenance": "original"
+  },
+  {
+    "n": 3,
+    "level": 1,
+    "section": 1,
+    "title": "Syscall evidence",
+    "task": "Which syscall in the /dev/null cat trace returned EOF: openat or read? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' read > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = read",
+    "provenance": "adapted from prereq/linux/labs/03_descriptors/PROTOCOL.md, OpenAI-built course"
+  },
+  {
+    "n": 4,
+    "level": 1,
+    "section": 1,
+    "title": "Evidence boundary",
+    "task": "A check passed: does this prove learner mastery? Answer yes or no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/assessments/01_bash.md, OpenAI-built course"
+  },
+  {
+    "n": 5,
+    "level": 1,
+    "section": 2,
+    "title": "Hard-link identity",
+    "task": "Create original with six bytes ABCDEF, hard as a hard link and soft as a relative symlink to original.",
+    "solution": "printf ABCDEF > original; ln original hard; ln -s original soft",
+    "check": "test \"$(cat original)\" = ABCDEF && test ! -L hard && test original -ef hard && test -L soft && test \"$(readlink soft)\" = original",
+    "provenance": "adapted from prereq/linux/labs/02_inventory, OpenAI-built course"
+  },
+  {
+    "n": 6,
+    "level": 1,
+    "section": 2,
+    "title": "Hidden name",
+    "task": "Create the empty regular file .sample and a directory tree.",
+    "solution": "touch .sample; mkdir tree",
+    "check": "test -f .sample && test ! -s .sample && test -d tree",
+    "provenance": "adapted from prereq/linux/labs/02_inventory, OpenAI-built course"
+  },
+  {
+    "n": 7,
+    "level": 1,
+    "section": 2,
+    "title": "NUL inventory",
+    "task": "Create regular files named two words and line<newline>break. Save sorted NUL-separated basenames to names.nul, excluding names.nul itself.",
+    "solution": "touch 'two words' $'line\nbreak'; find . -maxdepth 1 -type f ! -name names.nul -printf '%f\\0' | sort -z > names.nul",
+    "check": "python3 -c 'from pathlib import Path; assert Path(\"names.nul\").read_bytes()==b\"line\\nbreak\\0two words\\0\"'",
+    "provenance": "adapted from prereq/linux/labs/02_inventory, OpenAI-built course"
+  },
+  {
+    "n": 8,
+    "level": 1,
+    "section": 2,
+    "title": "Unlink references",
+    "task": "An open file has its last pathname removed. Are its blocks immediately guaranteed freed? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/labs/03_descriptors/PROTOCOL.md, OpenAI-built course"
+  },
+  {
+    "n": 9,
+    "level": 1,
+    "section": 3,
+    "title": "Private files",
+    "task": "Create secret with mode 600 and private directory with mode 700.",
+    "solution": "umask 077; touch secret; mkdir private",
+    "check": "test -f secret && test \"$(stat -c %a secret)\" = 600 && test -d private && test \"$(stat -c %a private)\" = 700",
+    "provenance": "original"
+  },
+  {
+    "n": 10,
+    "level": 1,
+    "section": 3,
+    "title": "Symbolic modes",
+    "task": "Create model readable/writable by owner, readable by group, inaccessible to others.",
+    "solution": "touch model; chmod u=rw,g=r,o= model",
+    "check": "test \"$(stat -c %a model)\" = 640",
+    "provenance": "original"
+  },
+  {
+    "n": 11,
+    "level": 1,
+    "section": 3,
+    "title": "Unlink authority",
+    "task": "Which object normally controls deleting a file: file or parent? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' parent > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = parent",
+    "provenance": "original"
+  },
+  {
+    "n": 12,
+    "level": 1,
+    "section": 3,
+    "title": "Setgid directory",
+    "task": "Create shared directory mode 2770 without changing its group.",
+    "solution": "mkdir shared; chmod 2770 shared",
+    "check": "test -d shared && test \"$(stat -c %a shared)\" = 2770",
+    "provenance": "original"
+  },
+  {
+    "n": 13,
+    "level": 2,
+    "section": 4,
+    "title": "Numeric identity",
+    "task": "Save your current numeric UID in answer.",
+    "solution": "id -u > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = \"$(id -u)\"",
+    "provenance": "original"
+  },
+  {
+    "n": 14,
+    "level": 2,
+    "section": 4,
+    "title": "NSS account",
+    "task": "Use getent to save your login shell in answer.",
+    "solution": "getent passwd \"$(id -u)\" | cut -d: -f7 > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = \"$(getent passwd \"$(id -u)\" | cut -d: -f7)\"",
+    "provenance": "original"
+  },
+  {
+    "n": 15,
+    "level": 2,
+    "section": 4,
+    "title": "Fresh groups",
+    "task": "Will adding an account to a group automatically update existing process credentials? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "original"
+  },
+  {
+    "n": 16,
+    "level": 2,
+    "section": 4,
+    "title": "Service identity",
+    "task": "Which standard shell prevents ordinary service-account login: bash or nologin? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' nologin > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = nologin",
+    "provenance": "original"
+  },
+  {
+    "n": 17,
+    "level": 2,
+    "section": 5,
+    "title": "Owned command",
+    "task": "Create executable bin/greet that prints hello and invoke it through a scoped PATH, saving stdout to answer.",
+    "solution": "mkdir bin; printf '#!/bin/sh\nprintf \"hello\\n\"\n' > bin/greet; chmod 700 bin/greet; PATH=\"$PWD/bin:/usr/bin:/bin\" greet > answer",
+    "check": "test -x bin/greet && test \"$(cat answer)\" = hello && test \"$(bin/greet)\" = hello",
+    "provenance": "adapted from prereq/linux/assessments/01_bash.md, OpenAI-built course"
+  },
+  {
+    "n": 18,
+    "level": 2,
+    "section": 5,
+    "title": "Builtin lookup",
+    "task": "Use Bash type -t to identify cd: builtin/function/file? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' builtin > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = builtin",
+    "provenance": "adapted from prereq/linux/assessments/01_bash.md, OpenAI-built course"
+  },
+  {
+    "n": 19,
+    "level": 2,
+    "section": 5,
+    "title": "Hash invalidation",
+    "task": "Write the two-word Bash command that clears cached executable locations. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' 'hash -r' > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = 'hash -r'",
+    "provenance": "original"
+  },
+  {
+    "n": 20,
+    "level": 2,
+    "section": 5,
+    "title": "PATH injection",
+    "task": "Is an empty PATH component a safe way to exclude the current directory? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "original"
+  },
+  {
+    "n": 21,
+    "level": 2,
+    "section": 6,
+    "title": "Export boundary",
+    "task": "Without exporting COURSE_LOCAL, run a child Bash and save unset for its missing value to answer.",
+    "solution": "COURSE_LOCAL=parent; bash --noprofile --norc -c 'printf \"%s\\n\" \"${COURSE_LOCAL-unset}\"' > answer",
+    "check": "test \"$(cat answer)\" = unset",
+    "provenance": "adapted from prereq/linux/assessments/01_bash.md, OpenAI-built course"
+  },
+  {
+    "n": 22,
+    "level": 2,
+    "section": 6,
+    "title": "One-command assignment",
+    "task": "Set COURSE_ONCE only for printenv and save its value once to answer.",
+    "solution": "COURSE_ONCE=once printenv COURSE_ONCE > answer",
+    "check": "test \"$(cat answer)\" = once",
+    "provenance": "adapted from prereq/linux/assessments/01_bash.md, OpenAI-built course"
+  },
+  {
+    "n": 23,
+    "level": 2,
+    "section": 6,
+    "title": "Reviewed dotenv",
+    "task": "Create .env containing COURSE_BATCH=8, export it by sourcing in a subshell, and save the child value to answer.",
+    "solution": "printf 'COURSE_BATCH=8\n' > .env; (set -a; source .env; set +a; printenv COURSE_BATCH) > answer",
+    "check": "test \"$(cat .env)\" = COURSE_BATCH=8 && test \"$(cat answer)\" = 8",
+    "provenance": "original"
+  },
+  {
+    "n": 24,
+    "level": 2,
+    "section": 6,
+    "title": "Environment time",
+    "task": "Does /proc/PID/environ necessarily show every later setenv change? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/labs/03_descriptors/PROTOCOL.md, OpenAI-built course"
+  },
+  {
+    "n": 25,
+    "level": 3,
+    "section": 7,
+    "title": "Zombie lifecycle",
+    "task": "Which operation collects a terminated child: wait or kill? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' wait > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = wait",
+    "provenance": "adapted from prereq/linux/labs/04_job_control/PROTOCOL.md, OpenAI-built course"
+  },
+  {
+    "n": 26,
+    "level": 3,
+    "section": 7,
+    "title": "Terminal ownership",
+    "task": "Does SIGCONT alone move a process group into the terminal foreground? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/labs/04_job_control/PROTOCOL.md, OpenAI-built course"
+  },
+  {
+    "n": 27,
+    "level": 3,
+    "section": 7,
+    "title": "Timeout contract",
+    "task": "Run timeout 0.1 sleep 2 and save the GNU timeout status in answer.",
+    "solution": "timeout 0.1 sleep 2; printf \"%s\n\" \"$?\" > answer",
+    "check": "test \"$(cat answer)\" = 124",
+    "provenance": "adapted from prereq/linux/labs/04_job_control/PROTOCOL.md, OpenAI-built course"
+  },
+  {
+    "n": 28,
+    "level": 3,
+    "section": 7,
+    "title": "Lock exclusion",
+    "task": "Hold an advisory lock and prove a second nonblocking acquisition fails, saving its status to answer.",
+    "solution": "flock lock bash -c 'flock -n lock true; printf \"%s\\n\" \"$?\" > answer'",
+    "check": "test \"$(cat answer)\" = 1",
+    "provenance": "adapted from prereq/linux/labs/04_job_control/PROTOCOL.md, OpenAI-built course"
+  },
+  {
+    "n": 29,
+    "level": 3,
+    "section": 8,
+    "title": "Startup file",
+    "task": "Which variable names the startup file for ordinary noninteractive Bash? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' BASH_ENV > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = BASH_ENV",
+    "provenance": "adapted from prereq/linux/assessments/01_bash.md, OpenAI-built course"
+  },
+  {
+    "n": 30,
+    "level": 3,
+    "section": 8,
+    "title": "TTY layering",
+    "task": "Which device class connects a terminal emulator with its child shell: pty or block? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' pty > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = pty",
+    "provenance": "adapted from prereq/linux/projects/02_terminal, OpenAI-built course"
+  },
+  {
+    "n": 31,
+    "level": 3,
+    "section": 8,
+    "title": "Persistent cd",
+    "task": "Must a shell implement cd in its own process to retain the changed directory? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' yes > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = yes",
+    "provenance": "adapted from prereq/linux/projects/01_mini_shell, OpenAI-built course"
+  },
+  {
+    "n": 32,
+    "level": 3,
+    "section": 8,
+    "title": "Locale control",
+    "task": "Use a scoped C locale and save the sorted lines a and z to answer.",
+    "solution": "printf 'z\na\n' | LC_ALL=C sort > answer",
+    "check": "test \"$(cat answer)\" = $'a\nz'",
+    "provenance": "adapted from prereq/linux/assessments/01_bash.md, OpenAI-built course"
+  },
+  {
+    "n": 33,
+    "level": 3,
+    "section": 9,
+    "title": "Package owner",
+    "task": "Find the package owning /usr/bin/bash; save the package name alone.",
+    "solution": "dpkg-query -S /usr/bin/bash | cut -d: -f1 > answer",
+    "check": "test \"$(cat answer)\" = bash",
+    "provenance": "original"
+  },
+  {
+    "n": 34,
+    "level": 3,
+    "section": 9,
+    "title": "Checksum verification",
+    "task": "Create payload containing abc without newline and SHA256SUMS, then verify it.",
+    "solution": "printf abc > payload; sha256sum payload > SHA256SUMS; sha256sum -c SHA256SUMS",
+    "check": "test \"$(cat payload)\" = abc && test \"$(cut -d' ' -f1 SHA256SUMS)\" = ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad && sha256sum -c SHA256SUMS >/dev/null",
+    "provenance": "original"
+  },
+  {
+    "n": 35,
+    "level": 3,
+    "section": 9,
+    "title": "Python ownership",
+    "task": "Should pip overwrite distribution-owned Python files? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "original"
+  },
+  {
+    "n": 36,
+    "level": 3,
+    "section": 9,
+    "title": "Binary architecture",
+    "task": "Use uname -m on this Spark. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' aarch64 > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = aarch64",
+    "provenance": "original"
+  },
+  {
+    "n": 37,
+    "level": 4,
+    "section": 10,
+    "title": "Unit specification",
+    "task": "Write toy.service for a oneshot /usr/bin/true command. Include [Unit], [Service], Type=oneshot and ExecStart=/usr/bin/true.",
+    "solution": "printf '[Unit]\nDescription=Owned course toy\n[Service]\nType=oneshot\nExecStart=/usr/bin/true\n' > toy.service",
+    "check": "python3 -c 'import configparser; c=configparser.ConfigParser(); c.read(\"toy.service\"); assert c[\"Service\"][\"Type\"]==\"oneshot\" and c[\"Service\"][\"ExecStart\"]==\"/usr/bin/true\" and \"Unit\" in c'",
+    "provenance": "original"
+  },
+  {
+    "n": 38,
+    "level": 4,
+    "section": 10,
+    "title": "User bus",
+    "task": "Which variable normally identifies /run/user/UID? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' XDG_RUNTIME_DIR > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = XDG_RUNTIME_DIR",
+    "provenance": "original"
+  },
+  {
+    "n": 39,
+    "level": 4,
+    "section": 10,
+    "title": "Timer activation",
+    "task": "Does enabling a timer and starting its service mean the same thing? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "original"
+  },
+  {
+    "n": 40,
+    "level": 4,
+    "section": 10,
+    "title": "Logout diagnosis",
+    "task": "What loginctl user property helps explain whether a user manager survives without sessions? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' Linger > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = Linger",
+    "provenance": "original"
+  },
+  {
+    "n": 41,
+    "level": 4,
+    "section": 11,
+    "title": "Sparse extent",
+    "task": "Create sparse with logical size 1048576 bytes and no written content.",
+    "solution": "truncate -s 1048576 sparse",
+    "check": "test \"$(stat -c %s sparse)\" = 1048576 && test \"$(stat -c %b sparse)\" = 0",
+    "provenance": "original"
+  },
+  {
+    "n": 42,
+    "level": 4,
+    "section": 11,
+    "title": "Archive roundtrip",
+    "task": "Create source/item containing owned, archive source in data.tar, extract under dest; preserve bytes.",
+    "solution": "mkdir source dest; printf owned > source/item; tar -cf data.tar source; tar -xf data.tar -C dest",
+    "check": "test \"$(cat dest/source/item)\" = owned && cmp source/item dest/source/item",
+    "provenance": "original"
+  },
+  {
+    "n": 43,
+    "level": 4,
+    "section": 11,
+    "title": "Space views",
+    "task": "Which tool counts reachable tree allocation: du or df? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' du > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = du",
+    "provenance": "adapted from prereq/linux/labs/02_inventory, OpenAI-built course"
+  },
+  {
+    "n": 44,
+    "level": 4,
+    "section": 11,
+    "title": "TRIM purpose",
+    "task": "Does fstrim erase pathname directory entries: yes/no? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "original"
+  },
+  {
+    "n": 45,
+    "level": 4,
+    "section": 12,
+    "title": "Loopback scope",
+    "task": "Is a container loopback automatically the host loopback? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/networking/units/08_namespaces_links_vlans_and_container_paths.md, OpenAI-built course"
+  },
+  {
+    "n": 46,
+    "level": 4,
+    "section": 12,
+    "title": "Listener state",
+    "task": "Which ss switch selects listening sockets: -l or -a? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' -l > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = -l",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  },
+  {
+    "n": 47,
+    "level": 4,
+    "section": 12,
+    "title": "Forward endpoint",
+    "task": "With ssh -L, which side opens the connection to the specified destination: client or server? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' server > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = server",
+    "provenance": "adapted from prereq/linux/networking/units/05_ssh_forwarding_and_connection_ownership.md, OpenAI-built course"
+  },
+  {
+    "n": 48,
+    "level": 4,
+    "section": 12,
+    "title": "Refusal interpretation",
+    "task": "Does immediate TCP refusal prove an HTTP application answered? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  },
+  {
+    "n": 49,
+    "level": 5,
+    "section": 13,
+    "title": "Secret containment",
+    "task": "Write an artificial TOKEN=not-a-secret to credentials with mode 600.",
+    "solution": "umask 077; printf \"TOKEN=not-a-secret\n\" > credentials",
+    "check": "test \"$(stat -c %a credentials)\" = 600 && test \"$(cat credentials)\" = TOKEN=not-a-secret",
+    "provenance": "original"
+  },
+  {
+    "n": 50,
+    "level": 5,
+    "section": 13,
+    "title": "Docker authority",
+    "task": "Can access to a rootful Docker daemon normally grant host root-equivalent control? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' yes > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = yes",
+    "provenance": "original"
+  },
+  {
+    "n": 51,
+    "level": 5,
+    "section": 13,
+    "title": "Host authentication",
+    "task": "Which key identifies the SSH server: host or user? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' host > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = host",
+    "provenance": "adapted from prereq/linux/networking/ssh/keys_host_identity_agents.md, OpenAI-built course"
+  },
+  {
+    "n": 52,
+    "level": 5,
+    "section": 13,
+    "title": "First incident action",
+    "task": "Choose preserve or delete for unfamiliar logs during an unexplained login investigation. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' preserve > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = preserve",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  },
+  {
+    "n": 53,
+    "level": 5,
+    "section": 14,
+    "title": "Minimal environment fix",
+    "task": "Run Python in an empty environment using its absolute system path; save repaired to answer.",
+    "solution": "env -i /usr/bin/python3 -c 'print(\"repaired\")' > answer",
+    "check": "test \"$(cat answer)\" = repaired",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  },
+  {
+    "n": 54,
+    "level": 5,
+    "section": 14,
+    "title": "Permission repair",
+    "task": "Create data containing x, remove its read bits, then repair to exactly mode 600.",
+    "solution": "printf x > data; chmod 000 data; chmod 600 data",
+    "check": "test \"$(stat -c %a data)\" = 600 && test \"$(cat data)\" = x",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  },
+  {
+    "n": 55,
+    "level": 5,
+    "section": 14,
+    "title": "Missing evidence",
+    "task": "Does a failed capture with empty output prove absence of traffic? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  },
+  {
+    "n": 56,
+    "level": 5,
+    "section": 14,
+    "title": "Repair verification",
+    "task": "After fixing PATH, must you repeat the original failing launch context? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' yes > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = yes",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  },
+  {
+    "n": 57,
+    "level": 5,
+    "section": 15,
+    "title": "Allowed CPU set",
+    "task": "Save the current process Cpus_allowed_list value in answer.",
+    "solution": "awk '/^Cpus_allowed_list:/ {print $2}' /proc/self/status > answer",
+    "check": "test \"$(cat answer)\" = \"$(awk '/^Cpus_allowed_list:/ {print $2}' /proc/self/status)\"",
+    "provenance": "original"
+  },
+  {
+    "n": 58,
+    "level": 5,
+    "section": 15,
+    "title": "Load interpretation",
+    "task": "Does load average measure CPU utilization percentage? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "original"
+  },
+  {
+    "n": 59,
+    "level": 5,
+    "section": 15,
+    "title": "Pressure interpretation",
+    "task": "Which PSI resource would you inspect for time stalled on reclaim: memory or cpu? Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' memory > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = memory",
+    "provenance": "original"
+  },
+  {
+    "n": 60,
+    "level": 5,
+    "section": 15,
+    "title": "Optimization evidence",
+    "task": "Should a utilization snapshot alone establish the throughput bottleneck? yes/no. Write the answer, one line, to answer.",
+    "solution": "printf '%s\\n' no > answer",
+    "check": "test \"$(cat answer 2>/dev/null)\" = no",
+    "provenance": "adapted from prereq/linux/networking/units/10_diagnosis_and_reversible_repair.md, OpenAI-built course"
+  }
+]

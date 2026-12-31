@@ -1,0 +1,57 @@
+# Core (chapters 1-10): everything except the Hugging Face examples
+numpy>=1.24
+matplotlib>=3.7
+pytest>=7
+torch>=2.1          # CPU build: pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# Chapter 11 (code/04_use_pretrained.py, code/06_finetune_classifier.py)
+transformers>=4.40
+sentencepiece
+sacremoses
+
+# Chapters 22–26
+datasets>=3.0         # Chapter 23 (Multi30k / WMT14 download)
+sacrebleu>=2.4        # Chapter 23 (BLEU)
+torchvision>=0.20     # Chapter 26 (MNIST ViT); CPU build: --index-url https://download.pytorch.org/whl/cpu
+
+# Companion notebooks (notebooks/): .py is the source, .ipynb is generated with jupytext
+jupytext>=1.16
+jupyterlab>=4.0
+ipykernel>=6
+nbconvert>=7
+tensorboard>=2.16
+
+# Classical ML course (code/ml) and the Python primer's pandas lesson (code/day0, primer p0i)
+scikit-learn>=1.4
+pandas>=2.0
+
+# Imported directly by lessons and tests. Most also arrive as dependencies of the packages
+# above; they are listed so that an import never relies on another package's choices.
+pillow>=10            # code/writing figure checks, code/research/lesson.py
+pyyaml>=6             # code/day0/git tests, code/evals/harness.py, code/research/phd/cite_tool.py
+rich>=13              # code/research/lesson.py (terminal lesson runner)
+markdown>=3.5         # code/research/render_public_50.py (HTML render)
+scipy>=1.11           # code/evals/claims63.py
+ruff==0.17.6          # Missing Semester 2026 code-quality replays (09-01, 09-03) and drill (python -m ruff); pinned so format/lint output cannot drift
+# Also imported directly, always installed by the line named: huggingface_hub, tokenizers,
+# safetensors (transformers); nbformat, nbclient, jupyter_client (nbconvert).
+
+# Optional, Chapter 46 (code/hf): its tests skip cleanly when these are absent
+# peft
+# trl
+# Optional, Spark/GPU or one-off lesson paths; nothing in the CPU suite needs them:
+# triton, torchao, transformer-engine, nemo_toolkit (code/nvidia, code/quant, code/numerics),
+# fasttext (code/data language ID), umap-learn (code/ml/ml1.py embedding figure)
+
+# Part VII, evals and testing (Chapters 58–64)
+hypothesis>=6.100     # Chapter 60 property tests (code/evals/tests_examples)
+pytest-cov>=5         # Chapter 60 coverage
+duckdb>=1.0           # Chapter 61 results database
+markdown-it-py>=3     # Chapter 64 template render test
+
+# Cloud lessons (code/cloud). The tests import these at collection time and run offline (moto mocks AWS).
+# Pinned to the versions the lessons' quoted output was recorded with.
+boto3==1.44.21        # code/cloud/aws items, code/cloud/enterprise app and tests
+moto==5.2.7           # code/cloud/aws and code/cloud/enterprise: in-process AWS mock
+python-hcl2==8.2.0    # code/cloud/terraform/tf_steps.py, code/cloud/enterprise/test_enterprise_iac.py (import hcl2)
+# Optional, Spark only (Chapter 58 §58.11 cross-check): lm-eval==0.4.13

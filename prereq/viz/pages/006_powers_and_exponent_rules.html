@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powers count factors and move the decimal</title>
+<meta name="viz:lesson" content="006">
+<meta name="viz:lesson-path" content="prereq/lessons/01_foundations/006_powers_roots_and_scale.md">
+<meta name="viz:unit" content="Foundations">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Count factors to explain the exponent rules, then move factors of ten without changing the number.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Powers count factors and move the decimal</h1>
+  <p class="viz-idea">Count factors to explain the exponent rules, then move factors of ten without changing the number.</p>
+  <p class="viz-lesson">Belongs to lesson 006, <i>Powers roots and scientific notation</i>, the parts "bases and exponents", "deriving the exponent rules", "zero and negative exponents" and "scientific notation"
+    (<code>prereq/lessons/01_foundations/006_powers_roots_and_scale.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nfrom math import log10\nbase = 2\nprint(\"powers:\", base**4, base**3 * base**2, (base**3)**2)\nprint(\"quotient:\", base**5 // base**3, \"sum:\", base**2 + base**3)\nprint(\"ladder:\", [str(Fraction(base)**n) for n in range(4, -4, -1)])\nfor text in [\"45000\", \"0.00072\"]:\n    value = Fraction(text)\n    k = 4 if value > 1 else -4\n    coefficient = value / Fraction(10)**k\n    print(text, \"=\", float(coefficient), \"x 10^\", k)\n    print(\"decimal steps:\", [str(value / Fraction(10)**j) for j in range(0, k + (1 if k > 0 else -1), 1 if k > 0 else -1)])\nfor value in [1e-9, 0.00072, 1, 600, 45000, 2e7]:\n    print(f\"scale: {value:.9f} at {log10(value):.6f}\")", "out": "powers: 16 32 64\nquotient: 4 sum: 12\nladder: ['16', '8', '4', '2', '1', '1/2', '1/4', '1/8']\n45000 = 4.5 x 10^ 4\ndecimal steps: ['45000', '4500', '450', '45', '9/2']\n0.00072 = 7.2 x 10^ -4\ndecimal steps: ['9/12500', '9/1250', '9/125', '18/25', '36/5']\nscale: 0.000000001 at -9.000000\nscale: 0.000720000 at -3.142668\nscale: 1.000000000 at 0.000000\nscale: 600.000000000 at 2.778151\nscale: 45000.000000000 at 4.653213\nscale: 20000000.000000000 at 7.301030"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="006_powers_and_exponent_rules.js"></script>
+</body>
+</html>

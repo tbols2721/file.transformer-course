@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newton’s tangents: four steps and two failures</title>
+<meta name="viz:lesson" content="079">
+<meta name="viz:lesson-path" content="prereq/lessons/08_deeper_linear_algebra/079_polynomial_root_residuals_conditioning_and_newton_methods.md">
+<meta name="viz:unit" content="Deeper linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Follow each tangent to its axis crossing, then see a long step, a cycle, and a tangent that never crosses.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Newton’s tangents: four steps and two failures</h1>
+  <p class="viz-idea">Follow each tangent to its axis crossing, then see a long step, a cycle, and a tangent that never crosses.</p>
+  <p class="viz-lesson">Belongs to lesson 079, <i>Polynomial root residuals, conditioning and Newton methods</i>, the part "Newton's method by hand, four steps, with a tangent line for each" and "making Newton's method fail on purpose, and a map of which start reaches which root"
+    (<code>prereq/lessons/08_deeper_linear_algebra/079_polynomial_root_residuals_conditioning_and_newton_methods.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nimport math\nx, z = Fraction(1), 1.0\nfor k in range(5):\n    value, slope = x*x - 2, 2*x\n    computed, error = z*z - 2, abs(z-math.sqrt(2))\n    print(f\"k={k} x={x} ~ {z:.15f} p={computed:.6e} exact-p={value} slope={slope} error={error:.6e} digits={-math.log10(error):.2f}\")\n    z -= computed/(2*z)\n    x -= value/slope\nx = Fraction(1, 20)\nprint(\"near-level start\", x, \"slope\", 2*x, \"next\", x-(x*x-2)/(2*x))\nx = Fraction(0)\ncycle = [x]\nfor _ in range(4):\n    x -= (x**3 - 2*x + 2)/(3*x*x - 2)\n    cycle.append(x)\nprint(\"cubic cycle:\", \" -> \".join(map(str, cycle)))\nprint(\"x^3 - 1 at zero: value\", 0**3 - 1, \"slope\", 3*0**2, \"refused\")", "out": "k=0 x=1 ~ 1.000000000000000 p=-1.000000e+00 exact-p=-1 slope=2 error=4.142136e-01 digits=0.38\nk=1 x=3/2 ~ 1.500000000000000 p=2.500000e-01 exact-p=1/4 slope=3 error=8.578644e-02 digits=1.07\nk=2 x=17/12 ~ 1.416666666666667 p=6.944444e-03 exact-p=1/144 slope=17/6 error=2.453104e-03 digits=2.61\nk=3 x=577/408 ~ 1.414215686274510 p=6.007305e-06 exact-p=1/166464 slope=577/204 error=2.123901e-06 digits=5.67\nk=4 x=665857/470832 ~ 1.414213562374690 p=4.510614e-12 exact-p=1/221682772224 slope=665857/235416 error=1.594724e-12 digits=11.80\nnear-level start 1/20 slope 1/10 next 801/40\ncubic cycle: 0 -> 1 -> 0 -> 1 -> 0\nx^3 - 1 at zero: value -1 slope 0 refused"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="079_newton_method.js"></script>
+</body>
+</html>

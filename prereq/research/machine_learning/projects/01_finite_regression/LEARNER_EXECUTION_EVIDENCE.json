@@ -1,0 +1,152 @@
+{
+  "all_22_pinned_inputs_match_original_and_copied_package": true,
+  "author_learner_operations": [
+    {
+      "chunk_id": "2e8f35",
+      "cwd": "/home/learner/file.oai",
+      "exit_code": 0,
+      "observations": {
+        "constant": "5/3",
+        "constant_mse": "2/9",
+        "forbidden_generation_calls": 0,
+        "hand_coefficients": [
+          "7/6",
+          "1/2"
+        ],
+        "line_mse": "1/18",
+        "line_sse": "1/6",
+        "qr_comparison_absolute_tolerance": 1e-14,
+        "residuals": [
+          "-1/6",
+          "1/3",
+          "-1/6"
+        ]
+      },
+      "operation": "root deterministic hand demo"
+    },
+    {
+      "chunk_id": "65ad58",
+      "cwd": "/home/learner/file.oai",
+      "exit_code": 0,
+      "forbidden_generation_calls": 0,
+      "operation": "root full stored-data portable replay",
+      "stdout": "PASS: full unchanged verifier replay from stored data; no streams generated"
+    },
+    {
+      "chunk_id": "640beb",
+      "cwd": "/home/learner/file.oai",
+      "exit_code": 0,
+      "operation": "root inspection only",
+      "stdout": "PASS: retained package hashes inspected; no backend calculation or stream generation"
+    },
+    {
+      "chunk_id": "0e243d",
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "forbidden_generation_calls": 0,
+      "guard_control_denials": 1,
+      "operation": "copied full replay with original paths forbidden, preliminary identical probe under /tmp",
+      "operation_denials": 0
+    },
+    {
+      "chunk_id": "e9fbdf",
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "forbidden_generation_calls": 0,
+      "guard_control_denials": 1,
+      "operation": "copied deterministic hand demo with original paths forbidden",
+      "operation_denials": 0
+    },
+    {
+      "chunk_id": "fbfbb5",
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "forbidden_generation_calls": 0,
+      "guard_control_denials": 1,
+      "operation": "copied full replay with durable copied probe and original paths forbidden",
+      "operation_denials": 0
+    }
+  ],
+  "code_sha256": {
+    "checks/portability_probe.py": "10b14e7638c1fb0aad6a72ec6820569197d85743b69dbc2341094daa3333ba20",
+    "demo.py": "b04c9b911aa8569a83b4b43fdfed9df2d42ab5399dd0d84c36795f2776ba50f1",
+    "replay_portable.py": "fb655a3b0a15b900c101a604efec41b6bc671de552d27e4fe9cc30533451796f"
+  },
+  "copied_candidate_project_path": "/tmp/ml01-learner-relocation/research/machine_learning/projects/01_finite_regression",
+  "durable_probe_argv": [
+    "/home/learner/file.oai/.venv/bin/python",
+    "-B",
+    "/tmp/ml01-learner-relocation/research/machine_learning/projects/01_finite_regression/checks/portability_probe.py",
+    "/tmp/ml01-learner-relocation/research/machine_learning/projects/01_finite_regression/replay_portable.py",
+    "--replay"
+  ],
+  "durable_probe_path": "checks/portability_probe.py",
+  "guard_boundary": "Python open audit instrumentation during candidate operation; workflow evidence, not a malicious-code sandbox. Existing environment imports are permitted.",
+  "host": "example-gpu-host",
+  "limitations": "Stored data arithmetic and byte custody do not prove ideal iid sampling or seed-to-row correspondence. Complete verifier requires retained exact runtime. Canonical reader/route conversion and desktop gates remain separate.",
+  "no_additional_principal_invocation_factory_or_sampled_stream": true,
+  "original_paths_actively_forbidden": [
+    "/home/learner/file.oai/staging/ml",
+    "/home/learner/file.oai/projects/06_numerical_qr",
+    "/home/learner/file.oai/WORKSPACE_SCOPE.md"
+  ],
+  "pinned_input_sha256_before_and_after": {
+    "PROTOCOL.md": "45d2804d57d1fd4374805b9686bceb5bd891a5c9f608a5ba8e59f8e642306e3f",
+    "SCIENTIFIC_SOURCE_INVENTORY.json": "6b103ab94c16acbe1e659057998c9c14b1cf24206b1829355927e892afa0405e",
+    "accepted_qr/qr.py": "16420c045026df107607f8b10985b84e2d2cc132e0ca6e7ee82e741a368bfd1f",
+    "data.py": "c2aec9ae72b8610eb1d3dfd512970213df7636111674182fcfc39a65815fd5d8",
+    "experiment.py": "556128455caf2dbd8c2e23bb9edefeabac08fdfa41513838de9ffbcf844f88e0",
+    "inventory.py": "75629c92084d4536dc49b08baad0c69d9c1991a5148dfa0d0e10c099d618f1de",
+    "models.py": "470e97524c313b5d17f0e9fdc5303c536bcc7e6e92ab15f72327978dc2f1f868",
+    "preflight.py": "151119e5db62427b1a82646235832456a2bbc543e57347654bf6ba9c8ed8c1a3",
+    "provenance/FIRST_PRINCIPAL_EXECUTION.json": "d3f18ef073c8f49687f5a32aaa1615701182a4136d28efa6d21af73dce4c2ebd",
+    "provenance/PRINCIPAL_EXECUTION_APPROVAL.json": "4b4041ab72a8407522c09a4887feede278440235b48507d01f1f1f629e5c2bab",
+    "provenance/REMAINING_ML_PLAN.md.txt": "1dc765ffcf68a9bb7a968e5138ee5b116effeaec7d57af6c9e0fe549ffcf805d",
+    "provenance/RESULTS_ACCEPTANCE.md.txt": "1fdc7f26d32a65c37a90772bfe8747cc9c2c454d55f65b46d87b284090ffa5af",
+    "provenance/ROOT_EXECUTION_RELEASE_RECORD.json": "63a826010906fd5473c50b8c0a0147f3fbad4d5a975ef2a5edd52f2dde594b4f",
+    "provenance/SCIENTIFIC_IMPLEMENTATION_CLEARANCE.md.txt": "8782e69794793bdda9adcedf08a7d7e2c14d4c51952c6a1d629061953826210c",
+    "provenance/results-evidence.json": "ca98188bfee34c2e1f5e5e0c28f35195559af73b5935d4a935e6105c3f3d68b7",
+    "results.json": "09d3da46bb3691c3d4ac7c52cb619d8ae440e886e03dd7ad571da0a65884c376",
+    "risk.py": "49c2aa4dad59b27940119d06fe6d9f64137532a07987b38d374cdae2bec28876",
+    "runner.py": "9115ee5fdf0d060885549f3becadacf6f7a2c5d2e57a8b88fa3efa0de0af746a",
+    "source_loader.py": "e936309dcb37c7610a281323394dce2b16f13911fc694a2793e22deb8cbd6a19",
+    "test_project.py": "8d3311faa440aac1ad7f0def5bbc9a542cdca10169bbfd7e398b694920ab1cd0",
+    "verify.py": "b6b732ceb2b9907d0352257829a9822ca07ae61259a24b810adb23bff9736b9b",
+    "workflow.py": "67f454c6d5a70c323e081e2edfdbf4678fc7eb9ddd4cfea12c9970b3387b7c15"
+  },
+  "probe_active_denial_control": "An attempted original staging results read was actually denied before candidate operation; that single expected control denial is counted separately.",
+  "recorded_utc": "2026-10-05T19:17:24.374755+00:00",
+  "result_sha256": "09d3da46bb3691c3d4ac7c52cb619d8ae440e886e03dd7ad571da0a65884c376",
+  "runtime": {
+    "machine": "aarch64",
+    "numpy": "2.5.3",
+    "python": "3.14.8",
+    "system": "Linux"
+  },
+  "schema": 1,
+  "science_inventory_sha256": "6b103ab94c16acbe1e659057998c9c14b1cf24206b1829355927e892afa0405e",
+  "scientific_source_sha256": {
+    "PROTOCOL.md": "45d2804d57d1fd4374805b9686bceb5bd891a5c9f608a5ba8e59f8e642306e3f",
+    "accepted_qr/qr.py": "16420c045026df107607f8b10985b84e2d2cc132e0ca6e7ee82e741a368bfd1f",
+    "data.py": "c2aec9ae72b8610eb1d3dfd512970213df7636111674182fcfc39a65815fd5d8",
+    "experiment.py": "556128455caf2dbd8c2e23bb9edefeabac08fdfa41513838de9ffbcf844f88e0",
+    "inventory.py": "75629c92084d4536dc49b08baad0c69d9c1991a5148dfa0d0e10c099d618f1de",
+    "models.py": "470e97524c313b5d17f0e9fdc5303c536bcc7e6e92ab15f72327978dc2f1f868",
+    "preflight.py": "151119e5db62427b1a82646235832456a2bbc543e57347654bf6ba9c8ed8c1a3",
+    "risk.py": "49c2aa4dad59b27940119d06fe6d9f64137532a07987b38d374cdae2bec28876",
+    "runner.py": "9115ee5fdf0d060885549f3becadacf6f7a2c5d2e57a8b88fa3efa0de0af746a",
+    "source_loader.py": "e936309dcb37c7610a281323394dce2b16f13911fc694a2793e22deb8cbd6a19",
+    "test_project.py": "8d3311faa440aac1ad7f0def5bbc9a542cdca10169bbfd7e398b694920ab1cd0",
+    "verify.py": "b6b732ceb2b9907d0352257829a9822ca07ae61259a24b810adb23bff9736b9b",
+    "workflow.py": "67f454c6d5a70c323e081e2edfdbf4678fc7eb9ddd4cfea12c9970b3387b7c15"
+  },
+  "scope": "Author learner-package deterministic hand/demo, byte inspection and stored-data replay evidence; not independent learner/relocation/publication approval",
+  "scope_local_link_check": {
+    "local_links_checked": 34,
+    "missing": [],
+    "three_learner_documents": true
+  },
+  "surface": "Linux terminal tools; no browser check in this package",
+  "temporary_root_shape": "Only captured local science/QR/plan/clearance bytes are written to disposable compatibility tree; no source/result/approval rewritten, no symlinks or original-stage dependency.",
+  "unchanged_result_bytes": true
+}

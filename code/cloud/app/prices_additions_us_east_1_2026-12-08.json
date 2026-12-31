@@ -1,0 +1,14 @@
+{
+  "_what_this_is": "Dated example, us-east-1, on-demand, no free tier. Read on 2026-12-08 from the public AWS Price List offer files. These two lines add to code/cloud/enterprise/prices_example_us_east_1_2026-12-08.json, which this lesson reuses unchanged. Check before you rely on them.",
+  "looked_up_on": "2026-12-08",
+  "sqs_standard_per_million_requests": {
+    "value": "0.40",
+    "unit": "USD per 1M standard-queue requests",
+    "source": "https://aws.amazon.com/sqs/pricing/"
+  },
+  "s3_standard_per_gb_month": {
+    "value": "0.023",
+    "unit": "USD per GB-month, S3 Standard, first 50 TB",
+    "source": "https://aws.amazon.com/s3/pricing/"
+  }
+}

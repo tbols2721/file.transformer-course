@@ -1,0 +1,22 @@
+import sys; sys.path.insert(0, "code/day0/git_teams")  # run from the repository root
+from git_sandbox import Sandbox
+
+box = Sandbox.create()
+repo = box.init("rebase")
+repo.commit_file("README", "v1\n", "Start")
+repo.git("switch", "-q", "-c", "feature")
+repo.commit_file("a.py", "a = 1\n", "Add a")
+repo.commit_file("b.py", "b = 1\n", "Add b")
+repo.git("switch", "-q", "main")
+repo.commit_file("docs.md", "usage\n", "Docs on main")
+repo.git("switch", "-q", "feature")
+old = repo.git("log", "--format=%h %s", "main..feature")
+print("before:")
+repo.graph()
+repo.show("rebase", "main")
+print("\nafter: the same two changes, replayed on top of main, with NEW IDs")
+repo.graph()
+print("\nold feature commits:", old.replace("\n", " | "))
+print("new feature commits:", repo.git("log", "--format=%h %s", "main..feature").replace("\n", " | "))
+print("ORIG_HEAD keeps the old tip:", repo.git("rev-parse", "--short", "ORIG_HEAD"))
+box.remove()

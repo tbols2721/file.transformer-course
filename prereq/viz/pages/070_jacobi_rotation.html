@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mix columns until their dot product vanishes</title>
+<meta name="viz:lesson" content="070">
+<meta name="viz:lesson-path" content="prereq/lessons/08_deeper_linear_algebra/070_bidiagonalization_jacobi_and_numerical_svd.md">
+<meta name="viz:unit" content="Deeper linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Choose a column mixture that makes a dot product vanish, then track the remaining energy through cyclic sweeps.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Mix columns until their dot product vanishes</h1>
+  <p class="viz-idea">Choose a column mixture that makes a dot product vanish, then track the remaining energy through cyclic sweeps.</p>
+  <p class="viz-lesson">Belongs to lesson 070, <i>Bidiagonalization, Jacobi and numerical SVD</i>, the part "one rotation chosen by hand, first to zero an entry, then to zero a dot product"
+    (<code>prereq/lessons/08_deeper_linear_algebra/070_bidiagonalization_jacobi_and_numerical_svd.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction as F\nimport math\na, b = [F(3), F(-12, 5)], [F(4), F(9, 5)]\ndot = lambda a, b: sum(x*y for x, y in zip(a, b))\nc, s = F(4, 5), F(3, 5)\naa, bb = [c*x-s*y for x,y in zip(a,b)], [s*x+c*y for x,y in zip(a,b)]\nprint(\"gamma, energy:\", f\"{float(dot(a,b)):.6f}\", f\"{float(2*dot(a,b)**2):.6f}\")\nprint(\"new columns:\", [str(x) for x in aa], [str(x) for x in bb], \"dot:\", dot(aa,bb))\nprint(\"lengths:\", f\"{math.sqrt(dot(aa,aa)):.6f}\", f\"{math.sqrt(dot(bb,bb)):.6f}\")\nprint(\"angle:\", f\"{math.degrees(math.atan(3/4)):.4f}\", \"sum squares:\", dot(a,a)+dot(b,b))\nC = [[4.,1.,0.,2.], [0.,3.,1.,1.], [2.,0.,1.,3.]]\npairs = [(0,1), (0,2), (1,2)]\nenergy = lambda: 2*sum(dot(C[i],C[j])**2 for i,j in pairs)\nprint(\"sweep 0 energy:\", f\"{energy():.6f}\")\nfor k in range(9):\n    i,j = pairs[k%3]; a,b = C[i],C[j]\n    gamma = dot(a,b); d = (dot(b,b)-dot(a,a))/2\n    t = math.copysign(1,d)*gamma/(abs(d)+math.hypot(d,gamma)) if d else 1.\n    c = 1/math.sqrt(1+t*t); s = t*c\n    C[i], C[j] = [c*x-s*y for x,y in zip(a,b)], [s*x+c*y for x,y in zip(a,b)]\n    if (k+1)%3 == 0: print(\"sweep\", (k+1)//3, \"off-norm:\", f\"{math.sqrt(energy()):.6f}\" if energy() > 1e-24 else \"below 1e-12\")\nprint(\"final lengths:\", \", \".join(f\"{math.sqrt(dot(a,a)):.6f}\" for a in sorted(C,key=lambda a: -dot(a,a))))", "out": "gamma, energy: 7.680000 117.964800\nnew columns: ['0', '-3'] ['5', '0'] dot: 0\nlengths: 3.000000 5.000000\nangle: 36.8699 sum squares: 34\nsweep 0 energy: 474.000000\nsweep 1 off-norm: 1.391376\nsweep 2 off-norm: 0.000087\nsweep 3 off-norm: below 1e-12\nfinal lengths: 5.808106, 3.032764, 1.751642"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="070_jacobi_rotation.js"></script>
+</body>
+</html>

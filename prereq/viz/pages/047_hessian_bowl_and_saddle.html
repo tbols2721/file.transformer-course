@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hessian eigenvalues: bowl, dome, saddle, trough</title>
+<meta name="viz:lesson" content="047">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/047_hessians_extrema_and_the_spectral_theorem.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="3d">
+<meta name="viz:idea" content="The signs of the Hessian eigenvalues show how a critical point bends along its perpendicular eigen-directions.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Hessian eigenvalues: bowl, dome, saddle, trough</h1>
+  <p class="viz-idea">The signs of the Hessian eigenvalues show how a critical point bends along its perpendicular eigen-directions.</p>
+  <p class="viz-lesson">Belongs to lesson 047, <i>Hessians, extrema and the spectral theorem</i>, the part "critical points and the Hessian test"
+    (<code>prereq/lessons/05_calculus/047_hessians_extrema_and_the_spectral_theorem.md</code>). Drag the picture to turn it; scroll to move closer. Heights use 0.12 times the true values; floor coordinates keep their true scale.</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><div id="stage3d" class="viz-3d"></div><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from math import sqrt\ncases = {\"bowl\": (6, 2, 6), \"dome\": (-2, 0, -8),\n         \"saddle\": (2, 4, 2), \"trough\": (2, 2, 2)}\nfor name, (a, b, c) in cases.items():\n    determinant, trace = a * c - b * b, a + c\n    gap = sqrt(trace * trace / 4 - determinant)\n    eigenvalues = (trace / 2 + gap, trace / 2 - gap)\n    print(f\"{name}: eigenvalues {eigenvalues[0]:.2f}, {eigenvalues[1]:.2f}; det {determinant:.2f}; trace {trace:.2f}\")", "out": "bowl: eigenvalues 8.00, 4.00; det 32.00; trace 12.00\ndome: eigenvalues -2.00, -8.00; det 16.00; trace -10.00\nsaddle: eigenvalues 6.00, -2.00; det -12.00; trace 4.00\ntrough: eigenvalues 4.00, 0.00; det 0.00; trace 4.00"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="../lib/viz3d.js"></script>
+<script src="047_hessian_bowl_and_saddle.js"></script>
+</body>
+</html>

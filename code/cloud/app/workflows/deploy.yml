@@ -1,0 +1,42 @@
+# On a merge to main: apply. The job runs in the "prod" environment, which requires a reviewer's
+# approval, and assumes a role that only this repository's prod environment may assume.
+name: deploy
+on:
+  push:
+    branches: [main]
+    paths:
+      - "code/cloud/app/**"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: notesqa-deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest code/cloud/app -q
+
+  apply:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/notesqa-deploy
+          aws-region: us-east-1
+      - run: terraform -chdir=code/cloud/app/terraform init -input=false -backend-config=envs/prod.s3.tfbackend
+      - run: terraform -chdir=code/cloud/app/terraform apply -input=false -auto-approve -var-file=envs/prod.tfvars
+      - run: terraform -chdir=code/cloud/app/terraform output api_function_version

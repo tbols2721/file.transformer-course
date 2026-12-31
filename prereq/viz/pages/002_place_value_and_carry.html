@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers, carries and regrouping</title>
+<meta name="viz:lesson" content="002">
+<meta name="viz:lesson-path" content="prereq/lessons/01_foundations/002_numbers_and_place_value.md">
+<meta name="viz:unit" content="Foundations">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Trade ten small units for one larger unit, or open the larger unit, without changing the amount.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Numbers, carries and regrouping</h1>
+  <p class="viz-idea">Trade ten small units for one larger unit, or open the larger unit, without changing the amount.</p>
+  <p class="viz-lesson">Belongs to lesson 002, <i>Numbers and place value</i>, the parts "digits, places and the number they name", "adding in columns, and why the carry appears" and "subtracting in columns, and why regrouping is needed"
+    (<code>prereq/lessons/01_foundations/002_numbers_and_place_value.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "print(3 * 100 + 4 * 10 + 7)\nfor a, b in [(28, 17), (276, 548), (99, 1), (21, 13), (84, 17)]:\n    ones = a % 10 + b % 10\n    carry = ones // 10\n    tens = a // 10 % 10 + b // 10 % 10 + carry\n    print(a, b, \"ones\", ones, \"tens\", tens, \"carries\", carry, tens // 10, \"sum\", a + b)\nprint(\"regroup:\", 5 * 10 + 2, 4 * 10 + 12)\nprint(\"remove:\", 4 - 2, 12 - 8, \"answer\", 52 - 28)\nprint(\"check:\", 24 + 28)", "out": "347\n28 17 ones 15 tens 4 carries 1 0 sum 45\n276 548 ones 14 tens 12 carries 1 1 sum 824\n99 1 ones 10 tens 10 carries 1 1 sum 100\n21 13 ones 4 tens 3 carries 0 0 sum 34\n84 17 ones 11 tens 10 carries 1 1 sum 101\nregroup: 52 52\nremove: 2 4 answer 24\ncheck: 52"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="002_place_value_and_carry.js"></script>
+</body>
+</html>

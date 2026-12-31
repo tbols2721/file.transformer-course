@@ -1,0 +1,31 @@
+{
+  "name": "transformer-tutorial (NGC PyTorch)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "../..",
+    "args": { "NGC_TAG": "26.09-py3" }
+  },
+  "runArgs": [
+    "--gpus", "all",
+    "--ipc=host",
+    "--ulimit", "memlock=-1",
+    "--ulimit", "stack=67108864"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=${localEnv:HOME}/.cache/huggingface,target=/hf_cache,type=bind"
+  ],
+  "containerEnv": {
+    "HF_HOME": "/hf_cache",
+    "OMP_NUM_THREADS": "8"
+  },
+  "forwardPorts": [8888],
+  "hostRequirements": { "gpu": "optional" },
+  "postCreateCommand": "python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter"]
+    }
+  }
+}

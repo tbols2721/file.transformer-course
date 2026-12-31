@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability is area, even after a change of variable</title>
+<meta name="viz:lesson" content="057">
+<meta name="viz:lesson-path" content="prereq/lessons/06_probability/057_continuous_laws_densities_and_transformations.md">
+<meta name="viz:unit" content="Probability">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A density height changes when an interval stretches, but its probability stays equal to the area under the curve.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Probability is area, even after a change of variable</h1>
+  <p class="viz-idea">A density height changes when an interval stretches, but its probability stays equal to the area under the curve.</p>
+  <p class="viz-lesson">Belongs to lesson 057, <i>Continuous laws, densities and transformations</i>, the parts "a density is a height, a probability is an area", "from the density to the CDF and back" and "the change-of-variables rule, derived slowly and checked by histogram"
+    (<code>prereq/lessons/06_probability/057_continuous_laws_densities_and_transformations.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nprint(\"flat area:\", 4 * (3/16 - 1/16), \"CDF heights:\", 4/16, 12/16)\nprint(\"triangle area:\", (1.5**2 - 0.5**2)/4, \"slope at 1:\", 1/2)\ng = lambda u: -math.log1p(-u) / 2\nfor a, b in [(0.1, 0.2), (0.8, 0.9), (0.8, 0.81)]:\n    dy = g(b) - g(a)\n    print(f\"u=[{a},{b}] dy={dy:.6f} average={(b-a)/dy:.6f} area={b-a:.6f}\")\nprint(f\"g(3/4)={g(0.75):.6f} probability={0.75:.6f}\")\nseed, mask = 57, 0xffffffff\ndef uniform():\n    global seed\n    seed = (seed + 0x6D2B79F5) & mask\n    t = ((seed ^ (seed >> 15)) * (seed | 1)) & mask\n    t ^= (t + (((t ^ (t >> 7)) * (t | 61)) & mask)) & mask\n    return ((t ^ (t >> 14)) & mask) / 4294967296\ncounts = [0] * 8\nfor _ in range(200000):\n    y = g(uniform())\n    if y < 2:\n        counts[int(y / 0.25)] += 1\nprint(\"histogram counts:\", counts)\nprint(f\"histogram area shown={sum(counts)/200000:.6f}\")", "out": "flat area: 0.5 CDF heights: 0.25 0.75\ntriangle area: 0.5 slope at 1: 0.5\nu=[0.1,0.2] dy=0.058892 average=1.698037 area=0.100000\nu=[0.8,0.9] dy=0.346574 average=0.288539 area=0.100000\nu=[0.8,0.81] dy=0.025647 average=0.389915 area=0.010000\ng(3/4)=0.693147 probability=0.750000\nhistogram counts: [78664, 47837, 28711, 17524, 10812, 6524, 3872, 2395]\nhistogram area shown=0.981695"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="057_density_area_and_change_of_variable.js"></script>
+</body>
+</html>

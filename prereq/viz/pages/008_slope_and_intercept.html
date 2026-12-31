@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A slope triangle that keeps its ratio</title>
+<meta name="viz:lesson" content="008">
+<meta name="viz:lesson-path" content="prereq/lessons/01_foundations/008_functions_coordinates_and_lines.md">
+<meta name="viz:unit" content="Foundations">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Move a rise and run triangle along a line, then change its slope and intercept separately.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>A slope triangle that keeps its ratio</h1>
+  <p class="viz-idea">Move a rise and run triangle along a line, then change its slope and intercept separately.</p>
+  <p class="viz-lesson">Belongs to lesson 008, <i>Functions coordinates and straight lines</i>, the part "Step by step: slope, its sign, its units, and the vertical line"
+    (<code>prereq/lessons/01_foundations/008_functions_coordinates_and_lines.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nx1, y1 = 1, 3\nx2, y2 = 4, 9\nrun, rise = x2 - x1, y2 - y1\nm = Fraction(rise, run)\nb = y1 - m * x1\nprint(\"run, rise, m, b:\", run, rise, m, b)\nprint(\"larger triangle:\", 4, 8, Fraction(8, 4))\nprint(\"vertical run, rise:\", 2 - 2, 5 - 1)\nprint(\"predictions:\", -1 * 3, 2 * 4 + 3)", "out": "run, rise, m, b: 3 6 2 1\nlarger triangle: 4 8 2\nvertical run, rise: 0 4\npredictions: -3 11"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="008_slope_and_intercept.js"></script>
+</body>
+</html>

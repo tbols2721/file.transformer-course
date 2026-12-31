@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "in_progress",
+  "delivered_lessons": [
+    "lessons/001_state_machines_tools_and_evidence.md",
+    "lessons/002_persistence_retries_and_idempotency.md",
+    "lessons/003_commands_streams_and_process_lifetimes.md",
+    "lessons/004_real_models_tool_calls_and_transport.md"
+  ],
+  "required_artifacts": [
+    "README.md",
+    "COURSE_MAP.md",
+    "BUILD_STATUS.md",
+    "projects/01_state_machine/README.md",
+    "projects/01_state_machine/runtime.py",
+    "projects/01_state_machine/test_runtime.py",
+    "projects/01_state_machine/verify.py",
+    "projects/01_state_machine/REPORT.md",
+    "projects/01_state_machine/results.json",
+    "projects/02_recovery/README.md",
+    "projects/02_recovery/PROTOCOL.md",
+    "projects/02_recovery/recovery.py",
+    "projects/02_recovery/test_recovery.py",
+    "projects/02_recovery/verify.py",
+    "projects/02_recovery/REPORT.md",
+    "projects/02_recovery/results.json",
+    "projects/03_command_runner/README.md",
+    "projects/03_command_runner/PROTOCOL.md",
+    "projects/03_command_runner/runner.py",
+    "projects/03_command_runner/test_runner.py",
+    "projects/03_command_runner/process_fixture.py",
+    "projects/03_command_runner/verify.py",
+    "projects/03_command_runner/REPORT.md",
+    "projects/03_command_runner/results.json",
+    "projects/04_live_model/README.md",
+    "projects/04_live_model/PROTOCOL.md",
+    "projects/04_live_model/REPORT.md",
+    "projects/04_live_model/live_model.py",
+    "projects/04_live_model/live_smoke.py",
+    "projects/04_live_model/test_live_model.py",
+    "projects/04_live_model/test_live_smoke.py",
+    "projects/04_live_model/verify.py",
+    "projects/04_live_model/course_note.txt",
+    "projects/04_live_model/results_current_attempt02.json",
+    "projects/04_live_model/live_results_attempt02.json"
+  ],
+  "runtime_kind": "deterministic_protocol_local_keyed_recovery_real_linux_commands_and_two_fixed_live_model_exchanges",
+  "remaining_stages": [
+    "Broader model-adapter behavior beyond two fixed public exchanges",
+    "Streaming and transport failures",
+    "File/edit tools, command integration and independently enforced isolation",
+    "Context and memory",
+    "Software editing tasks",
+    "Full conversation persistence and arbitrary side-effect recovery",
+    "Interactive UI and observability",
+    "Multi-agent execution",
+    "Held-out task evaluation",
+    "Security evaluation",
+    "Production operation",
+    "Research capstone"
+  ],
+  "draft_lessons": [],
+  "real_model_draft_evidence_status": {
+    "status": "accepted_bounded_live_model_stage_with_canonical_desktop_publication",
+    "review": "../textbook/systems/reviews/harness004-live-evidence-acceptance.md",
+    "project": "projects/04_live_model",
+    "current_test_receipt": "projects/04_live_model/results_current_attempt02.json",
+    "current_test_scope": "40 current source-bound tests; independently accepted bounded evidence",
+    "current_live_receipt": "projects/04_live_model/live_results_attempt02.json",
+    "current_live_scope": "Four actual requests within the declared fixture protocol; not a held-out task-performance or full-harness claim",
+    "report": "projects/04_live_model/REPORT.md",
+    "remaining": [
+      "Streaming, broader provider failures, general task and held-out evaluation, independent OS isolation and full harness reliability remain separate gates"
+    ],
+    "historical_evidence_status": {
+      "status": "unaccepted_stale_receipts_and_missing_report",
+      "review": "../verification/harness004-independent-evidence-status-review-2026-10-04.md",
+      "project": "projects/04_live_model",
+      "passing_test_receipt": "32tests; five of eight source hashes stale",
+      "live_attempt": "failed fixture gate; three of five source hashes stale",
+      "missing": [
+        "projects/04_live_model/REPORT.md",
+        "projects/04_live_model/live_results.json"
+      ],
+      "preservation": "Draft sources, passing historical receipt and failed live attempt retained; no current live-success claim"
+    },
+    "preservation": "Historical stale32-test receipt and failedattempt01 retained separately; namedattempt02 evidence is current. No defaultlive_results.json alias required.",
+    "publication_handoff": "../textbook/systems/harness004-handoff.json",
+    "canonical_acceptance": "../textbook/systems/reviews/canonical-harness004-acceptance.json"
+  },
+  "publication_candidate_lessons": []
+}

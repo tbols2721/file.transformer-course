@@ -1,0 +1,77 @@
+{
+  "actual_finalpath_execution": false,
+  "created_utc": "2026-10-04T22:56:23.561371+00:00",
+  "executions": [
+    {
+      "argv": [
+        "/home/learner/file.oai/.venv/bin/python",
+        "-B",
+        "/home/learner/file.oai/staging/math/project07/demo.py"
+      ],
+      "cwd": "/home/learner/file.oai",
+      "exit_code": 0,
+      "label": "repository_root",
+      "stderr": "",
+      "stdout": "Project 07 hand demo (separate from frozen principal evidence)\npair: t=0.750000 c=0.800000 s=0.600000\npair C: [[0.000000, 5.000000], [-3.000000, 0.000000]]\nhand |B|: [[5, 5, 0], [0, 3, 4], [0, 0, 5]]; both accumulators verified\ntall thin: U=(3, 2) s=(2,) Vt=(2, 2); scales=[5.000000, 3.000000]\nwide thin: U=(2, 2) s=(2,) Vt=(2, 3); scales=[5.000000, 3.000000]\nzero full: U=(3, 3) Vt=(2, 2); zero modes=2\ntruncate .25: raw=[4.000000, 1.000000, 0.250000] returned=[4.000000, 0.000000, 0.000000] dropped=[1, 2]\ncap zero: raw_converged=False accepted=False reason=rotation_cap\nzero cutoff: smallest returned=0x0.0000000000001p-1022 dropped=[]\nrange loss: ValueError retained; input unchanged\nrestoration overflow: ValueError retained; input unchanged\nAll hand assertions passed; no principal journal written or changed.\n"
+    },
+    {
+      "argv": [
+        "/home/learner/file.oai/.venv/bin/python",
+        "-I",
+        "-B",
+        "/home/learner/file.oai/staging/math/project07/demo.py"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "label": "external_cwd",
+      "stderr": "",
+      "stdout": "Project 07 hand demo (separate from frozen principal evidence)\npair: t=0.750000 c=0.800000 s=0.600000\npair C: [[0.000000, 5.000000], [-3.000000, 0.000000]]\nhand |B|: [[5, 5, 0], [0, 3, 4], [0, 0, 5]]; both accumulators verified\ntall thin: U=(3, 2) s=(2,) Vt=(2, 2); scales=[5.000000, 3.000000]\nwide thin: U=(2, 2) s=(2,) Vt=(2, 3); scales=[5.000000, 3.000000]\nzero full: U=(3, 3) Vt=(2, 2); zero modes=2\ntruncate .25: raw=[4.000000, 1.000000, 0.250000] returned=[4.000000, 0.000000, 0.000000] dropped=[1, 2]\ncap zero: raw_converged=False accepted=False reason=rotation_cap\nzero cutoff: smallest returned=0x0.0000000000001p-1022 dropped=[]\nrange loss: ValueError retained; input unchanged\nrestoration overflow: ValueError retained; input unchanged\nAll hand assertions passed; no principal journal written or changed.\n"
+    },
+    {
+      "argv": [
+        "/home/learner/file.oai/.venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/project07-DEVELOPMENT-RELOCATION-dc3lwzoh/demo.py"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "label": "disposable_development_relocated_demo.py",
+      "scope": "Hand demo or default inspection only; no principal collector/replay; temporary copy removed",
+      "stderr": "",
+      "stdout": "Project 07 hand demo (separate from frozen principal evidence)\npair: t=0.750000 c=0.800000 s=0.600000\npair C: [[0.000000, 5.000000], [-3.000000, 0.000000]]\nhand |B|: [[5, 5, 0], [0, 3, 4], [0, 0, 5]]; both accumulators verified\ntall thin: U=(3, 2) s=(2,) Vt=(2, 2); scales=[5.000000, 3.000000]\nwide thin: U=(2, 2) s=(2,) Vt=(2, 3); scales=[5.000000, 3.000000]\nzero full: U=(3, 3) Vt=(2, 2); zero modes=2\ntruncate .25: raw=[4.000000, 1.000000, 0.250000] returned=[4.000000, 0.000000, 0.000000] dropped=[1, 2]\ncap zero: raw_converged=False accepted=False reason=rotation_cap\nzero cutoff: smallest returned=0x0.0000000000001p-1022 dropped=[]\nrange loss: ValueError retained; input unchanged\nrestoration overflow: ValueError retained; input unchanged\nAll hand assertions passed; no principal journal written or changed.\n"
+    },
+    {
+      "argv": [
+        "/home/learner/file.oai/.venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/project07-DEVELOPMENT-RELOCATION-dc3lwzoh/replay_portable.py"
+      ],
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "label": "disposable_development_relocated_replay_portable.py",
+      "scope": "Hand demo or default inspection only; no principal collector/replay; temporary copy removed",
+      "stderr": "",
+      "stdout": "Byte-identical accepted package verified; inspection only, no decomposition.\nRecorded outcomes: 76 accepted, 12 unresolved, 8 range rejections; 909/909 groups.\nHistorical receipt path retained as metadata only; no original staging path required.\n"
+    },
+    {
+      "exit_code": 1,
+      "expected_error": "accepted package bytes differ: svd.py",
+      "label": "development_wrong_source_refusal",
+      "results_unchanged": true,
+      "scope": "Disposable corrupted copy only; no principal calls; copy removed"
+    }
+  ],
+  "expected_stdout": "Project 07 hand demo (separate from frozen principal evidence)\npair: t=0.750000 c=0.800000 s=0.600000\npair C: [[0.000000, 5.000000], [-3.000000, 0.000000]]\nhand |B|: [[5, 5, 0], [0, 3, 4], [0, 0, 5]]; both accumulators verified\ntall thin: U=(3, 2) s=(2,) Vt=(2, 2); scales=[5.000000, 3.000000]\nwide thin: U=(2, 2) s=(2,) Vt=(2, 3); scales=[5.000000, 3.000000]\nzero full: U=(3, 3) Vt=(2, 2); zero modes=2\ntruncate .25: raw=[4.000000, 1.000000, 0.250000] returned=[4.000000, 0.000000, 0.000000] dropped=[1, 2]\ncap zero: raw_converged=False accepted=False reason=rotation_cap\nzero cutoff: smallest returned=0x0.0000000000001p-1022 dropped=[]\nrange loss: ValueError retained; input unchanged\nrestoration overflow: ValueError retained; input unchanged\nAll hand assertions passed; no principal journal written or changed.\n",
+  "expected_stdout_sha256": "003de9f8e545510000efe4de045cb82877afae670e782ff6f0d960c98a196182",
+  "principal_inventory_or_replay_executed": false,
+  "schema": "project07-hand-demo-evidence-v1",
+  "scientific_result_sha256_after": "8a0031991c6e4b8e46e29f0c66dfc1f01cd25a7ef1fb4366e64711095178acdf",
+  "scope": "NEW learner/demo and relocation-development evidence, NOT initial principal observations or final publication",
+  "source_sha256": {
+    "demo.py": "cc681fa9d7945e5fc4364a818b6dc1f4d47d9d97717373ead5316ba35df933df",
+    "replay_portable.py": "5aed5f727e5a97d43a26a20da76526326af1296987aab95a9ad64c0d66e378d9",
+    "svd.py": "7a0c730ceafd2d8c1f046f1bc10fd0e17450cd96b26a88ec94e66541959d4fb3"
+  }
+}

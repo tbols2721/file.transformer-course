@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three update rules on one badly scaled bowl</title>
+<meta name="viz:lesson" content="DOC02">
+<meta name="viz:lesson-path" content="prereq/documents/02_adam/TUTORIAL.md">
+<meta name="viz:unit" content="Papers rebuilt">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Follow three update rules from the same point, then switch Adam’s bias correction to inspect its early steps.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Three update rules on one badly scaled bowl</h1>
+  <p class="viz-idea">Follow three update rules from the same point, then switch Adam’s bias correction to inspect its early steps.</p>
+  <p class="viz-lesson">Belongs to lesson DOC02, <i>Adam</i>, the part "Adam, gradient descent and momentum on one badly scaled bowl"
+    (<code>prereq/documents/02_adam/TUTORIAL.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nf = lambda p: 0.5*(p[0]**2+25*p[1]**2)\nfor corrected in (True, False):\n    gd = [-4.,1.5]; mom = gd[:]; p = gd[:]\n    vel = [0.,0.]; m = [0.,0.]; v = [0.,0.]\n    print(\"bias correction:\", corrected, \"initial loss:\", f\"{f(p):.6f}\")\n    for t in range(1,101):\n        gd = [a-0.075*c*a for a,c in zip(gd,[1,25])]\n        vel = [0.9*a+c*b for a,b,c in zip(vel,mom,[1,25])]\n        mom = [a-0.02*b for a,b in zip(mom,vel)]\n        g = [p[0],25*p[1]]\n        m = [0.9*a+(1-0.9)*b for a,b in zip(m,g)]\n        v = [0.999*a+(1-0.999)*b*b for a,b in zip(v,g)]\n        mh = [a/(1-0.9**t) for a in m]; vh = [a/(1-0.999**t) for a in v]\n        delta = [0.2*a/(math.sqrt(b)+1e-8) for a,b in zip(mh if corrected else m,vh if corrected else v)]\n        p = [a-b for a,b in zip(p,delta)]\n        if t == 1:\n            for name,values in [(\"g\",g),(\"m\",m),(\"v\",v),(\"mhat\",mh),(\"vhat\",vh),(\"delta\",delta)]:\n                print(name, \", \".join(f\"{a:.6f}\" for a in values))\n        if t in (1,2,30,100): print(\"t\",t,\"losses GD, momentum, Adam:\", \", \".join(f\"{f(a):.6f}\" for a in (gd,mom,p)))", "out": "bias correction: True initial loss: 36.125000\ng -4.000000, 37.500000\nm -0.400000, 3.750000\nv 0.016000, 1.406250\nmhat -4.000000, 37.500000\nvhat 16.000000, 1406.250000\ndelta -0.200000, 0.200000\nt 1 losses GD, momentum, Adam: 28.378203, 14.714450, 28.345000\nt 2 losses GD, momentum, Adam: 22.343112, 8.229942, 21.640625\nt 30 losses GD, momentum, Adam: 0.083727, 1.211803, 0.586166\nt 100 losses GD, momentum, Adam: 0.000001, 0.000378, 0.000740\nbias correction: False initial loss: 36.125000\ng -4.000000, 37.500000\nm -0.400000, 3.750000\nv 0.016000, 1.406250\nmhat -4.000000, 37.500000\nvhat 16.000000, 1406.250000\ndelta -0.632455, 0.632456\nt 1 losses GD, momentum, Adam: 28.378203, 14.714450, 15.078096\nt 2 losses GD, momentum, Adam: 22.343112, 8.229942, 3.228480\nt 30 losses GD, momentum, Adam: 0.083727, 1.211803, 1.058174\nt 100 losses GD, momentum, Adam: 0.000001, 0.000378, 0.000620"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="DOC02_adam_on_a_badly_scaled_bowl.js"></script>
+</body>
+</html>

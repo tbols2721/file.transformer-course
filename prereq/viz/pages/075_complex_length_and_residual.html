@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complex length and the eigenpair residual</title>
+<meta name="viz:lesson" content="075">
+<meta name="viz:lesson-path" content="prereq/lessons/08_deeper_linear_algebra/075_complex_inner_products_normal_spectra_and_eigenpair_residuals.md">
+<meta name="viz:unit" content="Deeper linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Conjugation gives the residual its length; normality is the extra premise that turns a small residual into a nearby eigenvalue.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Complex length and the eigenpair residual</h1>
+  <p class="viz-idea">Conjugation gives the residual its length; normality is the extra premise that turns a small residual into a nearby eigenvalue.</p>
+  <p class="viz-lesson">Belongs to lesson 075, <i>Complex inner products, normal spectra, and eigenpair residuals</i>, the part "from a small residual to a nearby eigenvalue, when the matrix is normal"
+    (<code>prereq/lessons/08_deeper_linear_algebra/075_complex_inner_products_normal_spectra_and_eigenpair_residuals.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nz = 3+4j\nu = (1, 1j)\nprint('z squared, conjugated product, length:', z*z, z.conjugate()*z, abs(z))\nprint('u transpose u, u star u:', sum(v*v for v in u), sum(v.conjugate()*v for v in u))\nx = (3/5, 4j/5)\nfor rho in (1, 2+0.5j):\n    r = ((1-rho)*x[0], (3-rho)*x[1])\n    norm = math.sqrt(sum(abs(v)**2 for v in r))\n    distance = min(abs(1-rho), abs(3-rho))\n    print(f'normal rho={rho}: residual={norm:.6f} distance={distance:.6f}')\nfor K in (3, 99):\n    x = (K/math.hypot(K,1), 1/math.hypot(K,1))\n    r = (0, -x[1])\n    E = [[-rj*xk for xk in x] for rj in r]\n    repair = math.sqrt(sum(v*v for row in E for v in row))\n    assert all(abs(sum(E[j][k]*x[k] for k in range(2))+r[j]) < 1e-14 for j in range(2))\n    print(f'K={K}: residual={abs(r[1]):.6f} squared={r[1]**2:.6f} repair={repair:.6f} distance=1')\nprint('normal x=(1,0), rho=1: residual=0 distance=0')", "out": "z squared, conjugated product, length: (-7+24j) (25+0j) 5.0\nu transpose u, u star u: 0j (2+0j)\nnormal rho=1: residual=1.600000 distance=0.000000\nnormal rho=(2+0.5j): residual=1.118034 distance=1.118034\nK=3: residual=0.316228 squared=0.100000 repair=0.316228 distance=1\nK=99: residual=0.010100 squared=0.000102 repair=0.010100 distance=1\nnormal x=(1,0), rho=1: residual=0 distance=0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="075_complex_length_and_residual.js"></script>
+</body>
+</html>

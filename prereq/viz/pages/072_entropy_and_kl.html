@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy is the baseline; KL is the gap</title>
+<meta name="viz:lesson" content="072">
+<meta name="viz:lesson-path" content="prereq/lessons/09_information_and_learning/072_finite_entropy_cross_entropy_and_kl_divergence.md">
+<meta name="viz:unit" content="Information and learning">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Average surprise with one distribution, predict with another, and watch the extra cost change with direction.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Entropy is the baseline; KL is the gap</h1>
+  <p class="viz-idea">Average surprise with one distribution, predict with another, and watch the extra cost change with direction.</p>
+  <p class="viz-lesson">Belongs to lesson 072, <i>Finite entropy, cross-entropy, and KL divergence</i>, the part "Idea 5: KL has a direction"
+    (<code>prereq/lessons/09_information_and_learning/072_finite_entropy_cross_entropy_and_kl_divergence.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\np = [1/2, 1/4, 1/8, 1/8]\nq = [1/8, 1/2, 1/8, 1/4]\ndef entropy(p):\n    return sum(-v * math.log2(v) for v in p if v > 0)\ndef cross_entropy(p, q):\n    if any(a > 0 and b == 0 for a, b in zip(p, q)):\n        return math.inf\n    return sum(-a * math.log2(b) for a, b in zip(p, q) if a > 0)\nprint(\"surprises\", [round(-math.log2(v), 6) for v in p])\nprint(\"weighted\", [round(-v * math.log2(v), 6) for v in p])\nfor world, belief in [(p, q), (q, p), (p, [1/4]*4), (p, [1, 0, 0, 0]), ([1, 0, 0, 0], p)]:\n    h = entropy(world)\n    ce = cross_entropy(world, belief)\n    print(\"H, cross, KL:\", *(f\"{v:.6f}\" for v in [h, ce, ce-h]))\nfor b in [0, 0.5, 0.9, 1]:\n    print(\"coin\", b, f\"{entropy([b, 1-b]):.6f}\")", "out": "surprises [1.0, 2.0, 3.0, 3.0]\nweighted [0.5, 0.5, 0.375, 0.375]\nH, cross, KL: 1.750000 2.375000 0.625000\nH, cross, KL: 1.750000 2.250000 0.500000\nH, cross, KL: 1.750000 2.000000 0.250000\nH, cross, KL: 1.750000 inf inf\nH, cross, KL: 0.000000 1.000000 1.000000\ncoin 0 0.000000\ncoin 0.5 1.000000\ncoin 0.9 0.468996\ncoin 1 0.000000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="072_entropy_and_kl.js"></script>
+</body>
+</html>

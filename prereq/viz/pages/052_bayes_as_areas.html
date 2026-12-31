@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayes as areas of a square</title>
+<meta name="viz:lesson" content="052">
+<meta name="viz:lesson-path" content="prereq/lessons/06_probability/052_conditional_probability_bayes_and_independence.md">
+<meta name="viz:unit" content="Probability">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="A flag selects two areas; the posterior is the share of their total that comes from defective items.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Bayes as areas of a square</h1>
+  <p class="viz-idea">A flag selects two areas; the posterior is the share of their total that comes from defective items.</p>
+  <p class="viz-lesson">Belongs to lesson 052, <i>Conditional probability Bayes and independence</i>, the part "the inspection example and the base rate"
+    (<code>prereq/lessons/06_probability/052_conditional_probability_bayes_and_independence.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nprior, hit, false_alarm = Fraction(1, 100), Fraction(9, 10), Fraction(1, 20)\nareas = [prior * hit, prior * (1 - hit), (1 - prior) * false_alarm, (1 - prior) * (1 - false_alarm)]\nevidence = areas[0] + areas[2]\nprint(\"four areas:\", *(f\"{float(a):.6f}\" for a in areas))\nprint(\"P(F):\", evidence, f\"{float(evidence):.6f}\")\nprint(\"P(D|F):\", areas[0] / evidence, f\"{float(areas[0] / evidence):.6f}\")\nprior = Fraction(1, 2)\nposterior = hit * prior / (hit * prior + false_alarm * (1 - prior))\nprint(\"balanced P(D|F):\", posterior, f\"{float(posterior):.6f}\")", "out": "four areas: 0.009000 0.001000 0.049500 0.940500\nP(F): 117/2000 0.058500\nP(D|F): 2/13 0.153846\nbalanced P(D|F): 18/19 0.947368"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="052_bayes_as_areas.js"></script>
+</body>
+</html>

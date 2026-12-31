@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An exponential and its logarithm in the mirror</title>
+<meta name="viz:lesson" content="014">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/014_exponentials_and_logarithms.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Reflect an exponential point by swapping its coordinates, then watch equal input steps multiply its output.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>An exponential and its logarithm in the mirror</h1>
+  <p class="viz-idea">Reflect an exponential point by swapping its coordinates, then watch equal input steps multiply its output.</p>
+  <p class="viz-lesson">Belongs to lesson 014, <i>Exponentials and logarithms</i>, the part "Idea 2: the two inverse statements"
+    (<code>prereq/lessons/02_algebra/014_exponentials_and_logarithms.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nb, x = 2, 3\ny = b ** x\nprint(\"point, mirror:\", (x, y), (y, x))\nprint(\"log base 2 of 8:\", round(math.log(y, b), 6))\nprint(\"base 2 outputs:\", [round(b ** x, 6) for x in range(4)])\nb = 0.5\nprint(\"base 0.5 outputs:\", [round(b ** x, 6) for x in range(4)])\nprint(\"predictions:\", round(math.log2(0.5), 6), round(b ** -2, 6))\nprint(\"base 1 outputs:\", [1 ** x for x in (-2, 0, 3)])", "out": "point, mirror: (3, 8) (8, 3)\nlog base 2 of 8: 3.0\nbase 2 outputs: [1, 2, 4, 8]\nbase 0.5 outputs: [1.0, 0.5, 0.25, 0.125]\npredictions: -1.0 4.0\nbase 1 outputs: [1.0, 1, 1]"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="014_exponential_and_logarithm.js"></script>
+</body>
+</html>

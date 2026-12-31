@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A band catches every late term</title>
+<meta name="viz:lesson" content="037">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/037_real_numbers_sequences_and_completeness.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Every positive tolerance must admit a threshold after which every term stays inside the band.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>A band catches every late term</h1>
+  <p class="viz-idea">Every positive tolerance must admit a threshold after which every term stays inside the band.</p>
+  <p class="viz-lesson">Belongs to lesson 037, <i>Real numbers sequences and completeness</i>, the part "the definition of convergence"
+    (<code>prereq/lessons/05_calculus/037_real_numbers_sequences_and_completeness.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nimport math\n\ndef a(n):\n    return Fraction(1, n)\ndef N_for(eps):\n    return math.floor(1 / eps) + 1\nfor eps in [Fraction(1, 4), Fraction(1, 10), Fraction(1, 20), Fraction(1, 5)]:\n    N = N_for(eps)\n    print(f\"eps={float(eps):.3f} N={N} error={float(a(N)):.6f} previous_passes={a(N-1) < eps}\")\nprint(\"alternating errors:\", abs((-1)**99), abs((-1)**100))", "out": "eps=0.250 N=5 error=0.200000 previous_passes=False\neps=0.100 N=11 error=0.090909 previous_passes=False\neps=0.050 N=21 error=0.047619 previous_passes=False\neps=0.200 N=6 error=0.166667 previous_passes=False\nalternating errors: 1 1"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="037_sequence_epsilon_band.js"></script>
+</body>
+</html>

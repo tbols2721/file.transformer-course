@@ -1,0 +1,77 @@
+/* Moving pictures for the prerequisite course: one dark theme for every page. */
+:root {
+  --bg: #0f1218; --panel: #171b24; --panel2: #1e2430; --line: #2a3140;
+  --text: #e6e9ef; --dim: #9aa4b5; --blue: #58a6ff; --teal: #3fc1a5; --yellow: #f2cc60;
+  --orange: #f0883e; --red: #ff6b6b; --pink: #f778ba; --purple: #b392f0; --green: #7ee787;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body.viz-page, body:has(> .viz-main) { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+a { color: var(--blue); }
+code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.viz-head { padding: 12px 22px 6px; border-bottom: 1px solid var(--line); flex: none; }
+.viz-head h1 { margin: 4px 0 2px; font-size: 1.45rem; font-weight: 650; }
+.viz-back { font-size: 0.85rem; color: var(--dim); text-decoration: none; }
+.viz-idea { margin: 2px 0; color: var(--text); max-width: 70ch; }
+.viz-lesson { margin: 2px 0 6px; color: var(--dim); font-size: 0.9rem; }
+.viz-main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 0; flex: 1; min-height: 0; }
+/* the stage: the picture on top, the read-outs in a strip under it, so that numbers never cover the picture */
+.viz-stage { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; min-width: 0; border-right: 1px solid var(--line); }
+.viz-stage > canvas, .viz-stage > .viz-3d { width: 100%; height: 100%; min-height: 0; display: block; overflow: hidden; }
+.viz-3d { position: relative; }
+.viz-3d canvas { width: 100%; height: 100%; display: block; }
+.viz-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.viz-overlay span { position: absolute; transform: translate(-50%, -50%); font-size: 0.85rem; white-space: nowrap;
+  text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.viz-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2px 22px; padding: 8px 16px;
+  border-top: 1px solid var(--line); background: var(--panel); font-size: 0.9rem; }
+.viz-readouts:empty { display: none; }
+.viz-readouts div { display: flex; gap: 10px; justify-content: space-between; }
+.viz-readouts .k { color: var(--dim); }
+.viz-readouts .v { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.viz-side { background: var(--panel); padding: 14px 16px 30px; overflow-y: auto; min-height: 0; }
+.viz-side h2 { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 18px 0 6px; }
+.viz-side h2:first-child { margin-top: 0; }
+.viz-step-title { font-weight: 650; font-size: 1.05rem; margin: 2px 0 6px; }
+.viz-step-see { margin: 0 0 8px; }
+.viz-step-say { margin: 0 0 10px; padding: 8px 10px; border-left: 3px solid var(--yellow); background: var(--panel2); border-radius: 0 6px 6px 0; }
+.viz-step-say b { color: var(--yellow); font-weight: 600; }
+.viz-nav { display: flex; align-items: center; gap: 8px; }
+.viz-nav .count { color: var(--dim); font-size: 0.85rem; margin-left: auto; }
+button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 12px; cursor: pointer; }
+button:hover { border-color: var(--blue); }
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: #1f4f8f; border-color: #2f6fc0; }
+.viz-control { margin: 8px 0; }
+.viz-control label { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--dim); }
+.viz-control label .val { color: var(--text); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.viz-control input[type=range] { width: 100%; accent-color: var(--blue); }
+.viz-control select { font: inherit; width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
+.viz-q { margin: 8px 0 12px; padding: 8px 10px; background: var(--panel2); border-radius: 6px; }
+.viz-q p { margin: 0 0 6px; }
+.viz-q input[type=text] { font: inherit; width: 8.5em; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.viz-q .answer { margin-top: 6px; display: none; }
+.viz-q.revealed .answer { display: block; }
+.viz-q .ok { color: var(--green); } .viz-q .no { color: var(--orange); }
+.viz-python summary { cursor: pointer; color: var(--dim); margin-top: 18px; }
+.viz-python pre { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; font-size: 0.85rem; }
+.viz-note { color: var(--dim); font-size: 0.85rem; }
+.viz-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; color: var(--dim); }
+/* gallery */
+.viz-gallery { padding: 8px 22px 40px; max-width: 1200px; }
+.viz-gallery h2 { margin: 26px 0 8px; font-size: 1.1rem; }
+.viz-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.viz-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: var(--text); }
+.viz-card:hover { border-color: var(--blue); }
+.viz-card .n { color: var(--dim); font-size: 0.8rem; }
+.viz-card .t { font-weight: 650; margin: 2px 0 4px; }
+.viz-card .d { color: var(--dim); font-size: 0.9rem; }
+.viz-card .tag { display: inline-block; font-size: 0.72rem; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; color: var(--dim); margin-top: 6px; }
+/* A narrow window, or one that is taller than it is wide: the picture takes the full width and the steps go under it. */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  body.viz-page, body:has(> .viz-main) { display: block; height: auto; overflow: auto; }
+  .viz-main { display: block; } .viz-stage { height: 60vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  .viz-side { overflow-y: visible; }
+}

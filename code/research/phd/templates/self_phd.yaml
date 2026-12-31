@@ -1,0 +1,171 @@
+# Self-directed PhD plan (PhD research 4).
+# Copy: .venv/bin/python code/research/phd/self_phd_plan.py --init   -> work/phd/self_phd.yaml
+# Replace every placeholder value, then run the script with no flags: it lists any field still unfilled.
+# Every path is relative to the repository root. Evidence options:
+#   min_words N | min_entries N (list items or table rows) | contains [strings] | differs_from <file>
+# A filled file must contain no unfilled-template markers (the script lists what it looks for).
+
+person:
+  name: TODO
+  hours_per_week: 20            # sustained research hours you can keep for 30 months, not your best week
+
+start_date: 2026-11-01          # month 0: the day G0 is due
+duration_months: 30             # 24-36; the last gate (the defense) falls here
+
+thesis: >-
+  TODO one sentence that the three projects jointly support, naming the phenomenon, the regime
+  and the kind of evidence
+
+reading:
+  papers_year1: 100
+  papers_per_month_after: 4
+  log: work/phd/reading_log.md
+
+compute:
+  overhead: 1.5                 # assumption: setup, evaluation, failed and repeated runs
+  spark_hours_ceiling: 300      # your local budget over the whole program
+  cloud_usd_ceiling: 250        # the most you will spend on rented GPUs in total
+  machines:
+    spark:
+      tok_per_s: 63500
+      usd_per_hour: 0
+      source: "AUTHORING canonical number: Ch28 s28.8, 10M lab-GPT config, eager bf16, cumulative timing"
+    h100:
+      tok_per_s: 86000
+      usd_per_hour: 5.15
+      source: "Ch34 s34.7: 100M lab GPT, 100 steps, batch 32x1024; $5.15/h historical Brev quote (2026-10-06); requote before renting"
+
+projects:
+  - id: P1
+    title: TODO
+    question: TODO
+    contribution: TODO
+    chapters: [36, 37, 47, 52]
+    start_month: 0
+    end_month: 14
+    outputs: ["public write-up", "workshop paper", "arXiv note"]
+    kill_rule: TODO
+    jobs:
+      - {name: pilot, machine: spark, runs: 12, tokens_per_run: 20000000}
+  - id: P2
+    title: TODO
+    question: TODO
+    contribution: TODO
+    chapters: [56, 57]
+    start_month: 10
+    end_month: 24
+    outputs: ["measurement report", "open-source contribution"]
+    kill_rule: TODO
+    jobs:
+      - {name: pilot, machine: spark, runs: 20, minutes_per_run: 5}
+  - id: P3
+    title: TODO
+    question: TODO
+    contribution: TODO
+    chapters: [58, 59, 60, 61, 62, 63]
+    start_month: 16
+    end_month: 30
+    outputs: ["released eval", "paper"]
+    kill_rule: TODO
+    jobs:
+      - {name: pilot, machine: spark, runs: 12, minutes_per_run: 20}
+
+advisors:
+  - {role: "AI mentor (daily critique)", who: "Claude or Codex via MENTOR.md", cadence: "after every experiment", bring: "log entry, abstract, results table"}
+  - {role: "human mentor", who: TODO, cadence: "quarterly, 30 minutes", bring: "one-page memo with one specific question"}
+  - {role: "reading group", who: TODO, cadence: weekly, bring: "one question per paper"}
+  - {role: "external examiners", who: TODO, cadence: "annual review and defense", bring: "the annual review and its evidence links"}
+
+gates:
+  - id: G0
+    name: Matriculation
+    analogue: "enrolment; first advisor meeting"
+    month: 0
+    chapters: [38, 64]
+    checked_by: "script"
+    evidence:
+      - work/phd/self_phd.yaml
+      - {path: work/phd/thesis_statement.md, min_words: 150, differs_from: runs/research/reference/phd/part4/thesis_statement.md}
+      - {path: work/phd/standards.md, min_words: 200}
+      - {path: work/phd/log.md, contains: ["Prediction"]}
+  - id: G1
+    name: Reading checkpoint
+    analogue: "first-term coursework and literature survey"
+    month: 3
+    chapters: [47, 48]
+    checked_by: "script + AI mentor"
+    evidence:
+      - {path: work/phd/reading_log.md, min_entries: 25}
+      - {path: work/phd/literature_review.md, min_words: 1500}
+  - id: G2
+    name: Qualifying exam
+    analogue: "quals / candidacy exam"
+    month: 6
+    chapters: ["0-46", "58-63"]
+    checked_by: "script + one external examiner"
+    evidence:
+      - {path: work/chapters/ch38/skills.md, contains: ["Think"]}
+      - runs/capstone/NOTES.md
+      - {path: work/chapters/ch58/log.md, contains: ["Prediction"]}
+      - {path: work/chapters/ch63/log.md, contains: ["Prediction"]}
+      - {path: work/phd/quals/written.md, min_words: 2000}
+      - {path: work/phd/quals/oral.md, contains: ["rubric"]}
+      - {path: work/phd/quals/examiner.md, contains: ["Examiner:"]}
+  - id: G3
+    name: Thesis proposal
+    analogue: "proposal defense"
+    month: 9
+    chapters: [52, 63]
+    checked_by: "script + external critique with written response"
+    evidence:
+      - {path: work/phd/proposal.md, min_words: 2500}
+      - {path: work/phd/P1/plan.md, min_words: 400}
+      - {path: work/phd/proposal_review.md, contains: ["Response"]}
+  - id: G4
+    name: First annual review
+    analogue: "annual progress review with the committee"
+    month: 12
+    chapters: [49, 50, 54]
+    checked_by: "external examiner"
+    evidence:
+      - {path: work/phd/annual_review_1.md, min_words: 800, contains: ["External reviewer"]}
+      - {path: work/phd/reading_log.md, min_entries: 100}
+      - {path: work/phd/P1/public.md, contains: ["http"]}
+      - {path: work/phd/feedback_ledger.md, min_entries: 5}
+  - id: G5
+    name: Month-18 decision
+    analogue: "mid-candidacy review; go / change / leave"
+    kind: decision
+    month: 18
+    chapters: [53]
+    checked_by: "you, from the evidence; one external reader of the memo"
+    evidence:
+      - {path: work/phd/decision_m18.md, contains: ["Decision:"]}
+      - {path: work/phd/P1/submission.md, contains: ["http"]}
+      - {path: work/phd/P2/pilot.md, min_words: 300}
+    options:
+      - {choice: "Apply to PhD programs", when: "TODO your criterion"}
+      - {choice: "Apply to research labs", when: "TODO your criterion"}
+      - {choice: "Continue independently", when: "TODO your criterion"}
+  - id: G6
+    name: Second annual review
+    analogue: "annual review; publication record"
+    month: 24
+    chapters: [51, 55]
+    checked_by: "external examiner"
+    evidence:
+      - {path: work/phd/annual_review_2.md, min_words: 800, contains: ["External reviewer"]}
+      - {path: work/phd/P2/public.md, contains: ["http"]}
+      - {path: work/phd/reviewing_log.md, min_entries: 2}
+      - {path: work/phd/oss.md, contains: ["http"]}
+  - id: G7
+    name: Defense
+    analogue: "dissertation defense / viva"
+    month: 30
+    chapters: [50, 54]
+    checked_by: "two external examiners, in public"
+    evidence:
+      - {path: work/phd/defense/paper.md, contains: ["arxiv.org"]}
+      - {path: work/phd/defense/talk.md, contains: ["Questions"]}
+      - {path: work/phd/defense/examiners.md, min_entries: 2}
+      - {path: work/phd/P3/public.md, contains: ["http"]}

@@ -1,0 +1,25 @@
+# Evaluation card
+
+- Name, owner, version, creation date:
+- Decision this measurement informs:
+- Construct measured; nearby constructs explicitly outside scope:
+- Target population and sampling procedure:
+- Unit of analysis and independent resampling unit:
+- Item count, strata, groups and weighting:
+- Provenance and source hashes; permission to redistribute:
+- Human verification status; reviewer disagreements:
+- Training-data overlap audit, controls and unavailable corpora:
+- Holdout governance: who may inspect test answers and when:
+- Model and tokenizer revision; deployment identity:
+- Prompt template, thinking policy, response format:
+- Generation budget, precision, batch size, seed, temperature, top-p:
+- Scorer version, extraction/normalization contract, tests:
+- Judge model/rubric, invalid judgments, agreement audit:
+- Error, timeout and truncation treatment; cache policy:
+- Primary metric, slices, numerator and denominator:
+- Confidence interval method, resample count, seed and assumptions:
+- Paired comparison, multiplicity family, predeclared threshold:
+- Known failure modes and validity limits:
+- Reproduction command and immutable artifact locations:
+- Exact claim supported; claims this evidence does not support:
+- Next version trigger and retirement policy:

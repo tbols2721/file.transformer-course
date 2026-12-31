@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch the sample mean concentrate</title>
+<meta name="viz:lesson" content="058">
+<meta name="viz:lesson-path" content="prereq/lessons/06_probability/058_concentration_and_laws_of_large_numbers.md">
+<meta name="viz:unit" content="Probability">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Averages narrow around the population mean; in standard-error units their shape approaches the standard normal law.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Watch the sample mean concentrate</h1>
+  <p class="viz-idea">Averages narrow around the population mean; in standard-error units their shape approaches the standard normal law.</p>
+  <p class="viz-lesson">Belongs to lesson 058, <i>Concentration and laws of large numbers</i>, the parts "the law of large numbers, watched over many seeds" and "the central limit theorem, stated and tested"
+    (<code>prereq/lessons/06_probability/058_concentration_and_laws_of_large_numbers.md</code>). This histogram is one simulation with fixed seed 580 and 20003 repetitions, generated once from independent Bernoulli(0.3) draws.</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from math import sqrt\np, repeats, max_n, seed = 0.3, 20003, 200, 580\nmask, a = 0xffffffff, seed\ndef rng():\n    global a\n    a = (a + 0x6d2b79f5) & mask\n    t = ((a ^ (a >> 15)) * (a | 1)) & mask\n    t ^= (t + (((t ^ (t >> 7)) * (t | 61)) & mask)) & mask\n    return ((t ^ (t >> 14)) & mask) / 4294967296\nsizes = [1, 5, 30, 100, 200]\ncounts = {n: [0] * (n + 1) for n in sizes}\nfor _ in range(repeats):\n    k = 0\n    for n in range(1, max_n + 1):\n        k += rng() < p\n        if n in counts:\n            counts[n][k] += 1\nprint(\"seed\", seed, \"repeats\", repeats, \"p\", p)\nfor n, row in counts.items():\n    mean = sum(c * k / n for k, c in enumerate(row)) / repeats\n    sd = sqrt(sum(c * (k / n - mean)**2 for k, c in enumerate(row)) / repeats)\n    print(f\"n={n}: mean={mean:.6f} sd={sd:.6f} theory={sqrt(p * (1-p) / n):.6f}\")", "out": "seed 580 repeats 20003 p 0.3\nn=1: mean=0.293206 sd=0.455232 theory=0.458258\nn=5: mean=0.298075 sd=0.203479 theory=0.204939\nn=30: mean=0.299677 sd=0.083363 theory=0.083666\nn=100: mean=0.299643 sd=0.045897 theory=0.045826\nn=200: mean=0.299712 sd=0.032568 theory=0.032404"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="058_sample_mean_concentrates.js"></script>
+</body>
+</html>

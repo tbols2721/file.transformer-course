@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCA keeps the most variation along one line</title>
+<meta name="viz:lesson" content="029">
+<meta name="viz:lesson-path" content="prereq/lessons/03_linear_algebra/029_pca_conditioning_and_numerical_rank.md">
+<meta name="viz:unit" content="Linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Turn a line through the centered data: the direction that keeps the most variation also loses the least.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>PCA keeps the most variation along one line</h1>
+  <p class="viz-idea">Turn a line through the centered data: the direction that keeps the most variation also loses the least.</p>
+  <p class="viz-lesson">Belongs to lesson 029, <i>PCA conditioning and numerical rank</i>, the part "scores, projected variance, and why the best direction is an eigenvector"
+    (<code>prereq/lessons/03_linear_algebra/029_pca_conditioning_and_numerical_rank.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nC = [[-2, -2], [0, 2], [2, 0]]\nm = len(C)\nS = [[sum(row[i] * row[j] for row in C) / (m - 1) for j in range(2)] for i in range(2)]\ntotal = sum(x * x for row in C for x in row)\nprint(\"S =\", S, \" total squared size =\", total)\nfor degrees in [0, math.degrees(math.atan2(4, 3)), 135, 45]:\n    t = math.radians(degrees)\n    v = [math.cos(t), math.sin(t)]\n    scores = [sum(x * u for x, u in zip(row, v)) for row in C]\n    kept = sum(z * z for z in scores)\n    lost = sum(sum((row[j] - z * v[j]) ** 2 for j in range(2)) for row, z in zip(C, scores))\n    print(f\"phi={degrees:.6f}: kept/m={kept/m:.6f}, MSE={lost/m:.6f}, sum={(kept+lost)/m:.6f}, sample={kept/(m-1):.6f}\")\ntrace = S[0][0] + S[1][1]\ndet = S[0][0] * S[1][1] - S[0][1] * S[1][0]\nlam = (trace + math.sqrt(trace * trace - 4 * det)) / 2\nq = [S[0][1], lam - S[0][0]]\nnorm = math.hypot(*q)\nq = [x / norm for x in q]\nprint(\"q1 =\", [round(x, 6) for x in q], \" lambda1 =\", f\"{lam:.6f}\")\nprint(\"principal angle =\", f\"{math.degrees(math.atan2(q[1], q[0])):.6f}\")", "out": "S = [[4.0, 2.0], [2.0, 4.0]]  total squared size = 16\nphi=0.000000: kept/m=2.666667, MSE=2.666667, sum=5.333333, sample=4.000000\nphi=53.130102: kept/m=3.946667, MSE=1.386667, sum=5.333333, sample=5.920000\nphi=135.000000: kept/m=1.333333, MSE=4.000000, sum=5.333333, sample=2.000000\nphi=45.000000: kept/m=4.000000, MSE=1.333333, sum=5.333333, sample=6.000000\nq1 = [0.707107, 0.707107]  lambda1 = 6.000000\nprincipal angle = 45.000000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="029_pca_principal_axis.js"></script>
+</body>
+</html>

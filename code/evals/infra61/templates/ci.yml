@@ -1,0 +1,44 @@
+name: CPU contracts and eval smoke
+'on':
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cpu-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  OMP_NUM_THREADS: '4'
+  CUDA_VISIBLE_DEVICES: ''
+  MPLCONFIGDIR: /tmp/ch61-mpl
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: .venv/bin/python -m pip install -r code/evals/infra61/requirements-ci.txt
+      - run: make -f code/evals/infra61/templates/Makefile lint test goldens
+      - name: Nightly tiny-model eval smoke
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: make -f code/evals/infra61/templates/Makefile eval-smoke OUT=work/chapters/ch61/nightly
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpu-evidence-${{ github.run_id }}
+          path: work/chapters/ch61/local/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-evidence-${{ github.run_id }}
+          path: work/chapters/ch61/nightly/
+          if-no-files-found: ignore

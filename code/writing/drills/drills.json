@@ -1,0 +1,542 @@
+[
+  {
+    "number": 1,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: Future access is prevented by the mask.",
+    "answer": "The mask prevents future access.",
+    "rule": "W1.1.1",
+    "reason": "Keep the established mask topic first.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 2,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: The decoder blocks future access in this implementation.",
+    "answer": "In this implementation, the decoder blocks future access.",
+    "rule": "W1.1.2",
+    "reason": "End with the restriction when that is the point.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 3,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: The encoder, after several preprocessing operations, receives tokens.",
+    "answer": "The encoder receives tokens after several preprocessing operations.",
+    "rule": "W1.1.3",
+    "reason": "Move the interruption after the main verb.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 4,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: We trained it, the tokenizer changed, and the plot is blue.",
+    "answer": "We trained the model with the revised tokenizer.",
+    "rule": "W1.1.4",
+    "reason": "Separate unrelated claims and name the model.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 5,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: Because the loss increased.",
+    "answer": "We stopped because the loss increased.",
+    "rule": "W1.2.1",
+    "reason": "The dependent clause needs a main clause.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 6,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: We performed an evaluation of the decoder.",
+    "answer": "We evaluated the decoder.",
+    "rule": "W1.2.2",
+    "reason": "Put the action in the verb.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 7,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: The set of models are small.",
+    "answer": "The set of models is small.",
+    "rule": "W1.2.3",
+    "reason": "Set is the singular head.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 8,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: We compared the adapter with the baseline after it converged.",
+    "answer": "After the adapter converged, we compared it with the baseline.",
+    "rule": "W1.2.4",
+    "reason": "This repair assumes the adapter converged; query the author otherwise.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 9,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: Using Adam, the loss decreased.",
+    "answer": "When we used Adam, the loss decreased.",
+    "rule": "W1.2.5",
+    "reason": "Loss cannot use an optimizer.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 10,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: We tokenize, training, and evaluation follows.",
+    "answer": "We tokenize, train, and evaluate.",
+    "rule": "W1.2.6",
+    "reason": "Coordinate verbs with the same grammatical role.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 11,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: Yesterday we train the model.",
+    "answer": "Yesterday we trained the model.",
+    "rule": "W1.3.1",
+    "reason": "Use past tense for the completed event.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 12,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: The checkpoint was corrupted during transfer.",
+    "answer": "The checkpoint was corrupted during transfer.",
+    "rule": "W1.3.2",
+    "reason": "Keep the passive if the cause is unknown; do not invent an actor.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 13,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: The result proves generalization everywhere.",
+    "answer": "The result supports generalization on this split.",
+    "rule": "W1.3.4",
+    "reason": "Narrow the inference to the observed scope.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 14,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: We trained transformer.",
+    "answer": "We trained a transformer.",
+    "rule": "W1.4.1",
+    "reason": "A singular common count noun needs a determiner.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 15,
+    "level": 1,
+    "prompt": "Identify the issue or justify keeping the construction. Constructed text: After training ended we saved logs weights and settings.",
+    "answer": "After training ended, we saved logs, weights, and settings.",
+    "rule": "W1.5.1",
+    "reason": "Mark the introductory clause and series.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 16,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Loss fell, accuracy stayed constant.",
+    "answer": "Loss fell, but accuracy stayed constant.",
+    "rule": "W1.2.1",
+    "reason": "Repair the comma splice and state the contrast.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 17,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We made a comparison of checkpoints.",
+    "answer": "We compared checkpoints.",
+    "rule": "W1.2.2",
+    "reason": "Replace the weak verb and action noun.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 18,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Each of the runs are complete.",
+    "answer": "Each of the runs is complete.",
+    "rule": "W1.2.3",
+    "reason": "Each takes singular agreement.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 19,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Neither the encoder nor the decoder converge.",
+    "answer": "Neither the encoder nor the decoder converges.",
+    "rule": "W1.2.3",
+    "reason": "Both coordinated alternatives are singular.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 20,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The tokenizer changed and loss rose. This surprised us.",
+    "answer": "The tokenizer changed and loss rose. The increase in loss surprised us.",
+    "rule": "W1.2.4",
+    "reason": "Name the observation; the intended referent must be verified.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 21,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We only evaluated the model on the held-out set.",
+    "answer": "We evaluated the model only on the held-out set.",
+    "rule": "W1.2.5",
+    "reason": "This repair assumes the restriction concerns the dataset.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 22,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Our latency is lower than the baseline.",
+    "answer": "Our latency is lower than the baseline's latency.",
+    "rule": "W1.2.6",
+    "reason": "Compare quantities of the same kind.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 23,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Section 3 described the method used yesterday.",
+    "answer": "Section 3 describes the method we used yesterday.",
+    "rule": "W1.3.1",
+    "reason": "Present document navigation can coexist with past procedure.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 24,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The exclusion decision was made by us.",
+    "answer": "We decided which runs to exclude.",
+    "rule": "W1.3.2",
+    "reason": "Make the responsible actor explicit; also report the criterion.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 25,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The present author implemented the model alone.",
+    "answer": "I implemented the model alone.",
+    "rule": "W1.3.3",
+    "reason": "Use first person if the institution permits it and the contribution is individual.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 26,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The method clearly improves performance.",
+    "answer": "The method reduced validation loss in this comparison.",
+    "rule": "W1.3.4",
+    "reason": "Replace emphasis with a scoped metric; add verified values separately.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 27,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We used a encoder and an decoder.",
+    "answer": "We used an encoder and a decoder.",
+    "rule": "W1.4.1",
+    "reason": "Choose articles by the next sound.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 28,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We trained a model. A model used tied embeddings.",
+    "answer": "We trained a model. The model used tied embeddings.",
+    "rule": "W1.4.2",
+    "reason": "The second mention retrieves the same instance.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 29,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We used an information from a training data.",
+    "answer": "We used information from training data.",
+    "rule": "W1.4.3",
+    "reason": "Both nouns have mass reference here.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 30,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We evaluated the GPT-2.",
+    "answer": "We evaluated GPT-2.",
+    "rule": "W1.4.4",
+    "reason": "The proper model name stands alone; a following common noun could require the article.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 31,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The mask is the topic. Future access is prevented by it.",
+    "answer": "The mask prevents future access.",
+    "rule": "W1.1.1",
+    "reason": "Keep the topic explicit and give it the action.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 32,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The key result is no leakage. Future access was blocked in our test.",
+    "answer": "In our test, the mask blocked future access.",
+    "rule": "W1.1.2",
+    "reason": "Put the key result in the stress position.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 33,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The model, despite the revised tokenizer and changed padding convention, converged.",
+    "answer": "The model converged despite the revised tokenizer and changed padding convention.",
+    "rule": "W1.1.3",
+    "reason": "Shorten subject–verb separation without losing the qualification.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 34,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We use Adam, the dataset contains text, and limitations follow.",
+    "answer": "We use Adam to optimize the model on the text dataset. The next paragraph states the limitations.",
+    "rule": "W1.1.4",
+    "reason": "Separate method from document navigation.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 35,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: We selected a checkpoint. A checkpoint had minimum validation loss.",
+    "answer": "We selected the checkpoint with minimum validation loss.",
+    "rule": "W1.4.2",
+    "reason": "Use a defining phrase to identify the selected instance.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 36,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The small noisy corpus contains code prose and tables.",
+    "answer": "The small, noisy corpus contains code, prose, and tables.",
+    "rule": "W1.5.1",
+    "reason": "Separate coordinate adjectives and list items.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 37,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The runs, which diverged, were excluded. Only diverged runs were excluded.",
+    "answer": "The runs that diverged were excluded.",
+    "rule": "W1.5.2",
+    "reason": "Remove supplementary commas when the clause selects a subset.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 38,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Loss fell, however, accuracy did not.",
+    "answer": "Loss fell; however, accuracy did not.",
+    "rule": "W1.5.3",
+    "reason": "However does not license a comma splice.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 39,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The run failed—the checkpoint survived.",
+    "answer": "The run failed, but the checkpoint survived.",
+    "rule": "W1.5.4",
+    "reason": "Apply the house dash preference without creating a splice.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 40,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The pre-trained model uses a pretrained tokenizer.",
+    "answer": "The pretrained model uses a pretrained tokenizer.",
+    "rule": "W1.5.5",
+    "reason": "Use one established spelling consistently.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 41,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The models output changed. The GPU's stopped.",
+    "answer": "The model's output changed. The GPUs stopped.",
+    "rule": "W1.5.6",
+    "reason": "Distinguish a singular possessive from an acronym plural.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 42,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Several optimizers, i.e. Adam and SGD, were candidates.",
+    "answer": "Several optimizers, e.g., Adam and SGD, were candidates.",
+    "rule": "W1.5.7",
+    "reason": "Use an example marker for a nonexhaustive list; define the acronym elsewhere.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 43,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: Training Setup And Results",
+    "answer": "Training setup and results",
+    "rule": "W1.5.8",
+    "reason": "Use sentence case for this heading; preserve proper names.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 44,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: The model  converged.",
+    "answer": "The model converged.",
+    "rule": "W1.5.9",
+    "reason": "Remove an unintended extra interword space.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 45,
+    "level": 2,
+    "prompt": "Repair the sentence without inventing evidence. Constructed text: 3 runs used 1e-3 and another used 10^-3.",
+    "answer": "Three runs used a learning rate of 0.001, and another used the same rate.",
+    "rule": "W1.6.1",
+    "reason": "Recast the numerical opener and standardize notation.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 46,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: The delay was 5-10ms. Accuracy was 90%.",
+    "answer": "The delay ranged from 5 ms to 10 ms. Accuracy was 90 %.",
+    "rule": "W1.6.2",
+    "reason": "Make range endpoints and unit spacing explicit.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 47,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: Accuracy rose from 80 % to 90 %. It rose by 10 %.",
+    "answer": "Accuracy rose from 80 % to 90 %, a gain of 10 percentage points. The relative increase was 12.5 %.",
+    "rule": "W1.6.3",
+    "reason": "Distinguish percentage points from a relative change.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 48,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: Mean score was 0.812734 ± 0.04. The spread is the sample standard deviation across seeds.",
+    "answer": "Mean score was 0.81. The sample standard deviation across seeds was 0.04.",
+    "rule": "W1.6.4",
+    "reason": "Do not imply unsupported display precision or omit the spread definition.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 49,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: We divide by d_k. Where d_k key dimension. The intended denominator is its square root.",
+    "answer": "Let d_k denote the key dimension. We divide by the square root of d_k.",
+    "rule": "W1.6.5",
+    "reason": "Repair the fragment and use the supplied mathematical intention.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 50,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: Loss curves. Better. Bands are sample standard deviations across seeds.",
+    "answer": "The curves show validation loss over training. Bands show sample standard deviations across seeds.",
+    "rule": "W1.6.6",
+    "reason": "Name the quantity and the uncertainty instead of asserting an undefined improvement.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 51,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: Our model wins. It is better. We measured lower mean latency at the same batch size.",
+    "answer": "Our model has lower mean latency than the baseline at the same batch size.",
+    "rule": "W1.7.1",
+    "reason": "Replace broad ranking with the measured comparison; preserve conditions.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 52,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: We found the optimal rate. We tested a finite grid.",
+    "answer": "We found the best learning rate among the tested settings. The grid does not establish a continuous optimum.",
+    "rule": "W1.7.2",
+    "reason": "Distinguish a search result from a mathematical optimum.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 53,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: SGD trained the model. The acronym means stochastic gradient descent.",
+    "answer": "Stochastic gradient descent (SGD) trained the model.",
+    "rule": "W1.7.3",
+    "reason": "Define the acronym where it first appears.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 54,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: In order to compare results, we used the same identical split. This was very useful.",
+    "answer": "To compare results, we used the same split.",
+    "rule": "W1.7.4",
+    "reason": "Remove redundancy and unsupported evaluation without deleting the control.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 55,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: Dropout effects loss. The encoder is comprised of layers.",
+    "answer": "Dropout affects loss. The encoder comprises layers.",
+    "rule": "W1.7.5",
+    "reason": "The first edit changes the wrong verb; the second applies a conservative house preference.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 56,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: The principle investigator tuned a parameter. The value was the learning rate selected before training.",
+    "answer": "The principal investigator selected the learning-rate hyperparameter before training.",
+    "rule": "W1.7.6",
+    "reason": "Choose principal for main and identify the optimization level.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 57,
+    "level": 3,
+    "prompt": "Rewrite the paragraph and preserve its experimental scope. Constructed text: We optimize the decoder. We analyse dev accuracy on the validation set.",
+    "answer": "We optimize the decoder. We analyze validation accuracy.",
+    "rule": "W1.7.7",
+    "reason": "Use consistent American spelling and one name for the split.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 58,
+    "level": 4,
+    "prompt": "Edit this complete constructed abstract. Give a claim ledger and identify any unsupported assertion: We changed a value. We used attention. The queries stayed fixed. The keys stayed fixed. We measured the output. This is important for interpretation. We do not change embeddings. We do not establish semantic explanation. The weights stayed fixed. The experiment is a controlled demonstration.",
+    "answer": "We study a controlled intervention in an attention computation. Holding queries and keys fixed preserves the attention weights. We change one value coordinate and measure the output response. The intervention therefore isolates the value pathway within this fixed computation. It does not simulate an embedding change, which would also affect queries and keys. The demonstration supports a local statement about information routing rather than a general claim about semantic explanation. Further interventions would need to separate matching changes from content changes.",
+    "rule": "W1.8.1",
+    "reason": "Organize the abstract around isolation of the value pathway and retain its limitation.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 59,
+    "level": 4,
+    "prompt": "Edit this complete constructed abstract. Give a claim ledger and identify any unsupported assertion: A mask is tested by us. It changes scores. Future positions are blocked. Output changes are measured. This proves safety. We alter a future value. Earlier outputs do not change in this example. The weights on future positions are zero. Generalization is clear. Training remains untested.",
+    "answer": "We test a causal mask by changing a future token value. The mask excludes future positions from the attention mixture. Their attention weights are zero, so the tested intervention leaves earlier outputs unchanged. The observation checks the intended routing restriction in this example. It does not establish safety or learned generalization. The experiment does not test training behavior. A broader evaluation would need additional inputs and a stated criterion for the property under investigation. We therefore report a local mechanism check with explicit limits.",
+    "rule": "W1.8.2",
+    "reason": "Build a mask–weights–outputs chain and remove unsupported safety and generalization claims.",
+    "provenance": "constructed"
+  },
+  {
+    "number": 60,
+    "level": 4,
+    "prompt": "Edit this complete constructed abstract. Give a claim ledger and identify any unsupported assertion: We performed an evaluation of sentences in a technical writing course and this was very useful. The sentences were looked at by us using a rule system, which improved them. The data is about grammar and style and it proves that clear writing is better. We used a linter and an editor, and significantly improved performance. The framework is optimal for every paper. We discuss results and limitations and future work. Using the rules, the abstract became more precise. This demonstrates the importance of our approach. Writers will record claims before revising their paragraphs. They will preserve quantities, comparisons, conditions, and limitations. Readers will paraphrase each version, and we will compare those interpretations against the recorded claims. This planned comparison has not yet produced observations. The checker cannot determine whether an edited sentence remains scientifically correct, so human review will remain necessary even when every warning disappears from its report.",
+    "answer": "We propose a sentence editing exercise for researchers who write about learning systems. The exercise separates grammatical repairs from changes to scientific claims. Writers first record the quantities, comparisons, conditions, and limitations that their drafts must preserve. They then revise subjects, verbs, modifiers, and references before inspecting terminology and punctuation. A small prose linter identifies patterns that warrant review, including long sentences and possible passive constructions. Its warnings are prompts for judgment rather than evidence that a sentence is wrong. Writers compare the revised passage with their claim ledger and explain every accepted change. The proposed assessment combines a comprehension check with an audit of preserved claims. It does not measure research quality or establish that shorter sentences always communicate better. A useful next study would compare reader interpretations before and after editing while keeping the underlying evidence fixed. Any claimed benefit would require observations from that comparison and review.",
+    "rule": "W1.8.3",
+    "reason": "Replace unsupported findings with a proposal and preserve that distinction throughout; verify all 150 words.",
+    "provenance": "constructed"
+  }
+]

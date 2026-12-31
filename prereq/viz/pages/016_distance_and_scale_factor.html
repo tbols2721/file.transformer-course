@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance and scale factor</title>
+<meta name="viz:lesson" content="016">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/016_geometry_distance_and_similarity.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Count one area in two ways to connect perpendicular lengths, squared distance and scaling.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Distance and scale factor</h1>
+  <p class="viz-idea">Count one area in two ways to connect perpendicular lengths, squared distance and scaling.</p>
+  <p class="viz-lesson">Belongs to lesson 016, <i>Geometry, distance and similarity</i>, the parts "one scale factor, and what it does to lengths, areas and volumes", "counting one area in two ways" and "from two points to a displacement, a distance and a squared distance"
+    (<code>prereq/lessons/02_algebra/016_geometry_distance_and_similarity.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\np, q = (-1, 2), (2, 6)\ndx, dy = q[0] - p[0], q[1] - p[1]\nprint(\"displacement:\", dx, dy)\nprint(\"squared distance:\", dx**2 + dy**2, \"distance:\", round(math.hypot(dx, dy), 6))\na, b = 3, 4\nouter = (a + b)**2\ntriangles = 4 * a * b // 2\nprint(\"outer:\", outer, \"four triangles:\", triangles, \"centre:\", outer - triangles)\nprint(\"leg squares:\", a*a, b*b, \"sum:\", a*a + b*b)\na, b, s = 2, 7, 3\nprint(\"old sides:\", a, b, \"area:\", a*b, \"perimeter:\", 2*(a+b))\nprint(\"new sides:\", s*a, s*b, \"area:\", s*s*a*b, \"perimeter:\", s*2*(a+b))\nprint(\"length factor:\", s, \"area factor:\", s*s)", "out": "displacement: 3 4\nsquared distance: 25 distance: 5.0\nouter: 49 four triangles: 24 centre: 25\nleg squares: 9 16 sum: 25\nold sides: 2 7 area: 14 perimeter: 18\nnew sides: 6 21 area: 126 perimeter: 54\nlength factor: 3 area factor: 9"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="016_distance_and_scale_factor.js"></script>
+</body>
+</html>

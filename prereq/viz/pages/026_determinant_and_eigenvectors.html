@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed area and eigen-directions</title>
+<meta name="viz:lesson" content="026">
+<meta name="viz:lesson-path" content="prereq/lessons/03_linear_algebra/026_determinants_and_eigenvalues.md">
+<meta name="viz:unit" content="Linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Watch a matrix change signed area, then find the input directions whose images stay on the same line.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Signed area and eigen-directions</h1>
+  <p class="viz-idea">Watch a matrix change signed area, then find the input directions whose images stay on the same line.</p>
+  <p class="viz-lesson">Belongs to lesson 026, <i>Determinants, eigenvalues and changes of basis</i>, the part "eigenvectors, the characteristic equation, and eigenspaces"
+    (<code>prereq/lessons/03_linear_algebra/026_determinants_and_eigenvalues.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\ndef det2(m):\n    (a, b), (c, d) = m\n    return a * d - b * c\ndef apply(m, v):\n    return tuple(sum(row[j] * v[j] for j in range(2)) for row in m)\nfor m in ([[2, 1], [0, 3]], [[-1, 0], [0, 1]]):\n    print(\"det =\", det2(m), \"area =\", abs(det2(m)))\nA = [[2, 1], [1, 2]]\ntrace = A[0][0] + A[1][1]\nroot = math.sqrt(trace * trace - 4 * det2(A))\nprint(\"eigenvalues =\", (trace + root) / 2, (trace - root) / 2)\nprint(\"det A =\", det2(A))\nfor degrees in (0, 45, -45):\n    theta = math.radians(degrees)\n    v = (math.cos(theta), math.sin(theta))\n    Av = apply(A, v)\n    length = math.hypot(*Av)\n    cosine = sum(v[i] * Av[i] for i in range(2)) / length\n    angle = math.degrees(math.acos(max(-1.0, min(1.0, cosine))))\n    print(f\"direction {degrees}: angle = {angle:.3f}, norm(Av) = {length:.3f}\")", "out": "det = 6 area = 6\ndet = -1 area = 1\neigenvalues = 3.0 1.0\ndet A = 3\ndirection 0: angle = 26.565, norm(Av) = 2.236\ndirection 45: angle = 0.000, norm(Av) = 3.000\ndirection -45: angle = 0.000, norm(Av) = 1.000"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="026_determinant_and_eigenvectors.js"></script>
+</body>
+</html>

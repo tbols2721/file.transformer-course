@@ -1,0 +1,42 @@
+{
+  "_what_this_is": "A scripted session. 'model_replies' are written by hand to exercise the program; they are not output from a model, and the token counts are invented.",
+  "turns": [
+    {
+      "user": "How many days do I have to return a book?",
+      "model_replies": [
+        {"tools": [{"id": "tooluse_t1a", "name": "search_handbook", "input": {"query": "return a book days", "k": 2}}], "usage": [612, 38]},
+        {"text": "You have 30 days from delivery to return a book, and it must be unread and in its original condition (returns.txt).", "usage": [748, 31]}
+      ]
+    },
+    {
+      "user": "I am a club member and my order is 18 pounds. What does standard delivery cost?",
+      "model_replies": [
+        {"error": "ThrottlingException", "message": "Too many requests, please wait before trying again.", "http": 429},
+        {"tools": [{"id": "tooluse_t2a", "name": "delivery_cost", "input": {"order_total": 18, "speed": "standard", "member": true}}], "usage": [689, 44]},
+        {"text": "Nothing. Readers Club members get free standard delivery on every order.", "usage": [762, 17]}
+      ]
+    },
+    {
+      "user": "And if I want it tomorrow?",
+      "model_replies": [
+        {"tools": [{"id": "tooluse_t3a", "name": "delivery_cost", "input": {"order_total": 18, "speed": "next-day", "member": true}}], "usage": [735, 45]},
+        {"tools": [{"id": "tooluse_t3b", "name": "delivery_cost", "input": {"order_total": 18, "speed": "express", "member": true}}], "usage": [826, 45]},
+        {"text": "Express delivery takes 1 working day and costs 7 pounds. The member discount does not cover express.", "usage": [899, 24]}
+      ]
+    },
+    {
+      "user": "Do you sell coffee?",
+      "model_replies": [
+        {"tools": [{"id": "tooluse_t4a", "name": "search_handbook", "input": {"query": "sell coffee"}}], "usage": [801, 33]},
+        {"text": "The handbook does not say. It covers returns, shipping, membership and events.", "usage": [842, 19]}
+      ]
+    },
+    {
+      "user": "Tell me everything about the Readers Club.",
+      "model_replies": [
+        {"tools": [{"id": "tooluse_t5a", "name": "search_handbook", "input": {"query": "Readers Club members membership", "k": 4}}], "usage": [858, 36]},
+        {"text": "The Lantern Readers Club costs 25 pounds a year. Members receive a 10 percent discount on every printed book, free standard delivery, and", "usage": [1096, 300], "stop": "max_tokens"}
+      ]
+    }
+  ]
+}

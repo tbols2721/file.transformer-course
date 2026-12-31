@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse mode: every use sends a contribution</title>
+<meta name="viz:lesson" content="046">
+<meta name="viz:lesson-path" content="prereq/lessons/05_calculus/046_multivariable_chain_rule_and_reverse_mode.md">
+<meta name="viz:unit" content="Calculus">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Store values forward, then send adjoints backward and add the contributions from every use of a value.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Reverse mode: every use sends a contribution</h1>
+  <p class="viz-idea">Store values forward, then send adjoints backward and add the contributions from every use of a value.</p>
+  <p class="viz-lesson">Belongs to lesson 046, <i>The multivariable chain rule and reverse mode</i>, the part "Step by step: reverse mode by hand on a graph with a shared value"
+    (<code>prereq/lessons/05_calculus/046_multivariable_chain_rule_and_reverse_mode.md</code>). The graph has one input x; the multiplier in r = 3q stays fixed. During the reverse pass, circle labels show adjoints.</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "x = 2\nq = x * x\nr, s = 3 * q, q + x\nL = r + s\nnames = [\"x\", \"q\", \"r\", \"s\", \"L\"]\nvalues = [x, q, r, s, L]\nparents = [(), ((0, x), (0, x)), ((1, 3),), ((1, 1), (0, 1)), ((2, 1), (3, 1))]\nadjoints = [0] * len(values)\nadjoints[-1] = 1\nprint(\"values:\", dict(zip(names, values)))\nprint(\"seed:\", adjoints)\nfor child in range(len(values) - 1, -1, -1):\n    for parent, local_derivative in parents[child]:\n        adjoints[parent] += adjoints[child] * local_derivative\n    print(\"after\", names[child], adjoints)\nprint(\"direct dL/dx:\", 8 * x + 1)", "out": "values: {'x': 2, 'q': 4, 'r': 12, 's': 6, 'L': 18}\nseed: [0, 0, 0, 0, 1]\nafter L [0, 0, 1, 1, 1]\nafter s [1, 1, 1, 1, 1]\nafter r [1, 4, 1, 1, 1]\nafter q [17, 4, 1, 1, 1]\nafter x [17, 4, 1, 1, 1]\ndirect dL/dx: 17"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="046_reverse_mode_graph.js"></script>
+</body>
+</html>

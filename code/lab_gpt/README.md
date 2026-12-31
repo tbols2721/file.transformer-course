@@ -1,0 +1,3 @@
+Reference solution for Chapter 19 (`tutorial/19_build_a_modern_gpt.md`): `my_gpt.py` (RMSNorm, RoPE, GQA + KV cache, SwiGLU, GPT, sampling), `train_gpt.py` (char-level data + AdamW/warmup/cosine/bf16 training with checkpoints), `generate.py`, `look_inside.py`, and `checkpoints.py` (automatic checker for steps 1-8; `test_my_gpt.py` runs it under pytest).
+Run: `cd code/lab_gpt && OMP_NUM_THREADS=4 ../../.venv/bin/python train_gpt.py` (about 2.5 min on CPU, writes `ckpt/best.pt`), then `python generate.py --top-k 10`, `python generate.py --bench`, `python look_inside.py`.
+Check your own build: copy `checkpoints.py` next to your `my_gpt.py` and run `python checkpoints.py 8`.

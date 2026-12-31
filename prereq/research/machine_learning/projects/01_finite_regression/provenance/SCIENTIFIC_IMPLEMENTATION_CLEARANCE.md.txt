@@ -1,0 +1,202 @@
+# Independent checked-source scientific implementation clearance
+
+Reviewed 2026-10-04 on Linux `example-gpu-host`, local Codex CLI.
+
+**ACCEPTED for pre-study implementation/protocol clearance at inventory
+`6b103ab94c16acbe1e659057998c9c14b1cf24206b1829355927e892afa0405e`.**
+No unresolved mathematical, protocol, fixed-control, import-provenance or stored
+record/replay blocker remains within the declared local-source boundary.
+This receipt does **not** authorize principal execution or claim a generated
+principal stream, completed study, canonical publication or delivered count.
+Separate coordinator execution authorization remains required at these exact
+source, plan, settings and independent-review hashes before the guarded runner
+may generate the proposed principal roles.
+
+The [earlier rejected candidate review](SCIENTIFIC_IMPLEMENTATION_REVIEW.md)
+remains historical and unchanged. It rejected inventory `7bb3d23b...` after
+independently reproducing stale-cache and import-time source relabeling defects.
+All original evidence and support scripts remain preserved. The reviewer verified
+the [archived inventory](pre-source-loader-fix/SCIENTIFIC_SOURCE_INVENTORY.json)
+still hashes to `7bb3d23b51b2484c736e8e0e64734d6bc516972850109d876a101954506c6029`
+and all 12 archived scientific/QR bytes match its source map; historical protocol
+bytes use `.md.txt` solely to avoid registration as active teaching.
+
+## Current frozen binding
+
+The [current candidate inventory](../projects/01_finite_regression/SCIENTIFIC_SOURCE_INVENTORY.json)
+has 13 complete source keys and a separately named map of the 12 Python sources
+actually compiled/executed. Those execution hashes exactly equal the Python
+subset of the complete source map. Protocol is source-bound and is not executable.
+All live hashes matched independently before and after the development audits.
+The inventory's candidate booleans do not themselves establish this acceptance;
+this separate independent receipt supplies the judgment.
+
+| Scientific key | SHA256 |
+|---|---|
+| PROTOCOL.md | `45d2804d57d1fd4374805b9686bceb5bd891a5c9f608a5ba8e59f8e642306e3f` |
+| accepted_qr/qr.py | `16420c045026df107607f8b10985b84e2d2cc132e0ca6e7ee82e741a368bfd1f` |
+| data.py | `c2aec9ae72b8610eb1d3dfd512970213df7636111674182fcfc39a65815fd5d8` |
+| experiment.py | `556128455caf2dbd8c2e23bb9edefeabac08fdfa41513838de9ffbcf844f88e0` |
+| inventory.py | `75629c92084d4536dc49b08baad0c69d9c1991a5148dfa0d0e10c099d618f1de` |
+| models.py | `470e97524c313b5d17f0e9fdc5303c536bcc7e6e92ab15f72327978dc2f1f868` |
+| preflight.py | `151119e5db62427b1a82646235832456a2bbc543e57347654bf6ba9c8ed8c1a3` |
+| risk.py | `49c2aa4dad59b27940119d06fe6d9f64137532a07987b38d374cdae2bec28876` |
+| runner.py | `9115ee5fdf0d060885549f3becadacf6f7a2c5d2e57a8b88fa3efa0de0af746a` |
+| source_loader.py | `e936309dcb37c7610a281323394dce2b16f13911fc694a2793e22deb8cbd6a19` |
+| test_project.py | `8d3311faa440aac1ad7f0def5bbc9a542cdca10169bbfd7e398b694920ab1cd0` |
+| verify.py | `b6b732ceb2b9907d0352257829a9822ca07ae61259a24b810adb23bff9736b9b` |
+| workflow.py | `67f454c6d5a70c323e081e2edfdbf4678fc7eb9ddd4cfea12c9970b3387b7c15` |
+
+The separately bound [plan](../../REMAINING_ML_PLAN.md) remains
+`1dc765ffcf68a9bb7a968e5138ee5b116effeaec7d57af6c9e0fe549ffcf805d`.
+Principal settings remain the declared study ID, exact six-point law, training
+60/seed 77101, validation 60/seed 77202, delayed test 738/seed 77303, delta .05,
+clipped normalized squared loss and declaration-order validation ties/no refit.
+These are ungenerated specifications, not observed results.
+
+The current lessons and JS were independently rehashed and remain at the accepted
+[teaching/desktop review](teaching_JS_review.md) hashes. The checked-source change
+does not alter their mathematics or native controls; no unrelated browser rerun
+or original scientific experiment was needed.
+
+## Loader and source-diff judgment
+
+The reviewer read the complete new loader, every entry shim, scientific changes,
+version 3 protocol amendment and added tests. After removing the entry wrapper
+and indentation for comparison, data/risk numerical bodies are identical to the
+rejected candidate. Changes elsewhere replace the old QR/cache import and
+post-import markers, add the loader to the explicit namespace, and carry/check
+actual compiled-source hashes in seals, records and preflight. Task, objective,
+role/support contracts, solver policy, approval fields, selection, test delay,
+failure policy and bound arithmetic are unchanged.
+
+Entry shims read loader bytes, pass those exact bytes to `compile`/`exec`, and
+check loader disk bytes immediately afterward. Bootstrap captures the complete
+local source set, including loader, QR and protocol, before initializing backends.
+It evicts pre-existing local backend/QR objects, directly compiles the captured
+bytes, attaches their source identity and records the hashes of bytes passed to
+the compiler. The loader checks the complete captured set after each execution
+and at complete initialization. Partial backends are removed on failure.
+Calling an entry shim does not invoke test/study main functions or factories
+while their definitions are being initialized.
+
+The executed-source check requires the complete Python subset and the same bound
+module objects in `sys.modules`. Seals recompute this binding and complete
+selection state. Runner entry, pre-output, pre-factory and arithmetic phases
+continue checking current bytes against the captured execution closure. Complete
+record replay also requires the stored execution map to match that closure.
+An ordinary post-import disk hash is no longer treated as proof of execution.
+
+This is a local reviewed-source workflow boundary, not signed authentication or
+a security barrier against deliberate interpreter/function/loader-state mutation.
+Installed standard-library/NumPy dependencies are recorded by runtime identity;
+their entire installed binary/source closure is not certified by the local hash
+map. The trusted entry/interpreter remains part of that stated boundary.
+
+## Independent execution results
+
+The reviewer reran the original 102 fixed-runner checks, adding three checks for
+the execution map and its tampering: **105 named independent checks passed**, with
+`random.Random` forbidden throughout. Independent exact hand oracles, different
+from the author's main fixture, remain constant `5/2`, affine `[3/2,1]`, training
+SSE 5 and 3; validation normalized means `13/64` and `9/64`; selected affine test
+mean `1/64`; ideal finite-law normalized risk `5/64`. The audit separately compares
+exact Fraction risk of recorded float-evaluated predictions. It imports the
+candidate to measure behavior, not to derive these mathematical constants.
+
+The same actual runner/writer paths passed exclusive output refusal before any
+additional factory, persisted seal before delayed test, exactly-once role counts,
+strict finite JSON, full stored-data replay, preserved caller data, diverse record
+tampering, and both source/execution-map rejection. Actual rank failure retained
+the completed constant before validation/test; a failed delayed factory counted
+one access without retry; owned-copy mutation stopped before later roles;
+nonfinite late state retained the last finite completed journal. Saved partial
+records are independently inspected failure evidence; they do not pass the
+successful-complete-record verifier. Storage I/O durability remains unpromised.
+
+Byte-preserving relocation to a temporary future
+`research/machine_learning/projects/01_finite_regression` root preserved all 13
+stable keys and replayed the complete fixed control record without PRNG. The
+accepted QR and separately declared root-relative staged plan were copied
+exactly. Current replay requires that plan location/declaration and scientific
+bytes remain preserved; changing either requires its own reviewed amendment.
+
+A fresh, separately expressed [provenance audit](scientific-implementation/v3/import_provenance_audit_v3.py)
+passed **10 independent temporary-copy scenarios**, with no PRNG:
+
+- Normal same-size/same-timestamp stale QR, risk and loader caches were ignored;
+  hand coefficients and bounded loss matched current source, and all 12 actual
+  execution hashes equaled the frozen map.
+- A pre-existing fake risk module was replaced by the checked closure.
+- The original risk divisor-change reproduction, plus QR and loader self-source
+  changes, were rejected during initialization; no partial backends survived.
+- A missing reviewed closure file rejected initialization.
+- Replacement of a bound backend after initialization rejected before output
+  or factory.
+- Source drift introduced by the tiny train factory stopped at the constant-fit
+  phase, with no completed candidate and zero validation/test calls.
+
+The original cache/drift blockers are therefore independently resolved at this
+hash. Preserved old probe outputs remain genuine rejection evidence for 7bb3,
+not current failures or retroactively relabeled passes.
+
+| Durable current reviewer artifact | SHA256 |
+|---|---|
+| [105-check script](scientific-implementation/v3/independent_audit_v3.py) | `7ea75e341651365dc6231b08de61b24e11207354de8bf5cbcb0c87ac771ae863` |
+| [105-check evidence](scientific-implementation/v3/audit-evidence.json) | `99e1bda21777227beeb18bc49ee569d7d54b9c156d5cfd1b85eceaa371877e3b` |
+| [Complete fixed development record](scientific-implementation/v3/independent-development-record.json) | `6b12be7268dad0015a99113129f98cd26be0e6ff994f81f550e9c2911073bc79` |
+| [Provenance script](scientific-implementation/v3/import_provenance_audit_v3.py) | `6352484fe72a71393f2660be7f2229c41e42b9d5a60b19b3f7a595243dd7367a` |
+| [10-scenario provenance evidence](scientific-implementation/v3/import-provenance-evidence-v3.json) | `edd23cd1212eedafa3334912728f9140adb05b936aab05f2b0eadfc053d86954` |
+| [Rank failure](scientific-implementation/v3/rank-failure.json) | `5b73ca956c8111aff0397a82725d8b5089e2b7f860eaecefaa1bf4c4dbe30295` |
+| [Test-factory failure](scientific-implementation/v3/test-factory-failure.json) | `14b5200e745c6cf11bbfbd722d76ab93167cdbf9a64b8b0f799df29c009adb39` |
+| [Owned mutation](scientific-implementation/v3/owned-mutation-failure.json) | `c13bbc4a4807a3299dcf3905fff721080bea8a536b49c3bfa8bdcab8af72c790` |
+| [Serialization fallback](scientific-implementation/v3/serialization-failure.json) | `f79cc767cf132328d0afeb94ea03cebaa75abbaf582bba948764cae3ad00041f` |
+
+All **21** author Python methods were independently rerun with existing Python-B
+from both the repository root and `/tmp`: both passed, no skips/expected failures.
+The three added methods are `test_checked_bytes_ignore_timestamp_QR_and_backend_caches`,
+`test_checked_closure_replaces_preexisting_sysmodules`, and
+`test_source_change_during_backend_or_loader_exec_rejects`; the earlier review
+enumerates the other 18. The only generator unit fixture remains two separate
+development train rows at seed 88011. The reviewer audits/probes generate no rows
+randomly and make no valid principal call.
+
+The reviewer also executed `preflight.py --check` against the saved
+`/tmp/ml-first-development-preflight-checked-source-v3.json`, SHA256
+`c7466be6ff861d4e55e01083c31673abc7292e5e5ff95314eae2acff90d42a95`.
+The entire record matched: **13 comparisons and 36 actual controls**, all passing,
+including exact compiled-byte binding. Runtime was Python `3.14.8`, NumPy `2.5.3`,
+Linux `aarch64`. These counts are development evidence, not study counts.
+
+## Mathematical and statistical scope retained
+
+The earlier independent proof/24-solution audit and version 2 protocol scrutiny
+remain applicable; the diff introduces no new mathematics. Positive-mass
+conditional risk expands around the finite conditional mean; zero-mass displays
+are arbitrary and contribute no squared arithmetic. QR hand algebra rows remain
+separate from support-valid role data. The adapter delegates to unchanged accepted
+QR and preserves base float64/shape/ownership/range/scale-ratio and heuristic-rank
+contracts. Numerical rejection stops the study rather than choosing a fallback,
+reseed or retuned threshold.
+
+Only finite raw predictions clipped to `[0,4]` against supported targets in that
+range yield the declared squared/16 loss in `[0,1]`. Raw SSE/MSE stays separately
+named and unbounded. Training-only completed candidates, validation selection,
+fully validated canonical seal, consumed-before-call delayed test and selected-
+predictor-only test preserve the declared authority order. Exact population
+enumeration follows selected test and cannot tune fitting/selection choices.
+
+The Hoeffding interpretation conditions on **all** fitting, preprocessing,
+selection/settings/coefficients and randomness, then requires fresh independent
+iid test draws from the unchanged ideal law. The fixed future n=738 radius
+`0.049992407649266275` is specification arithmetic, not observed coverage.
+PRNG replay/distinct seeds/identities do not prove iid independence. No raw-MSE,
+post-test-choice, simultaneous-model, dependent/shifted-sample, risk-difference
+or continuous-class finite-PAC guarantee is accepted. Tiny fixed-control intervals
+remain arithmetic only, with statistical coverage explicitly disabled.
+
+The implementation/protocol gate is now cleared at the bound source inventory.
+The next distinct gate is coordinator execution authorization and an exact
+approval artifact binding this independent receipt. No principal 60/60/738
+streams, results or report were generated by this review, and no valid principal
+authorization was fabricated for testing.

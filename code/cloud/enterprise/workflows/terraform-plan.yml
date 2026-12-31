@@ -1,0 +1,95 @@
+# EXAMPLE ONLY. This file is NOT under .github/workflows/, so GitHub never runs it here.
+# In your infrastructure repository it would live at .github/workflows/terraform-plan.yml.
+#
+# Plan on every pull request: format check, validate, static analysis, then a read-only
+# `terraform plan` per environment, posted to the job summary for the reviewer to read.
+# No AWS keys exist anywhere: the job proves who it is with a GitHub OIDC token and
+# receives temporary credentials for the plan role.
+name: terraform-plan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - "app/**"
+      - ".github/workflows/terraform-*.yml"
+
+# The token gets only these permissions; every permission not listed is set to none.
+permissions:
+  id-token: write # allow the job to request the OIDC token
+  contents: read # allow actions/checkout to read the repository
+
+# One plan at a time per pull request; a newer push cancels the older run.
+concurrency:
+  group: terraform-plan-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  TF_IN_AUTOMATION: "1"
+  AWS_REGION: us-east-1
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      # Pin each action to a full commit SHA in a real repository (GitHub's
+      # secure-use guidance); version tags are shown here so you can read them.
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+      - name: Format check
+        run: terraform fmt -check -recursive terraform
+      - name: Validate every root without touching a backend
+        run: |
+          for root in terraform/environments/dev terraform/environments/stage terraform/environments/prod; do
+            terraform -chdir="$root" init -backend=false -input=false
+            terraform -chdir="$root" validate
+          done
+      - name: Static analysis (policy as code)
+        run: |
+          pipx run checkov --directory terraform --quiet --compact
+
+  plan:
+    needs: static-checks
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, stage, prod]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+          terraform_wrapper: false
+      - name: Get temporary AWS credentials for the plan role (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }} # a repository variable, not a secret
+          role-session-name: plan-pr-${{ github.event.pull_request.number }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Init with the environment's backend and the read-only role
+        working-directory: terraform/environments/${{ matrix.environment }}
+        run: |
+          ACCOUNT=$(sed -n 's/^account_id *= *"\([0-9]*\)"/\1/p' terraform.tfvars)
+          printf 'assume_role = { role_arn = "arn:aws:iam::%s:role/terraform-plan" }\n' "$ACCOUNT" > role.s3.tfbackend
+          terraform init -input=false \
+            -backend-config=${{ matrix.environment }}.s3.tfbackend \
+            -backend-config=role.s3.tfbackend
+      - name: Plan
+        id: plan
+        working-directory: terraform/environments/${{ matrix.environment }}
+        run: |
+          ACCOUNT=$(sed -n 's/^account_id *= *"\([0-9]*\)"/\1/p' terraform.tfvars)
+          set +e
+          terraform plan -input=false -lock-timeout=5m -detailed-exitcode -no-color \
+            -var="terraform_role_arn=arn:aws:iam::${ACCOUNT}:role/terraform-plan" \
+            -out=tfplan > plan.txt 2>&1
+          code=$?
+          set -e
+          # -detailed-exitcode: 0 = no changes, 1 = error, 2 = changes present
+          echo "exitcode=$code" >> "$GITHUB_OUTPUT"
+          { echo "### Plan for ${{ matrix.environment }} (exit code $code)"; echo '```'; tail -c 60000 plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 1 ]; then exit 1; fi

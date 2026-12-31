@@ -1,0 +1,22 @@
+# Local system hooks avoid implicit package installation; install pinned tools first.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff correctness
+        entry: .venv/bin/python -m ruff check --select E9,F63,F7,F82
+        language: system
+        types: [python]
+        files: ^code/evals/(infra61/|data_checks.py|test_ch61.py)
+      - id: black
+        name: Black formatting
+        entry: .venv/bin/python -m black --check
+        language: system
+        types: [python]
+        files: ^code/evals/(infra61/|data_checks.py|test_ch61.py)
+      - id: shellcheck
+        name: ShellCheck
+        entry: shellcheck
+        language: system
+        types: [shell]
+        files: ^code/evals/infra61/

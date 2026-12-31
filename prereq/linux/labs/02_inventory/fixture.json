@@ -1,0 +1,15 @@
+{
+  "description": "Authored relative filename bytes and independently chosen file sizes; sorted by byte value in the expected report.",
+  "files": [
+    {"hex": "2428746f75636820696e6a656374656429", "size": 1},
+    {"hex": "2d6e", "size": 2},
+    {"hex": "2e68696464656e", "size": 0},
+    {"hex": "5b2a5d", "size": 3},
+    {"hex": "6261636b5c736c617368", "size": 4},
+    {"hex": "627974652dff", "size": 5},
+    {"hex": "6c696e650a627265616b", "size": 6},
+    {"hex": "6e65737465642f706c61696e", "size": 7},
+    {"hex": "7461696c0a", "size": 8},
+    {"hex": "74776f20776f726473", "size": 9}
+  ]
+}

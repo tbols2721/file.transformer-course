@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving pictures for the prerequisite course</title>
+<link rel="stylesheet" href="lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <h1>Moving pictures for the prerequisite course</h1>
+  <p class="viz-idea">One idea per page, built up one step at a time. Each page has a guided walk with a line to say aloud at every step,
+    sliders to try your own values, questions to answer <i>before</i> you look, and a short Python program that reproduces the numbers.</p>
+  <p class="viz-lesson">How to use a page: read the lesson part it belongs to first and do its hand calculation. Then open the page, press <b>Next</b> (or the → key)
+    through the steps, answer the predict-first questions, and only then play with the sliders. Pages marked 3D can be turned by dragging.</p>
+</header>
+<main class="viz-gallery" id="gallery"></main>
+<script src="pages/manifest.js"></script>
+<script>
+(function () {
+  const root = document.getElementById('gallery'), pages = window.VIZ_PAGES || [], units = window.VIZ_UNITS || [];
+  if (!pages.length) { root.textContent = 'No pages are listed. Run code/prereq_steps/make_viz_index.py from the repository root.'; return; }
+  units.forEach(function (u) {
+    const mine = pages.filter(function (p) { return p.unit === u; }); if (!mine.length) return;
+    const h = document.createElement('h2'); h.textContent = u; root.appendChild(h);
+    const box = document.createElement('div'); box.className = 'viz-cards'; root.appendChild(box);
+    mine.forEach(function (p) {
+      const a = document.createElement('a'); a.className = 'viz-card'; a.href = 'pages/' + p.file;
+      const add = function (cls, text) { const d = document.createElement('div'); d.className = cls; d.textContent = text; a.appendChild(d); return d; };
+      add('n', 'lesson ' + p.lesson); add('t', p.title); add('d', p.idea);
+      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = p.kind === '3d' ? '3D: drag to turn' : '2D'; a.appendChild(tag);
+      box.appendChild(a);
+    });
+  });
+})();
+</script>
+</body>
+</html>

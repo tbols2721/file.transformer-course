@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A derivative travels with the values</title>
+<meta name="viz:lesson" content="DOC01">
+<meta name="viz:lesson-path" content="prereq/documents/01_automatic_differentiation/TUTORIAL.md">
+<meta name="viz:unit" content="Papers rebuilt">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Carry a value and a derivative through the same trace, then compare the derivative with a secant slope.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>A derivative travels with the values</h1>
+  <p class="viz-idea">Carry a value and a derivative through the same trace, then compare the derivative with a secant slope.</p>
+  <p class="viz-lesson">Belongs to lesson DOC01, <i>Automatic differentiation</i>, the part "forward mode, one row at a time"
+    (<code>prereq/documents/01_automatic_differentiation/TUTORIAL.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nv = [2.0, 5.0]\ndot = [1.0, 0.0]\nv += [math.log(v[0]), v[0] * v[1], math.sin(v[1])]\ndot += [dot[0] / v[0], dot[0] * v[1] + v[0] * dot[1], math.cos(v[1]) * dot[1]]\nv += [v[2] + v[3]]\ndot += [dot[2] + dot[3]]\nv += [v[5] - v[4]]\ndot += [dot[5] - dot[4]]\nfor name, value, tangent in zip((\"v-1\", \"v0\", \"v1\", \"v2\", \"v3\", \"v4\", \"v5\"), v, dot):\n    print(f\"{name}: {value:.6f} + {tangent:.6f} eps\")\nf = lambda x: math.log(x) + 5 * x - math.sin(5)\nfor h in (0.8, 0.1):\n    secant = (f(2 + h) - f(2)) / h\n    print(f\"h={h}: secant {secant:.6f}, error {secant - dot[-1]:.6f}\")", "out": "v-1: 2.000000 + 1.000000 eps\nv0: 5.000000 + 0.000000 eps\nv1: 0.693147 + 0.500000 eps\nv2: 10.000000 + 5.000000 eps\nv3: -0.958924 + 0.000000 eps\nv4: 10.693147 + 5.500000 eps\nv5: 11.652071 + 5.500000 eps\nh=0.8: secant 5.420590, error -0.079410\nh=0.1: secant 5.487902, error -0.012098"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="DOC01_dual_numbers_forward_mode.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einsum: keep an index or sum it</title>
+<meta name="viz:lesson" content="030">
+<meta name="viz:lesson-path" content="prereq/lessons/03_linear_algebra/030_tensors_shapes_and_contractions.md">
+<meta name="viz:unit" content="Linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Keep the output letters as axes, then multiply matching entries and sum over every letter that disappears.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Einsum: keep an index or sum it</h1>
+  <p class="viz-idea">Keep the output letters as axes, then multiply matching entries and sum over every letter that disappears.</p>
+  <p class="viz-lesson">Belongs to lesson 030, <i>Tensors shapes broadcasting and contractions</i>, the part "contractions and np.einsum, one index at a time"
+    (<code>prereq/lessons/03_linear_algebra/030_tensors_shapes_and_contractions.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "A = [[1, 2, 3], [4, 5, 6]]\nB = [[1, 0], [0, 1], [2, -1]]\nC = [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(2)] for i in range(2)]\nprint(\"ik,kj->ij:\", C, \"shape (2, 2), 3 multiplications per entry\")\nprint(\"C[0,0] products:\", [A[0][k] * B[k][0] for k in range(3)])\nu, v, w = [1, 2, 3], [4, 5], [1, 0, -1]\nprint(\"i,j->ij:\", [[a * b for b in v] for a in u])\nM = [[1, 2], [3, 4]]\nprint(\"ij->j:\", [sum(row[j] for row in M) for j in range(2)])\nprint(\"i,i->:\", sum(a * b for a, b in zip(u, w)))\nP, Q = M, [[0, 1], [2, 1]]\nprint(\"ij,jk->ik:\", [[sum(P[i][j] * Q[j][k] for j in range(2)) for k in range(2)] for i in range(2)])\nprint(\"ij,kj->ik:\", [[sum(P[i][j] * Q[k][j] for j in range(2)) for k in range(2)] for i in range(2)])", "out": "ik,kj->ij: [[7, -1], [16, -1]] shape (2, 2), 3 multiplications per entry\nC[0,0] products: [1, 0, 6]\ni,j->ij: [[4, 5], [8, 10], [12, 15]]\nij->j: [4, 6]\ni,i->: -2\nij,jk->ik: [[4, 3], [8, 7]]\nij,kj->ik: [[2, 4], [4, 10]]"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="030_einsum_index_picture.js"></script>
+</body>
+</html>

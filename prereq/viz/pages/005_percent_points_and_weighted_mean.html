@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percent, percentage points, and weighted means</title>
+<meta name="viz:lesson" content="005">
+<meta name="viz:lesson-path" content="prereq/lessons/01_foundations/005_ratios_percentages_and_units.md">
+<meta name="viz:unit" content="Foundations">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Name the whole before comparing percentages or combining batch accuracies.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Percent, percentage points, and weighted means</h1>
+  <p class="viz-idea">Name the whole before comparing percentages or combining batch accuracies.</p>
+  <p class="viz-lesson">Belongs to lesson 005, <i>Ratios, percentages and units</i>, the parts "percentages", "relative change and percentage points" and "arithmetic means and weights"
+    (<code>prereq/lessons/01_foundations/005_ratios_percentages_and_units.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\ncorrect, total = 18, 24\nprint(\"percent:\", Fraction(correct, total) * 100)\nold, new = 60, 75\nprint(\"points:\", new - old, \"relative percent:\", Fraction(new - old, old) * 100)\nbatch_sizes = [32, 32, 6]\nfor batch_correct in ([24, 24, 0], [16, 16, 3]):\n    rates = [Fraction(c, n) for c, n in zip(batch_correct, batch_sizes)]\n    mean_of_batches = sum(rates) / len(rates)\n    pooled = Fraction(sum(batch_correct), sum(batch_sizes))\n    print(\"correct:\", sum(batch_correct), \"total:\", sum(batch_sizes))\n    print(\"batch mean:\", mean_of_batches, \"pooled:\", pooled)\n    print(f\"percent: {float(mean_of_batches * 100):.2f} {float(pooled * 100):.2f}\")", "out": "percent: 75\npoints: 15 relative percent: 25\ncorrect: 48 total: 70\nbatch mean: 1/2 pooled: 24/35\npercent: 50.00 68.57\ncorrect: 35 total: 70\nbatch mean: 1/2 pooled: 1/2\npercent: 50.00 50.00"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="005_percent_points_and_weighted_mean.js"></script>
+</body>
+</html>

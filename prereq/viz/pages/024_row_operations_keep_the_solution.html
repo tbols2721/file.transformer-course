@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Row operations keep the solution</title>
+<meta name="viz:lesson" content="024">
+<meta name="viz:lesson-path" content="prereq/lessons/03_linear_algebra/024_elimination_and_linear_systems.md">
+<meta name="viz:unit" content="Linear algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Change the equations while keeping their common solutions, then read a singular system from its zero row.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Row operations keep the solution</h1>
+  <p class="viz-idea">Change the equations while keeping their common solutions, then read a singular system from its zero row.</p>
+  <p class="viz-lesson">Belongs to lesson 024, <i>Elimination linear systems and inverses</i>, the parts "the three row operations and why each one is safe", "Gaussian elimination and back substitution, one operation at a time" and "what a singular matrix does, and how elimination detects it"
+    (<code>prereq/lessons/03_linear_algebra/024_elimination_and_linear_systems.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction as F\nM = [[F(x) for x in row] for row in ((1, 2, 4), (3, 1, 7))]\ndef show(label, rows):\n    print(label, \"; \".join(\"[\" + \", \".join(str(x) for x in r[:2]) + \" | \" + str(r[2]) + \"]\" for r in rows))\nshow(\"original:\", M)\nshow(\"swap:\", M[::-1])\nshow(\"scale first:\", [[2 * x for x in M[0]], M[1]])\nM[1] = [b - 3 * a for a, b in zip(M[0], M[1])]\nshow(\"eliminate:\", M)\nM[1] = [-x / 5 for x in M[1]]\nshow(\"normalize:\", M)\nM[0] = [a - 2 * b for a, b in zip(M[0], M[1])]\nshow(\"reduce:\", M)\nfor rhs in (7, 6):\n    M = [[1, 2, 3], [2, 4, rhs]]\n    M[1] = [b - 2 * a for a, b in zip(M[0], M[1])]\n    show(\"singular rhs \" + str(rhs) + \":\", M)", "out": "original: [1, 2 | 4]; [3, 1 | 7]\nswap: [3, 1 | 7]; [1, 2 | 4]\nscale first: [2, 4 | 8]; [3, 1 | 7]\neliminate: [1, 2 | 4]; [0, -5 | -5]\nnormalize: [1, 2 | 4]; [0, 1 | 1]\nreduce: [1, 0 | 2]; [0, 1 | 1]\nsingular rhs 7: [1, 2 | 3]; [0, 0 | 1]\nsingular rhs 6: [1, 2 | 3]; [0, 0 | 0]"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="024_row_operations_keep_the_solution.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One fixed rule or the best of many</title>
+<meta name="viz:lesson" content="074">
+<meta name="viz:lesson-path" content="prereq/lessons/09_information_and_learning/074_finite_hypothesis_classes_uniform_convergence_and_erm.md">
+<meta name="viz:unit" content="Information and learning">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Choosing the lowest sample risk also selects luck, so a confidence bound must cover the whole class fixed before sampling.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>One fixed rule or the best of many</h1>
+  <p class="viz-idea">Choosing the lowest sample risk also selects luck, so a confidence bound must cover the whole class fixed before sampling.</p>
+  <p class="viz-lesson">Belongs to lesson 074, <i>Finite hypothesis classes, uniform convergence and ERM</i>, the part "from one fixed rule to one event covering all rules"
+    (<code>prereq/lessons/09_information_and_learning/074_finite_hypothesis_classes_uniform_convergence_and_erm.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\ntruth = [0.5, 0.375, 0.25, 0.375, 0.5]\nsample = [(2,0),(1,0),(3,1),(1,0),(3,0),(2,0),(1,0),(3,0)]\nloss = lambda theta, x, y: int(int(x >= theta) != y)\nrisks = [sum(loss(t,x,y) for x,y in sample)/8 for t in range(1,6)]\nwinner = min(range(5), key=lambda j: risks[j])\nprint('lesson risks:', risks, 'winner:', winner+1, 'gap:', risks[winner]-truth[winner])\nprint('max gap:', max(abs(e-t) for e,t in zip(risks,truth)), 'excess:', truth[winner]-min(truth))\nprint('radius n=8, n=200:', *(f'{math.sqrt(math.log(200)/(2*n)):.6f}' for n in (8,200)))\nprint('sufficient n, M=3 and M=5:', *(math.ceil(32*math.log(2*m/0.05)) for m in (3,5)))\ndef rng(a):\n    while True:\n        a = (a + 0x6D2B79F5) & 0xffffffff\n        t = ((a ^ (a >> 15)) * (a | 1)) & 0xffffffff\n        t ^= (t + (((t ^ (t >> 7)) * (t | 61)) & 0xffffffff)) & 0xffffffff\n        yield ((t ^ (t >> 14)) & 0xffffffff) / 4294967296\nrandom = rng(74)\nselected, fixed = [], []\nfor batch in range(256):\n    points = [(1+int(4*next(random)), next(random)) for _ in range(400)]\n    observations = [(x, int(x >= 3) ^ int(u < 0.25)) for x,u in points[:8]]\n    risks = [sum(loss(t,x,y) for x,y in observations)/8 for t in range(1,6)]\n    j = min(range(5), key=lambda j: risks[j])\n    selected.append(risks[j]-truth[j]); fixed.append(risks[2]-truth[2])\nprint('256 samples, n=8, mean selected and fixed gaps:', f'{sum(selected)/256:.6f}', f'{sum(fixed)/256:.6f}')", "out": "lesson risks: [0.875, 0.5, 0.25, 0.125, 0.125] winner: 4 gap: -0.25\nmax gap: 0.375 excess: 0.125\nradius n=8, n=200: 0.575452 0.115090\nsufficient n, M=3 and M=5: 154 170\n256 samples, n=8, mean selected and fixed gaps: -0.136719 -0.010254"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="074_one_rule_or_the_best_of_many.js"></script>
+</body>
+</html>

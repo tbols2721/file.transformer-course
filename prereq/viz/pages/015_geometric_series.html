@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric sums: add a bar, shrink the tail</title>
+<meta name="viz:lesson" content="015">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/015_sequences_sums_and_recurrences.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Add signed lengths to see when geometric partial sums approach a limit and when they fail to settle.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Geometric sums: add a bar, shrink the tail</h1>
+  <p class="viz-idea">Add signed lengths to see when geometric partial sums approach a limit and when they fail to settle.</p>
+  <p class="viz-lesson">Belongs to lesson 015, <i>Sequences sums and recurrences</i>, the part "Step by step: multiply, shift and subtract"
+    (<code>prereq/lessons/02_algebra/015_sequences_sums_and_recurrences.md</code>). The horizontal scale refits to the current sums; negative terms use separate lanes with no vertical numerical scale.</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nfor a, r, n in [(80, Fraction(1, 2), 4), (80, Fraction(1, 2), 5),\n                (80, Fraction(1, 2), 8), (1, Fraction(-1, 2), 6),\n                (80, Fraction(1), 6), (80, Fraction(3, 2), 6)]:\n    S = sum(Fraction(a) * r**k for k in range(n))\n    print(f\"a={a} r={r} n={n} S_n={S}\")\n    if abs(r) < 1:\n        limit = a / (1 - r)\n        tail = a * r**n / (1 - r)\n        print(f\"limit={limit} tail={tail}\")", "out": "a=80 r=1/2 n=4 S_n=150\nlimit=160 tail=10\na=80 r=1/2 n=5 S_n=155\nlimit=160 tail=5\na=80 r=1/2 n=8 S_n=1275/8\nlimit=160 tail=5/8\na=1 r=-1/2 n=6 S_n=21/32\nlimit=2/3 tail=1/96\na=80 r=1 n=6 S_n=480\na=80 r=3/2 n=6 S_n=3325/2"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="015_geometric_series.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[project]
+name = "math-python-ai-research-course"
+version = "0.1.0"
+description = "A mathematics-first course leading to the complete AI research cycle"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "numpy>=2.5.3",
+]
+
+[tool.uv]
+package = false
+cache-dir = ".uv-cache"

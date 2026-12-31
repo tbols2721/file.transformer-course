@@ -1,0 +1,22 @@
+# Runs on every pull request and every push to main. It needs no AWS access at all:
+# the tests use moto and botocore's Stubber, and a socket guard proves it.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest code/cloud/app -q
+      - run: terraform fmt -check -recursive code/cloud/app/terraform

@@ -1,0 +1,5 @@
+# Jupytext pairing for this folder: every notebook exists as a `.py` script
+# (percent format, the source of truth, reviewable in git) and a derived
+# `.ipynb` (with stored outputs). `jupytext --sync nbNN_slug.py` updates
+# whichever of the two is older. See README.md.
+formats = "ipynb,py:percent"

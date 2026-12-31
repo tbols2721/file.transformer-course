@@ -1,0 +1,23 @@
+{
+  "arithmetic": {
+    "file": "arithmetic.jsonl",
+    "scorer": "arithmetic",
+    "version": "1.0",
+    "count": 200,
+    "sha256": "d2cafccddcc3382fc1ebd290952a81c47463923a9ceda56942c92ef0d78886e9"
+  },
+  "instructions": {
+    "file": "instructions.jsonl",
+    "scorer": "constraints",
+    "version": "1.0",
+    "count": 60,
+    "sha256": "029be1fdbe032cdb5e527e8b2a58692ec906e47f766643de95b7b4aab471dc4f"
+  },
+  "papers": {
+    "file": "papers.jsonl",
+    "scorer": "normalized",
+    "version": "1.0",
+    "count": 40,
+    "sha256": "fc0216bad6078f6cb4f3687e3017eb821a13a39043ee6024edd632aafc1c82c8"
+  }
+}

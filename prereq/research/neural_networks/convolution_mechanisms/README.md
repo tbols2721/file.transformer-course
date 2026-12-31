@@ -1,0 +1,13 @@
+# Convolutional networks: local uses and shared derivatives
+
+Read the [chapter](../13_convolutions_shared_weights_and_pooling.md), calculate the [12 worked examples](HAND_EXAMPLES.md), attempt the [24 exercises](EXERCISES.md), then read their [complete solutions](SOLUTIONS.md). The [reconstruction roadmap](CODE_ROADMAP.md) leads from paper coordinates to ordinary loops; the [full Python code guide](PYTHON_CODE_GUIDE.md) maps every forward, scatter-add and pooling line to those equations. Then inspect the [mechanism code guide](CODE_GUIDE.md) and the four visualization specifications (not included in public edition). Predict a value before changing a control.
+
+This route teaches finite array functions with designed hand calculations, an actual generic NumPy primitive and four designed JavaScript mechanisms. You can reconstruct and call separate practice functions with your own arrays. No image dataset, trained classifier, optimizer, framework installation or benchmark result is supplied. Read [the source note](SOURCE_AND_SCOPE.md) for the exact local conventions and remaining boundary.
+
+From the repository root, the ordinary walkthrough command is `/usr/bin/python3 -I -B staging/nn13_convolution_development/walkthrough.py`. Work examples 1, 3 and 11 first, then compare the printed forward arrays, signed-seed gradients, fixed-kernel adjoint and two pooling divisors. It uses the existing system NumPy environment; the project Jupyter environment is a separate route. The retained walkthrough (local/historical artifact omitted) and independent saved review (not included in public edition) establish this exact command from the repository root. External-cwd execution of this walkthrough is not claimed.
+
+<details><summary>Implementation and publication scope, dated 2026-10-05</summary>
+
+The 21-group numerical saved review (not included in public edition) and ordinary walkthrough review are separately accepted. The JavaScript 45-group finite hand result (not included in public edition) is accepted in the combined saved/source receipt (not included in public edition). The first 39-action desktop outcome (not included in public edition) completed with four original captures and is accepted in the independent saved/pixel receipt (not included in public edition). Favicon404 remains in its console record. Use the four bounded hand views beside the full derivations and actual code. Their canonical outcome (not included in public edition) retains source/navigation/control evidence separately from the original standalone and numerical records; no trained image result is supplied.
+
+</details>

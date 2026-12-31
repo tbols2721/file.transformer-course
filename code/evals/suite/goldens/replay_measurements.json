@@ -1,0 +1,72 @@
+{
+  "description": "Measured max |logit - golden| when replaying the three GPT goldens. Exact replay is demanded only on the generating machine; elsewhere the manifest atol/rtol applies. Add a row (reviewed) for every new machine.",
+  "checkpoints": [
+    "4bf00e92160f4390c4df6592b67f03fcc3bf4d51333609087db0ef089b4a6129",
+    "90be399f1b98816922243819a27a9436b58fa24451bb62fdbd6c6b72bd5e339b",
+    "f19391c0a7c4b663cb27c5a77011d183d8158e2cedcf3d55dff01477099a5666"
+  ],
+  "generating_machine": {
+    "host": "example-gpu-host",
+    "machine": "aarch64",
+    "torch": "2.14.1+cu130"
+  },
+  "policy": {
+    "generating_machine_cpu": "max_abs == 0 (bitwise)",
+    "other_cpu": "allclose atol=2e-06 rtol=1e-05",
+    "cuda": "max_abs < 3e-5 (CUDA_ATOL in measure.py)"
+  },
+  "measurements": [
+    {
+      "host": "example-gpu-host",
+      "machine": "aarch64",
+      "processor": "NVIDIA GB10 (Cortex-X925 + A725)",
+      "torch": "2.14.1+cu130",
+      "device": "cpu",
+      "max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tokens_equal": true,
+      "source": "runs/62/replay-cpu.json"
+    },
+    {
+      "host": "example-gpu-host",
+      "machine": "aarch64",
+      "processor": "NVIDIA GB10 GPU",
+      "torch": "2.14.1+cu130",
+      "device": "cuda",
+      "max_abs": [
+        3.814697265625e-06,
+        1.430511474609375e-06,
+        1.9073486328125e-06
+      ],
+      "tokens_equal": true,
+      "source": "runs/62/replay-gpu.json"
+    },
+    {
+      "host": "example-gpu-host",
+      "machine": "x86_64",
+      "processor": "AMD Ryzen 9 9950X3D",
+      "torch": "2.14.1+cpu",
+      "device": "cpu",
+      "max_abs": [
+        9.5367431640625e-07,
+        9.5367431640625e-07,
+        1.6689300537109375e-06
+      ],
+      "tolerance_used": [
+        0.17106570303440094,
+        0.3752116858959198,
+        0.22780154645442963
+      ],
+      "tokens_equal": true,
+      "omp_threads_checked": [
+        1,
+        4,
+        8
+      ],
+      "source": "runs/research/reference/ch62/replay-laptop-cpu.json"
+    }
+  ]
+}

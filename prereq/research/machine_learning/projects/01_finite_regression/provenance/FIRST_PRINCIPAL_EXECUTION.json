@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-10-05T19:06:53.155047+00:00",
+  "scope": "One actual first principal attempt and prescribed stored-data read-only replays; independent results acceptance pending",
+  "authority_path": "staging/ml/first_module/reviews/ROOT_EXECUTION_RELEASE_RECORD.json",
+  "authority_sha256": "63a826010906fd5473c50b8c0a0147f3fbad4d5a975ef2a5edd52f2dde594b4f",
+  "approval_path": "staging/ml/first_module/reviews/PRINCIPAL_EXECUTION_APPROVAL.json",
+  "approval_sha256": "4b4041ab72a8407522c09a4887feede278440235b48507d01f1f1f629e5c2bab",
+  "initial_command": [
+    ".venv/bin/python",
+    "-B",
+    "staging/ml/first_module/projects/01_finite_regression/experiment.py",
+    "--principal",
+    "--approval",
+    "staging/ml/first_module/reviews/PRINCIPAL_EXECUTION_APPROVAL.json",
+    "--output",
+    "staging/ml/first_module/projects/01_finite_regression/results.json"
+  ],
+  "actual_initial_tool_call_exit_code": 0,
+  "actual_initial_tool_chunk_id": "9c3f54",
+  "principal_invocations": 1,
+  "output_path": "staging/ml/first_module/projects/01_finite_regression/results.json",
+  "output_sha256": "09d3da46bb3691c3d4ac7c52cb619d8ae440e886e03dd7ad571da0a65884c376",
+  "output_bytes": 238289,
+  "status": "complete",
+  "failure": null,
+  "factory_calls": {
+    "test": 1,
+    "train": 1,
+    "validation": 1
+  },
+  "events": [
+    "train_factory_completed",
+    "constant_fit_completed",
+    "affine_fit_completed",
+    "validation_factory_completed",
+    "all_fit_selection_sealed",
+    "test_factory_completed",
+    "selected_test_completed",
+    "record_complete"
+  ],
+  "replay_checks": [
+    {
+      "cwd": "/home/learner/file.oai",
+      "exit_code": 0,
+      "chunk_id": "b98ba4",
+      "stdout": "PASS: full stored record replay; no streams generated"
+    },
+    {
+      "cwd": "/tmp",
+      "exit_code": 0,
+      "chunk_id": "b0dac5",
+      "stdout": "PASS: full stored record replay; no streams generated"
+    }
+  ],
+  "output_hash_unchanged_after_both_replays": true,
+  "no_retry_reseed_tuning_fallback_overwrite": true,
+  "limitations": "Actual stored output and source bindings do not establish ideal independent iid sampling. Results/learner/publication acceptance remains separate."
+}

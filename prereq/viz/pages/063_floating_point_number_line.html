@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary ticks and the rounding gap</title>
+<meta name="viz:lesson" content="063">
+<meta name="viz:lesson-path" content="prereq/lessons/07_scientific_python/063_floating_point_rounding_and_error.md">
+<meta name="viz:unit" content="Scientific Python">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Watch binary ticks spread apart as their exponent grows, then round a real number to its nearest tick.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Binary ticks and the rounding gap</h1>
+  <p class="viz-idea">Watch binary ticks spread apart as their exponent grows, then round a real number to its nearest tick.</p>
+  <p class="viz-lesson">Belongs to lesson 063, <i>Floating point, rounding and error</i>, the part "taking a float apart, and the spacing between floats", especially "the gap between neighbouring floats"
+    (<code>prereq/lessons/07_scientific_python/063_floating_point_rounding_and_error.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nimport math\nimport sys\np = 3\nfor e in range(-2, 4):\n    values = [(1 + Fraction(j, 2**(p-1))) * Fraction(2)**e for j in range(2**(p-1))]\n    print(\"e\", e, \"ticks\", \" \".join(map(str, values)), \"gap\", values[1] - values[0])\nfor p, x in [(3, Fraction(21, 16)), (3, Fraction(19, 8)), (5, Fraction(19, 8)), (3, Fraction(1, 10)), (3, Fraction(11, 8))]:\n    ticks = [Fraction(0)] + [(1 + Fraction(j, 2**(p-1))) * Fraction(2)**e for e in range(-2, 4) for j in range(2**(p-1))]\n    i = next(i for i, v in enumerate(ticks) if v > x)\n    a, b = ticks[i-1:i+1]\n    gap, mid = b-a, (a+b)/2\n    fl = a if x < mid or (x == mid and int(a/gap) % 2 == 0) else b\n    print(f\"p={p} x={float(x):.6f} fl={float(fl):.6f} error={float(fl-x):.6f} half-gap={float(gap/2):.6f}\")\nprint(\"binary64 bits\", sys.float_info.mant_dig)\nprint(\"spacing above 1.0\", f\"{math.ulp(1.0):.15e}\")\nprint(\"u\", f\"{2**-53:.15e}\")", "out": "e -2 ticks 1/4 5/16 3/8 7/16 gap 1/16\ne -1 ticks 1/2 5/8 3/4 7/8 gap 1/8\ne 0 ticks 1 5/4 3/2 7/4 gap 1/4\ne 1 ticks 2 5/2 3 7/2 gap 1/2\ne 2 ticks 4 5 6 7 gap 1\ne 3 ticks 8 10 12 14 gap 2\np=3 x=1.312500 fl=1.250000 error=-0.062500 half-gap=0.125000\np=3 x=2.375000 fl=2.500000 error=0.125000 half-gap=0.250000\np=5 x=2.375000 fl=2.375000 error=0.000000 half-gap=0.062500\np=3 x=0.100000 fl=0.000000 error=-0.100000 half-gap=0.125000\np=3 x=1.375000 fl=1.500000 error=0.125000 half-gap=0.125000\nbinary64 bits 53\nspacing above 1.0 2.220446049250313e-16\nu 1.110223024625157e-16"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="063_floating_point_number_line.js"></script>
+</body>
+</html>

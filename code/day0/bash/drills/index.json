@@ -1,0 +1,252 @@
+[
+  {
+    "task": "Print the basename of the repository path in $REPO.",
+    "body": "printf \"%s\\n\" \"${REPO##*/}\"",
+    "why": "Parameter trimming removes the longest prefix ending in slash."
+  },
+  {
+    "task": "Print each supplied argument on its own line, preserving blanks, spaces and stars.",
+    "body": "printf \"%s\\n\" \"$@\"",
+    "why": "Quoted at-sign preserves the argument vector, including empty fields."
+  },
+  {
+    "task": "Print the argument count only.",
+    "body": "printf \"%s\\n\" \"$#\"",
+    "why": "Count before joining; text cannot reliably recover original argument boundaries."
+  },
+  {
+    "task": "Print the final positional argument; at least one is supplied.",
+    "body": "printf \"%s\\n\" \"${!#}\"",
+    "why": "The final parameter number is itself expanded by indirection."
+  },
+  {
+    "task": "Print first argument, defaulting to runs/36 when unset or empty.",
+    "body": "printf \"%s\\n\" \"${1:-runs/36}\"",
+    "why": "The colon makes the default apply to empty as well as unset."
+  },
+  {
+    "task": "Print each checkpoint argument with its final .pt suffix removed.",
+    "body": "for file in \"$@\"; do printf \"%s\\n\" \"${file%.pt}\"; done",
+    "why": "Suffix matching leaves internal .pt text unchanged."
+  },
+  {
+    "task": "Read the exact contents of the supplied filename, which may contain spaces and a star.",
+    "body": "cat -- \"$1\"",
+    "why": "Quoting prevents splitting and globbing; -- ends option parsing."
+  },
+  {
+    "task": "Print the supplied path basename without an external basename command.",
+    "body": "printf \"%s\\n\" \"${1##*/}\"",
+    "why": "The longest slash-terminated prefix is the directory component."
+  },
+  {
+    "task": "Uppercase the supplied run label.",
+    "body": "printf \"%s\\n\" \"${1^^}\"",
+    "why": "Case conversion is Bash syntax, with locale fixed by the checker."
+  },
+  {
+    "task": "Print characters at zero-based offset 2, length 3, from argument one.",
+    "body": "printf \"%s\\n\" \"${1:2:3}\"",
+    "why": "A substring is an expansion, not a subprocess."
+  },
+  {
+    "task": "Replace every slash in a run name with a dash.",
+    "body": "v=$1; printf \"%s\\n\" \"${v//\\//-}\"",
+    "why": "The first escaped slash is a literal pattern slash."
+  },
+  {
+    "task": "Print the length of argument one.",
+    "body": "printf \"%s\\n\" \"${#1}\"",
+    "why": "The test uses ASCII so bytes and characters coincide."
+  },
+  {
+    "task": "Create an array from arguments; append --cpu; print one element per line.",
+    "body": "a=(\"$@\"); a+=(--cpu); printf \"%s\\n\" \"${a[@]}\"",
+    "why": "An array represents argv without a second parser."
+  },
+  {
+    "task": "Print the last array element after assigning arguments to an array.",
+    "body": "a=(\"$@\"); printf \"%s\\n\" \"${a[-1]}\"",
+    "why": "Negative array indices are available on this Bash runtime."
+  },
+  {
+    "task": "Sort unique run labels received as newline-delimited stdin.",
+    "body": "sort -u",
+    "why": "Sorting makes equal records adjacent and -u suppresses duplicates."
+  },
+  {
+    "task": "Count all text records from stdin, including a final nonempty unterminated record.",
+    "body": "n=0; while IFS= read -r line || [[ -n $line ]]; do n=$((n+1)); done; printf \"%s\\n\" \"$n\"",
+    "why": "Do not lose the final assigned fragment when read returns EOF status."
+  },
+  {
+    "task": "Read stdin preserving spaces and backslashes; wrap each record in angle brackets.",
+    "body": "while IFS= read -r line || [[ -n $line ]]; do printf \"<%s>\\n\" \"$line\"; done",
+    "why": "Empty IFS and read -r protect distinct data properties."
+  },
+  {
+    "task": "Print decimal value of one to six ASCII digits, or exit 64 with empty stdout.",
+    "body": "[[ $1 =~ ^[0-9]{1,6}$ ]] || exit 64; printf \"%s\\n\" \"$((10#$1))\"",
+    "why": "From prereq/linux/assessments/01_bash.md question 5: validate before arithmetic."
+  },
+  {
+    "task": "Print yes when the argument names a regular file, otherwise no.",
+    "body": "if [[ -f $1 ]]; then echo yes; else echo no; fi",
+    "why": "File tests answer a property question at the instant they run."
+  },
+  {
+    "task": "Classify .json/.jsonl as metrics, .log/.txt as text, otherwise other.",
+    "body": "case $1 in *.json|*.jsonl) echo metrics;; *.log|*.txt) echo text;; *) echo other;; esac",
+    "why": "Case patterns are globs, not regular expressions."
+  },
+  {
+    "task": "Accept exactly run-N with one or more digits; print the digits; else exit 64.",
+    "body": "[[ $1 =~ ^run-([0-9]+)$ ]] || exit 64; printf \"%s\\n\" \"${BASH_REMATCH[1]}\"",
+    "why": "Anchors require the whole string to match."
+  },
+  {
+    "task": "Print even decimal integers in arguments; inputs are 0..99 without leading zeros.",
+    "body": "for n in \"$@\"; do if ((n % 2 == 0)); then printf \"%s\\n\" \"$n\"; fi; done",
+    "why": "Control flow observes arithmetic status, not an output string."
+  },
+  {
+    "task": "Parse -n NAME with getopts and print NAME; reject missing/unknown options with 64.",
+    "body": "name=; while getopts \":n:\" opt; do case $opt in n) name=$OPTARG;; *) exit 64;; esac; done; shift \"$((OPTIND-1))\"; [[ -n $name && $# == 0 ]] || exit 64; printf \"%s\\n\" \"$name\"",
+    "why": "A leading colon lets the parser handle both error types deliberately."
+  },
+  {
+    "task": "Print remaining positional arguments after shifting the first two.",
+    "body": "shift 2; if (($#)); then printf \"%s\\n\" \"$@\"; fi",
+    "why": "Check zero arguments because printf with only a format still prints once."
+  },
+  {
+    "task": "Define a function with a local label=inner; print inner, then unchanged outer.",
+    "body": "label=outer; f() { local label=inner; printf \"%s\\n\" \"$label\"; }; f; printf \"%s\\n\" \"$label\"",
+    "why": "A local binding shadows the caller variable for this call."
+  },
+  {
+    "task": "A producer prints partial and returns 7. Publish nothing and return its status.",
+    "body": "produce() { printf partial; return 7; }; if value=$(produce); then printf \"%s\\n\" \"$value\"; else rc=$?; exit \"$rc\"; fi",
+    "why": "From assessment questions 9/11: data is provisional until producer success."
+  },
+  {
+    "task": "Send data newline to stdout and note newline to stderr.",
+    "body": "printf \"data\\n\"; printf \"note\\n\" >&2",
+    "why": "Data and diagnostics form separate interfaces."
+  },
+  {
+    "task": "Capture statuses of a 7 | 3 | 0 pipeline immediately; print the three codes.",
+    "body": "set +e; (exit 7) | (exit 3) | (exit 0); codes=(\"${PIPESTATUS[@]}\"); printf \"%s\\n\" \"${codes[*]}\"",
+    "why": "From assessment question 7: save the status vector before any command overwrites it."
+  },
+  {
+    "task": "Print parent after a subshell assigns label=child.",
+    "body": "label=parent; (label=child; : \"$label\"); printf \"%s\\n\" \"$label\"",
+    "why": "A child state change cannot propagate into the parent shell."
+  },
+  {
+    "task": "Print changed after a brace group assigns label=changed.",
+    "body": "label=parent; { label=changed; }; printf \"%s\\n\" \"$label\"",
+    "why": "Grouping alone does not create a child environment."
+  },
+  {
+    "task": "Launch an owned child exiting 7, wait for it, then exit with exactly its status.",
+    "body": "(exit 7) & pid=$!; if wait \"$pid\"; then exit 0; else exit \"$?\"; fi",
+    "why": "A successful background launch does not establish successful completion."
+  },
+  {
+    "task": "On exit 7, print cleanup to stderr with an EXIT trap and preserve status 7.",
+    "body": "trap 'rc=$?; printf \"cleanup\\n\" >&2; exit \"$rc\"' EXIT; exit 7",
+    "why": "From assessment question 10: capture status at entry to cleanup."
+  },
+  {
+    "task": "Use mapfile to count newline-delimited stdin records.",
+    "body": "mapfile -t rows; printf \"%s\\n\" \"${#rows[@]}\"",
+    "why": "mapfile creates one array element per record, not per word."
+  },
+  {
+    "task": "Read three colon-delimited fields from argument one; print each on its own line.",
+    "body": "IFS=: read -r a b c <<< \"$1\"; printf \"%s\\n\" \"$a\" \"$b\" \"$c\"",
+    "why": "A command-local IFS does not change later argument splitting."
+  },
+  {
+    "task": "Read lines on descriptor 3 from a supplied file; print their count.",
+    "body": "exec 3<\"$1\"; n=0; while IFS= read -r line <&3 || [[ -n $line ]]; do n=$((n+1)); done; exec 3<&-; printf \"%s\\n\" \"$n\"",
+    "why": "A descriptor is an open connection, independent of its original pathname."
+  },
+  {
+    "task": "Filter real L40S log stdin to lines beginning step and print their step numbers.",
+    "body": "awk '$1==\"step\" {print $2}'",
+    "why": "Use the declared field schema instead of extracting every number."
+  },
+  {
+    "task": "Print mean and maximum loss to four decimal places from real L40S log stdin.",
+    "body": "awk '$1==\"step\" {n++; s+=$4; if(n==1 || $4>m)m=$4} END {if(n) printf \"%.4f %.4f\\n\",s/n,m; else exit 65}'",
+    "why": "The first observation initializes maximum; zero is not an implicit data point."
+  },
+  {
+    "task": "Print the final tok/s value from real L40S log stdin.",
+    "body": "awk '{for(i=2;i<=NF;i++) if($i==\"tok/s\") v=$(i-1)} END {print v}'",
+    "why": "Match the unit, then take its preceding field."
+  },
+  {
+    "task": "Use jq to print the smallest val_loss from metrics JSONL stdin.",
+    "body": "jq -s 'map(.val_loss) | min'",
+    "why": "JSON is parsed structurally; whitespace in serialization does not matter."
+  },
+  {
+    "task": "Print the number of Bash fenced blocks in the real command log supplied as argument.",
+    "body": "awk '/^```bash$/ {n++} END {print n+0}' \"$1\"",
+    "why": "Count commands as fenced entries, not physical lines."
+  },
+  {
+    "task": "Print the number of Bash blocks containing a literal pipe character in the command log.",
+    "body": "awk '/^```bash$/ {inside=1; has=0; next} /^```$/ && inside {n+=has; inside=0} inside && index($0,\"|\") {has=1} END {print n+0}' \"$1\"",
+    "why": "This measures text occurrence, not parsed pipeline operators."
+  },
+  {
+    "task": "List basenames of *.json files directly inside the supplied directory; sorted; no output when empty.",
+    "body": "shopt -s nullglob; for p in \"$1\"/*.json; do printf \"%s\\n\" \"${p##*/}\"; done | sort",
+    "why": "nullglob turns a missing match into zero words."
+  },
+  {
+    "task": "Count files directly inside a supplied directory using NUL-framed find output.",
+    "body": "n=0; while IFS= read -r -d \"\" p; do n=$((n+1)); done < <(find \"$1\" -maxdepth 1 -type f -print0); printf \"%s\\n\" \"$n\"",
+    "why": "NUL framing supports newlines in filenames; producer status needs a separate policy."
+  },
+  {
+    "task": "Print IDs common to two newline-delimited files, sorted and unique.",
+    "body": "comm -12 <(sort -u -- \"$1\") <(sort -u -- \"$2\")",
+    "why": "comm requires the same sort convention on both streams."
+  },
+  {
+    "task": "Print sha256 digest only for a supplied ordinary filename.",
+    "body": "sha256sum -- \"$1\" | cut -d \" \" -f 1",
+    "why": "The fixture has no backslash/newline; checksum output escaping is a separate protocol."
+  },
+  {
+    "task": "Replace every textual loss= with val= in stdin using sed.",
+    "body": "sed 's/loss=/val=/g'",
+    "why": "The g flag affects all matches in each input record."
+  },
+  {
+    "task": "Count each first whitespace-delimited word in stdin, output word then count sorted by word.",
+    "body": "awk 'NF {n[$1]++} END {for(k in n) print k,n[k]}' | sort",
+    "why": "Associative keys aggregate records; sorting makes output deterministic."
+  },
+  {
+    "task": "Build run-YYYYMMDD-seedN from two validated arguments (date text, digits); else exit 64.",
+    "body": "[[ $1 =~ ^[0-9]{8}$ && $2 =~ ^[0-9]{1,6}$ ]] || exit 64; printf -v name \"run-%s-seed%s\" \"$1\" \"$2\"; printf \"%s\\n\" \"$name\"",
+    "why": "This validates representation, not calendar validity; declare that limit."
+  },
+  {
+    "task": "Copy argv unchanged through a wrapper function to a JSON-printing Python child.",
+    "body": "forward() { \"$REPO/.venv/bin/python\" -c 'import json,sys; print(json.dumps(sys.argv[1:]))' \"$@\"; }; forward \"$@\"",
+    "why": "Provenance: assessment question 1 and mini-shell argv tests; verify the actual child boundary."
+  },
+  {
+    "task": "Run the owned bounded-pool template with limit 2 and preserve its result.",
+    "body": "bash \"$REPO/code/day0/bash/templates/pool.sh\" 2",
+    "why": "Fluency includes reading the pool and explaining child ownership, not merely invoking it."
+  }
+]

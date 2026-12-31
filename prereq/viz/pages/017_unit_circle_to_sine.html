@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A unit circle traces the sine curve</title>
+<meta name="viz:lesson" content="017">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/017_trigonometry_and_radians.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Carry a moving point’s height from the unit circle onto a graph of sine against the angle in radians.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>A unit circle traces the sine curve</h1>
+  <p class="viz-idea">Carry a moving point’s height from the unit circle onto a graph of sine against the angle in radians.</p>
+  <p class="viz-lesson">Belongs to lesson 017, <i>Trigonometry and radians</i>, the part "cosine and sine are the two coordinates of a point on the unit circle"
+    (<code>prereq/lessons/02_algebra/017_trigonometry_and_radians.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "import math\nangles = [0.0, 1.0, 2.0, math.pi / 2, math.pi, 3 * math.pi / 2, 2 * math.pi]\nprint(\"theta cos sin arc_length\")\nfor theta in angles:\n    c, s = math.cos(theta), math.sin(theta)\n    values = [theta, c, s, theta]\n    print(\" \".join(f\"{(0.0 if abs(v) < 5e-7 else v):.6f}\" for v in values))\ntheta = 2.0\nprint(\"squared identity:\", round(math.cos(theta) ** 2 + math.sin(theta) ** 2, 6))", "out": "theta cos sin arc_length\n0.000000 1.000000 0.000000 0.000000\n1.000000 0.540302 0.841471 1.000000\n2.000000 -0.416147 0.909297 2.000000\n1.570796 0.000000 1.000000 1.570796\n3.141593 -1.000000 0.000000 3.141593\n4.712389 0.000000 -1.000000 4.712389\n6.283185 1.000000 0.000000 6.283185\nsquared identity: 1.0"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="017_unit_circle_to_sine.js"></script>
+</body>
+</html>

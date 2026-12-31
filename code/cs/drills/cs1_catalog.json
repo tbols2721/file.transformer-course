@@ -1,0 +1,1746 @@
+[
+  {
+    "id": "01",
+    "title": "Count positive values",
+    "grade": "easy",
+    "contract": "Given an integer list a, count entries strictly above zero. Do not mutate a.",
+    "idea": "Maintain the count for the processed prefix. Zero contributes nothing.",
+    "complexity": "O(n) time, O(1) auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            0,
+            4
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            -2,
+            0
+          ]
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Prefix sums",
+    "grade": "easy",
+    "contract": "Return n+1 prefix sums including the empty prefix.",
+    "idea": "Start at zero and append the previous total plus the next value.",
+    "complexity": "O(n) time and output space.",
+    "cases": [
+      {
+        "args": [
+          [
+            3,
+            -1,
+            4
+          ]
+        ],
+        "expected": [
+          0,
+          3,
+          2,
+          6
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Maximum with an empty policy",
+    "grade": "easy",
+    "contract": "Return the maximum integer, or None for an empty list.",
+    "idea": "None certifies no input yet; compare only after a value exists.",
+    "complexity": "O(n) time, O(1) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            -5,
+            -2
+          ]
+        ],
+        "expected": -2
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": 7
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "First occurrence",
+    "grade": "easy",
+    "contract": "Return the first index equal to x, or \u22121.",
+    "idea": "Scan in order and return at the first equality.",
+    "complexity": "O(n) time, O(1) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            4,
+            4
+          ],
+          4
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            3
+          ],
+          2
+        ],
+        "expected": -1
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Reverse a copy",
+    "grade": "easy",
+    "contract": "Return a reversed integer list while leaving the argument unchanged.",
+    "idea": "Swap symmetric positions until the pointers meet.",
+    "complexity": "O(n) time and output space.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            4
+          ]
+        ],
+        "expected": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Deduplicate sorted input",
+    "grade": "easy",
+    "contract": "Given nondecreasing integers, retain one of each distinct value.",
+    "idea": "Only the last emitted value can equal the next sorted value.",
+    "complexity": "O(n) time, O(n) output.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            1,
+            2,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            2,
+            2
+          ]
+        ],
+        "expected": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Rotate right",
+    "grade": "easy",
+    "contract": "Rotate a list right by a nonnegative integer shift; empty stays empty.",
+    "idea": "Reduce shift modulo length and move the suffix in front.",
+    "complexity": "O(n) time and space.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          1
+        ],
+        "expected": [
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          4
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [],
+          3
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Merge sorted streams",
+    "grade": "easy",
+    "contract": "Merge two nondecreasing integer lists, preserving multiplicity.",
+    "idea": "Emit the smaller front; once one input is exhausted, append the other suffix.",
+    "complexity": "O(n+m) time and output.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [],
+          []
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Balanced delimiters",
+    "grade": "easy",
+    "contract": "Input contains only ()[]{}; return whether delimiters are balanced.",
+    "idea": "Each closing symbol must match the most recent unmatched opener.",
+    "complexity": "O(n) time and O(n) stack.",
+    "cases": [
+      {
+        "args": [
+          "([])"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "([)]"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          ")"
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Minimum stack",
+    "grade": "medium",
+    "contract": "Execute push(x), pop, min operations; all removals/queries are valid. Return pop/min outputs.",
+    "idea": "Store each entry with the minimum of its stack prefix.",
+    "complexity": "O(1) per operation, O(n) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              "push",
+              3
+            ],
+            [
+              "push",
+              1
+            ],
+            [
+              "min"
+            ],
+            [
+              "pop"
+            ],
+            [
+              "min"
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              "push",
+              -1
+            ],
+            [
+              "min"
+            ]
+          ]
+        ],
+        "expected": [
+          -1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Queue using two stacks",
+    "grade": "medium",
+    "contract": "Execute put(x) and get; gets are valid. Return removed values.",
+    "idea": "Reverse incoming into outgoing only when outgoing empties. Each value transfers once.",
+    "complexity": "Amortized O(1) per operation, O(n) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              "put",
+              1
+            ],
+            [
+              "put",
+              2
+            ],
+            [
+              "get"
+            ],
+            [
+              "put",
+              3
+            ],
+            [
+              "get"
+            ],
+            [
+              "get"
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "First unique value",
+    "grade": "easy",
+    "contract": "Return the first value occurring once, or None.",
+    "idea": "Count frequencies then scan original order; hash order is irrelevant.",
+    "complexity": "Expected O(n) time and O(n) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": null
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Two sum with indices",
+    "grade": "medium",
+    "contract": "Return [i,j] with i<j and matching sum, or None. Scan j increasingly and retain earliest index per value.",
+    "idea": "Look for the complement before storing the current value, preventing index reuse.",
+    "complexity": "Expected O(n) time, O(n) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            3,
+            3
+          ],
+          6
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            7,
+            11
+          ],
+          9
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          2
+        ],
+        "expected": null
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "title": "Group anagrams",
+    "grade": "medium",
+    "contract": "Lowercase ASCII words; preserve group first-appearance order and within-group input order.",
+    "idea": "Use sorted characters as a canonical key.",
+    "complexity": "O(total characters times log maximum word length), plus output.",
+    "cases": [
+      {
+        "args": [
+          [
+            "eat",
+            "tea",
+            "bat"
+          ]
+        ],
+        "expected": [
+          [
+            "eat",
+            "tea"
+          ],
+          [
+            "bat"
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            "",
+            ""
+          ]
+        ],
+        "expected": [
+          [
+            "",
+            ""
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "title": "Multiset intersection",
+    "grade": "easy",
+    "contract": "Return common integer entries in first-input order, respecting both multiplicities.",
+    "idea": "Spend one count from the second input for each accepted first-input entry.",
+    "complexity": "Expected O(n+m) time and O(m) auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "expected": [
+          2,
+          2
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            1
+          ]
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "title": "Join fragments",
+    "grade": "easy",
+    "contract": "Return fragments concatenated without a separator.",
+    "idea": "Compute one final string via join, preserving fragment order.",
+    "complexity": "O(total text length + number of fragments).",
+    "cases": [
+      {
+        "args": [
+          [
+            "at",
+            "ten",
+            "tion"
+          ]
+        ],
+        "expected": "attention"
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          [
+            "",
+            "a"
+          ]
+        ],
+        "expected": "a"
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "title": "Substring search",
+    "grade": "medium",
+    "contract": "Return first substring index, \u22121 if absent; empty pattern returns zero. Implement KMP.",
+    "idea": "Prefix failure links preserve the matched suffix after mismatch.",
+    "complexity": "O(n+m) time, O(m) space.",
+    "cases": [
+      {
+        "args": [
+          "ababac",
+          "abac"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "abc",
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "aaa",
+          "b"
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          "aaa",
+          "aaaa"
+        ],
+        "expected": -1
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "title": "Longest unique substring",
+    "grade": "medium",
+    "contract": "Return the longest contiguous substring length without repeated code points.",
+    "idea": "Move left beyond the previous occurrence, never backward.",
+    "complexity": "Expected O(n) time and O(alphabet encountered) space.",
+    "cases": [
+      {
+        "args": [
+          "abba"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "abcabcbb"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "id": "19",
+    "title": "Reverse linked list",
+    "grade": "medium",
+    "contract": "Nodes are [value,next_index] records; head is an index or None. Input chain is finite and acyclic. Mutate links; return [nodes,new_head].",
+    "idea": "Save next before reversing its link, then advance.",
+    "complexity": "O(n) time, O(1) auxiliary space excluding returned reference.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              null
+            ]
+          ],
+          0
+        ],
+        "expected": [
+          [
+            [
+              1,
+              null
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          1
+        ]
+      },
+      {
+        "args": [
+          [],
+          null
+        ],
+        "expected": [
+          [],
+          null
+        ]
+      }
+    ]
+  },
+  {
+    "id": "20",
+    "title": "Detect a linked cycle",
+    "grade": "medium",
+    "contract": "Given valid next indices or None and a head, return whether following links repeats.",
+    "idea": "Fast advances twice, slow once; inside a cycle their offset changes modulo cycle length.",
+    "complexity": "O(n) time and O(1) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            1
+          ],
+          0
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            1,
+            null
+          ],
+          0
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          [],
+          null
+        ],
+        "expected": false
+      }
+    ]
+  },
+  {
+    "id": "21",
+    "title": "Tree inorder",
+    "grade": "easy",
+    "contract": "Tree is None or [integer,left,right]; return inorder keys.",
+    "idea": "Complete left subtree, emit root, then complete right.",
+    "complexity": "O(n\u00b2) worst time for this simple concatenation solution; O(n) output. Improve with an accumulator for O(n) time.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            [
+              1,
+              null,
+              null
+            ],
+            [
+              3,
+              null,
+              null
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          null
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "22",
+    "title": "Validate a BST",
+    "grade": "medium",
+    "contract": "Return whether all keys obey strict BST order; duplicates invalid.",
+    "idea": "Pass ancestor lower/upper bounds; checking immediate children is insufficient.",
+    "complexity": "O(n) time and O(h) call state.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            [
+              1,
+              null,
+              null
+            ],
+            [
+              3,
+              null,
+              null
+            ]
+          ]
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          [
+            2,
+            null,
+            [
+              3,
+              [
+                1,
+                null,
+                null
+              ],
+              null
+            ]
+          ]
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          null
+        ],
+        "expected": true
+      }
+    ]
+  },
+  {
+    "id": "23",
+    "title": "Tree depth without recursion",
+    "grade": "easy",
+    "contract": "Return node-depth of a tree: empty zero, root alone one.",
+    "idea": "Drain one BFS level at a time; increment depth per completed frontier.",
+    "complexity": "O(n) time and O(width) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            [
+              1,
+              null,
+              null
+            ],
+            null
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          null
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "id": "24",
+    "title": "Largest k",
+    "grade": "easy",
+    "contract": "For 0\u2264k\u2264n return the k largest integers in descending order with duplicates.",
+    "idea": "Maintain a min-heap of retained candidates or use nlargest.",
+    "complexity": "O(n log(k+1)) time, O(k) retained space.",
+    "cases": [
+      {
+        "args": [
+          [
+            4,
+            1,
+            3,
+            3
+          ],
+          2
+        ],
+        "expected": [
+          4,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          0
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "25",
+    "title": "Merge k sorted lists",
+    "grade": "hard",
+    "contract": "Return one sorted list from sorted integer lists.",
+    "idea": "A heap tracks the next available head of each nonempty stream.",
+    "complexity": "O(N log(k+1)) time, O(k) auxiliary space excluding output.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            []
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "26",
+    "title": "Unweighted distances",
+    "grade": "medium",
+    "contract": "Adjacency lists include every vertex; source is valid. Return distances or \u22121 when unreachable.",
+    "idea": "BFS first discovery fixes minimum edge distance.",
+    "complexity": "O(V+E) time and O(V) auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [],
+            []
+          ],
+          0
+        ],
+        "expected": [
+          0,
+          1,
+          1,
+          2,
+          -1
+        ]
+      },
+      {
+        "args": [
+          [
+            []
+          ],
+          0
+        ],
+        "expected": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "27",
+    "title": "Deterministic DFS",
+    "grade": "medium",
+    "contract": "Return mark-on-pop DFS order, considering neighbors in listed order.",
+    "idea": "Push neighbors reversed so the first listed is popped next; skip visited pops.",
+    "complexity": "O(V+E) time, up to O(V+E) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            []
+          ],
+          0
+        ],
+        "expected": [
+          0,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            [
+              0
+            ]
+          ],
+          0
+        ],
+        "expected": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "28",
+    "title": "Dependency ordering",
+    "grade": "hard",
+    "contract": "Input is a DAG indexed 0..V\u22121. Return Kahn order with initial zero-indegree vertices in index order and FIFO ready queue.",
+    "idea": "Decrement indegrees only when their predecessor is emitted.",
+    "complexity": "O(V+E) time, O(V) auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ],
+            []
+          ]
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            [],
+            []
+          ]
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "29",
+    "title": "Weighted distances",
+    "grade": "hard",
+    "contract": "Adjacency entries are [neighbor,nonnegative integer weight]; return distances or None.",
+    "idea": "Use a minimum-distance heap, relaxing edges and skipping stale entries.",
+    "complexity": "O((V+E) log(E+2)) time, O(V+E) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            [],
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            []
+          ],
+          0
+        ],
+        "expected": [
+          0,
+          3,
+          1,
+          null
+        ]
+      },
+      {
+        "args": [
+          [
+            []
+          ],
+          0
+        ],
+        "expected": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "id": "30",
+    "title": "Connected components",
+    "grade": "medium",
+    "contract": "Input adjacency is undirected and includes isolates; sort members and order groups by their smallest vertex.",
+    "idea": "Restart DFS only at an unassigned vertex.",
+    "complexity": "O(V+E+V log V) including output member sorting.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              1
+            ],
+            [
+              0
+            ],
+            [
+              3
+            ],
+            [
+              2
+            ],
+            []
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "31",
+    "title": "Longest vocabulary prefix",
+    "grade": "medium",
+    "contract": "Return longest vocabulary word prefix of text, or None; empty word is allowed.",
+    "idea": "Follow a trie and remember the latest terminal.",
+    "complexity": "Expected O(total vocabulary length + text length).",
+    "cases": [
+      {
+        "args": [
+          [
+            "a",
+            "at",
+            "as"
+          ],
+          "atom"
+        ],
+        "expected": "at"
+      },
+      {
+        "args": [
+          [
+            "a"
+          ],
+          "to"
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          [
+            ""
+          ],
+          "abc"
+        ],
+        "expected": ""
+      }
+    ]
+  },
+  {
+    "id": "32",
+    "title": "Merge sort",
+    "grade": "medium",
+    "contract": "Sort integer input into a new list. Implement divide-and-conquer merging.",
+    "idea": "Sorted child outputs make the smallest remaining front safe to emit.",
+    "complexity": "O(n log(n+1)) time, O(n) peak auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            4,
+            1,
+            3,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            -1
+          ]
+        ],
+        "expected": [
+          -1,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "33",
+    "title": "Counting sort",
+    "grade": "easy",
+    "contract": "Integers satisfy 0\u2264x<K; K\u22650. Return sorted values.",
+    "idea": "Count direct-addressed keys then emit each count in increasing key order.",
+    "complexity": "O(n+K) time and O(K) auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            0,
+            2,
+            1
+          ],
+          3
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "34",
+    "title": "Radix sort",
+    "grade": "medium",
+    "contract": "Sort nonnegative integers with stable base-ten passes.",
+    "idea": "Lower-digit order survives when the next pass preserves ties.",
+    "complexity": "O(d(n+10)) time and O(n+10) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            21,
+            13,
+            12,
+            21
+          ]
+        ],
+        "expected": [
+          12,
+          13,
+          21,
+          21
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "35",
+    "title": "Stable record sort",
+    "grade": "easy",
+    "contract": "Records are [integer_key,payload]; order by key only and retain tie order.",
+    "idea": "Use a key function so payload does not become an unintended tie breaker.",
+    "complexity": "O(n log(n+1)) worst time, O(n) output.",
+    "cases": [
+      {
+        "args": [
+          [
+            [
+              2,
+              "z"
+            ],
+            [
+              1,
+              "b"
+            ],
+            [
+              2,
+              "a"
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            "b"
+          ],
+          [
+            2,
+            "z"
+          ],
+          [
+            2,
+            "a"
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ]
+  },
+  {
+    "id": "36",
+    "title": "Lower bound",
+    "grade": "medium",
+    "contract": "Nondecreasing integer array; return first index with value\u2265target, else n.",
+    "idea": "Maintain too-small prefix and large-enough suffix certificates.",
+    "complexity": "O(log(n+1)) time, O(1) auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            2,
+            4,
+            4,
+            7
+          ],
+          4
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1
+          ],
+          2
+        ],
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "id": "37",
+    "title": "Count occurrences by boundaries",
+    "grade": "medium",
+    "contract": "Nondecreasing integers; count target occurrences without a full scan.",
+    "idea": "Subtract lower bound from first position strictly greater than target.",
+    "complexity": "O(log(n+1)) time, O(1) space.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            2,
+            3
+          ],
+          2
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [],
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            3
+          ],
+          2
+        ],
+        "expected": 0
+      }
+    ]
+  },
+  {
+    "id": "38",
+    "title": "Fixed window sums",
+    "grade": "easy",
+    "contract": "Integers and 1\u2264k\u2264n; return all width-k sums.",
+    "idea": "Subtract the departing element and add the arriving element.",
+    "complexity": "O(n) time, O(n\u2212k+1) output.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            4,
+            7
+          ],
+          2
+        ],
+        "expected": [
+          3,
+          6,
+          11
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            2
+          ],
+          2
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            3
+          ],
+          1
+        ],
+        "expected": [
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "39",
+    "title": "Sliding maximum",
+    "grade": "hard",
+    "contract": "Integers and 1\u2264k\u2264n; return each width-k maximum.",
+    "idea": "Deque stores decreasing-value candidate indices; discard expired heads and dominated tails. Each index enters and leaves once.",
+    "complexity": "O(n) time and O(k) auxiliary space.",
+    "cases": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            -1,
+            -3,
+            5,
+            3,
+            6,
+            7
+          ],
+          3
+        ],
+        "expected": [
+          3,
+          3,
+          5,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            2
+          ],
+          1
+        ],
+        "expected": [
+          2,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            -2,
+            -1
+          ],
+          2
+        ],
+        "expected": [
+          -1
+        ]
+      }
+    ]
+  },
+  {
+    "id": "40",
+    "title": "LRU cache",
+    "grade": "hard",
+    "contract": "Positive capacity; put(key,value) and get(key) with integer keys/values. Return get results or None. Access/update marks most recent; evict least recent.",
+    "idea": "Combine hash lookup with linked order; OrderedDict supplies both in this reference solution.",
+    "complexity": "Expected O(1) operations, O(capacity) retained entries.",
+    "cases": [
+      {
+        "args": [
+          2,
+          [
+            [
+              "put",
+              1,
+              10
+            ],
+            [
+              "put",
+              2,
+              20
+            ],
+            [
+              "get",
+              1
+            ],
+            [
+              "put",
+              3,
+              30
+            ],
+            [
+              "get",
+              2
+            ],
+            [
+              "get",
+              3
+            ]
+          ]
+        ],
+        "expected": [
+          10,
+          null,
+          30
+        ]
+      },
+      {
+        "args": [
+          1,
+          [
+            [
+              "put",
+              1,
+              2
+            ],
+            [
+              "put",
+              1,
+              3
+            ],
+            [
+              "get",
+              1
+            ]
+          ]
+        ],
+        "expected": [
+          3
+        ]
+      }
+    ]
+  }
+]

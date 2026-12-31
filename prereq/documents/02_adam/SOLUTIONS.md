@@ -1,0 +1,39 @@
+# Worked solutions
+
+1. `r1=(1-beta)*a1`, `r2=(1-beta)*(beta*a1+a2)`, and `r3=(1-beta)*(beta^2*a1+beta*a2+a3)`. Inductively, `r_t=(1-beta)*sum_{i=1..t} beta^(t-i)*a_i`. Multiplying the geometric series by 1-beta cancels all interior terms, leaving total observed weight 1-beta^t. The missing weight beta^t remains on the initial zero.
+
+2. Apply linearity: `E[m_t]=(1-beta1)*sum beta1^(t-i)*mu=mu*(1-beta1^t)`. Dividing gives E[mhat_t]=mu. No independence assumption is needed for this expectation identity. For v, require a common finite E[g_i squared]=nu at all times; then E[vhat_t]=nu. If those moments change with time, correction gives a normalized history but does not remove the lag from older distributions. Neither identity makes the ratio of corrected moments unbiased.
+
+3. For the symmetric pair, mean 0, second raw moment 4, variance 4. For constant 2, mean 2, second raw moment 4, variance 0. Adam's v averages squared observations and therefore estimates the raw moment 4 in both stationary examples. It does not average squared deviations from the estimated mean.
+
+4. With beta1=beta2=1/2, m1=[1,-1/2,0], v1=[2,1/2,0]. Divide by 1/2: mhat1=[2,-1,0], vhat1=[4,1,0]. The denominator entries are [5/2,3/2,1/2]. Multiplying the ratios by 1/10 gives update [2/25,-1/15,0]. Subtracting from [1,-2,3] yields [23/25,-29/15,3].
+
+5. `m2=.5*[1,-.5,0]+.5*[-1,2,0]=[0,.75,0]`. Similarly v2=[1.5,2.25,0]. Dividing by 3/4 gives mhat2=[0,1,0], vhat2=[2,3,0]. The first moment's two signed contributions cancel, so the first update is zero. The second update is `.1/(sqrt(3)+.5)`, approximately 0.0448018475, and is subtracted from -29/15. The moments describe a history, not merely the current gradient.
+
+6. The finite geometric sum yields m_t=(1-beta1^t)*g and v_t=(1-beta2^t)*g squared. Correction cancels each prefactor, so each update is the same `alpha*g/(abs(g)+epsilon)`. Therefore `theta_t=theta0-t*alpha*g/(abs(g)+epsilon)`. A persistent nonzero gradient could come from a linear objective with no finite minimizer; a constant update sequence is not a general convergence argument.
+
+7. Let c1=1-beta1^t and c2=1-beta2^t. Because c2>0, `sqrt(v/c2)=sqrt(v)/sqrt(c2)`. Multiply numerator and denominator by sqrt(c2): the learning-rate factor becomes `alpha*sqrt(c2)/c1`, and the denominator becomes `sqrt(v)+epsilon*sqrt(c2)`. Leaving epsilon unchanged in that denominator changes the update unless a special numerical coincidence occurs.
+
+8. The wrong update is `.1*2/sqrt(4+.5)=.2/sqrt(4.5)`, so wrong theta is approximately 0.9057190958. Correct theta is 0.92. Outside the root epsilon adds to sqrt(vhat), which has the units of a gradient. Inside it adds to vhat, which has squared-gradient units.
+
+9. Positive scaling gives mhat'=c*mhat and vhat'=c squared*vhat. Cancel c to obtain `alpha*mhat/(sqrt(vhat)+epsilon/c)`. Exact invariance follows when epsilon=0 and the denominator is nonzero. Fixed positive epsilon changes its relative influence under scaling. Our API requires epsilon>0 to define a denominator even on an all-zero coordinate; algebraic limiting cases are not automatically admitted numerical inputs.
+
+10. In real arithmetic, m1=1 and m2=.9. At t=2, mhat2=.9/(1-.9 squared)=90/19. With beta2=0 and g2=0, vhat2=0. The update is `.1*(90/19)/.1=90/19`, about 4.7368421, even though alpha=.1. Both proposed universal claims fail in this admitted setting. A large update can also be harmful; this example demonstrates state dependence, not a desirable training configuration.
+
+11. On the first hand coordinate, mhat=2 and vhat=4, so the centered value is zero. The resulting update is `.1*2/.5=.4`, taking theta to 0.6 instead of 0.92. For different histories/weights, vhat need not exceed mhat squared. For example, beta2=0 with a zero current gradient gives vhat=0, while beta1>0 can retain a nonzero mhat from earlier gradients. The subtraction is then negative and its real square root is undefined.
+
+12. Validate the gradient's exact shape, dtype, and finiteness and check the count limit. Compute new t,m,v,mhat,vhat,update,theta into temporary values. Require finite arrays of the parameter shape; only then replace stored theta,m,v,t together. A very large gradient can overflow when squared; a large alpha times a corrected first moment can overflow even before division. Neither failure should partially advance t or leave new moments next to old parameters. `adam.py` implements this ordering.
+
+13. Pseudocode: construct Adam with the hand hyperparameters; call step(g1); serialize `state_dict()` with JSON; parse it; restore using `from_state_dict()`; feed g2 and g3 to both original and restored optimizers; compare their full final state dictionaries exactly. This includes hyperparameters and time, not just theta. If only theta1 is kept and a new optimizer is created, g2 receives first-step correction with zero old moments. Its first coordinate moves upward because g2 is -1, whereas uninterrupted execution has a zero first-coordinate update. Restarting changes the algorithm's state.
+
+14. The count specifies how much zero-initialization weight remains, so it must match accepted updates. An all-zero gradient is still an observation: old moments decay and t advances. A rejected mismatch makes no accepted update and changes no state. A state saved at t=73 next uses t=74 for its correction denominators.
+
+15. Differentiate each term `.5*c_j*(theta_j-target_j)^2` to get `c_j*(theta_j-target_j)`. Subtracting a gradient-descent update gives error recurrence `e_t=(1-alpha*c)*e_(t-1)`, hence `e_t=(1-alpha*c)^t*e0`. At rate 0.01, factors are [.99,.9,0]. The highest-curvature coordinate reaches its target in the first exact-arithmetic step. At rate 0.03, its factor is -2, whose magnitude exceeds one, causing growing alternating error unless it started exactly at the target. This conclusion concerns plain gradient descent on this fixed quadratic.
+
+16. W1 is (3,2), b1 is (1,3), W2 is (3,1), b2 is (1,1):6+3+3+1=13 coordinates. The array tape computes gradients of the current loss; Adam consumes their flat numerical vector and updates its own parameters. Leaf values are owned snapshots, so changing a parameter array outside an old tape cannot move that tape to the new point. Rebuild the graph for each gradient evaluation. The manual array/scalar paths supply independent gradient references, not the principal training gradients.
+
+17. The oracle uses Decimal arithmetic and explicit weighted history sums for m and v, reducing dependence on NumPy operations, float64 rounding, and the recurrence implementation. It separately evolves parameters for the quadratic. Both implementations still encode the same intended formulas and use the same fixture definitions, so a shared conceptual mistake is possible. Manual gradient implementations reduce dependence on the AD graph. Faulty updates confirm that the selected checks can reject six particular errors; they do not prove detection of every possible fault.
+
+18. Three seeds and one four-row training table do not establish a broad optimizer ranking; the fixed rates are unequal and not a matched tuning study; lower final training loss does not establish held-out generalization; finite runs do not prove an infinite-time convergence theorem; and convex theory cannot automatically establish a neural-network guarantee. A supported conclusion is that these declared finite runs passed their mechanism checks and achieved the recorded training losses under these settings. Reddi, Kale, and Kumar's [ICLR 2018 paper](https://www.satyenkale.com/papers/amsgrad.pdf) identified a problem with the original Adam convergence analysis and constructed a convex counterexample. Our experiment does not reproduce that counterexample or prove a replacement theorem.
+
+[Exercises](EXERCISES.md) · Observed report (not included in public edition)

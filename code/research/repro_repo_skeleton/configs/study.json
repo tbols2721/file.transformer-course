@@ -1,0 +1,18 @@
+{
+  "sizes": [
+    "s",
+    "m",
+    "l",
+    "xl"
+  ],
+  "steps": [
+    32,
+    128,
+    512
+  ],
+  "seed": 0,
+  "batch": 8,
+  "block": 128,
+  "metric": "validation cross entropy nats per UTF-8 byte",
+  "note": "declarative record of fixed launcher; not a separate config parser"
+}

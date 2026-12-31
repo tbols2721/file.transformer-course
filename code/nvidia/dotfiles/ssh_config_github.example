@@ -1,0 +1,15 @@
+# REVIEW manually; installer never reads/writes ~/.ssh.
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+# On the Spark, for backups to YOUR laptop; replace both placeholders.
+Host laptop
+    HostName laptop.local
+    User your-laptop-user
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    ServerAliveInterval 30
+# Laptop-side Spark aliases are in code/nvidia/ssh_config.example.
+# Put Include ~/.brev/ssh_config before Host * on the controller, when using Brev.

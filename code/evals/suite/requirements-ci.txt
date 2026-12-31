@@ -1,0 +1,8 @@
+# Direct dependencies, not a transitive hash lock; torch is installed separately.
+pytest==9.1.1
+hypothesis==6.168.5
+pytest-cov==7.1.0
+numpy==2.5.2
+transformers==5.18.0
+sacrebleu==2.6.0
+sentencepiece==0.2.2

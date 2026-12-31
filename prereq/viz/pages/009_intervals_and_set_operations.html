@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intervals test membership and sets count overlap</title>
+<meta name="viz:lesson" content="009">
+<meta name="viz:lesson-path" content="prereq/lessons/02_algebra/009_sets_intervals_and_logic.md">
+<meta name="viz:unit" content="Algebra">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Decide membership at every endpoint, then see why counting a union requires subtracting the overlap.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Intervals test membership and sets count overlap</h1>
+  <p class="viz-idea">Decide membership at every endpoint, then see why counting a union requires subtracting the overlap.</p>
+  <p class="viz-lesson">Belongs to lesson 009, <i>Sets intervals and logic</i>, the parts "union, intersection, difference, complement and the count of a union" and "reading, testing and building intervals"
+    (<code>prereq/lessons/02_algebra/009_sets_intervals_and_logic.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "A, B, U = {1, 2, 4}, {2, 3, 4}, {1, 2, 3, 4, 5}\nprint(\"finite union, intersection, difference, complement:\")\nprint(sorted(A | B), sorted(A & B), sorted(A - B), sorted(U - A))\nprint(\"counts:\", len(A), \"+\", len(B), \"-\", len(A & B), \"=\", len(A | B))\ndef in_interval(x, left, right, left_closed, right_closed):\n    return (x >= left if left_closed else x > left) and (x <= right if right_closed else x < right)\nprint(\"x, [2,5], (2,5), (-3,3), union, intersection, difference, complement\")\nfor x in [-3, 2, 3, 3.7, 5]:\n    a = in_interval(x, 2, 5, True, True)\n    opened = in_interval(x, 2, 5, False, False)\n    b = in_interval(x, -3, 3, False, False)\n    print(x, a, opened, b, a or b, a and b, a and not b, not a)\nprint(\"singleton and empty at 2:\", in_interval(2, 2, 2, True, True), in_interval(2, 2, 2, False, False))", "out": "finite union, intersection, difference, complement:\n[1, 2, 3, 4] [2, 4] [1] [3, 5]\ncounts: 3 + 3 - 2 = 4\nx, [2,5], (2,5), (-3,3), union, intersection, difference, complement\n-3 False False False False False False True\n2 True False True True True False False\n3 True True False True False True False\n3.7 True True False True False True False\n5 True False False True False True False\nsingleton and empty at 2: True False"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="009_intervals_and_set_operations.js"></script>
+</body>
+</html>

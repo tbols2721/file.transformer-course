@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "policy": {
+    "margin": 0.05,
+    "bootstrap_resamples": 1000
+  },
+  "tasks": {
+    "greedy": {
+      "items_hash": "8cddfd5006ff6dad0c06d1f8256ef942e80062926f6b0129dbb5594ba380ce41",
+      "scores": [
+        {
+          "id": "greedy-0",
+          "score": 1.0,
+          "error": null
+        },
+        {
+          "id": "greedy-1",
+          "score": 1.0,
+          "error": null
+        },
+        {
+          "id": "greedy-2",
+          "score": 1.0,
+          "error": null
+        }
+      ],
+      "model": {
+        "model": "three-trained-lab-gpt-checkpoints",
+        "device": "cpu",
+        "checkpoints": [
+          "4bf00e92160f4390c4df6592b67f03fcc3bf4d51333609087db0ef089b4a6129",
+          "90be399f1b98816922243819a27a9436b58fa24451bb62fdbd6c6b72bd5e339b",
+          "f19391c0a7c4b663cb27c5a77011d183d8158e2cedcf3d55dff01477099a5666"
+        ],
+        "model_code": "2c06e67c5f5d9ca7ff072a65c0a7ba953418159b9b8b8509b1afc28953eba835",
+        "adapter": "91e7d4877424684a0f2aa43570aae68183ac98ef88879d70cd49f877e017e1b4"
+      },
+      "params": {
+        "temperature": 0,
+        "top_p": 1,
+        "seed": 62,
+        "max_new_tokens": 48
+      },
+      "failures": 0,
+      "mean": 1.0,
+      "n": 3,
+      "corpus": null
+    }
+  },
+  "scorer_hash": "9053a3d1a6a2cbf41b33b82c6f3907f1042b35ab2b1698ff70db346e628d1cbc",
+  "adapter_hash": "91e7d4877424684a0f2aa43570aae68183ac98ef88879d70cd49f877e017e1b4",
+  "harness_hash": "5ea802dfefffa411a909a7db97e21863ca6bcabe95a3705d800b71bf5d9a3040",
+  "statistics_hash": "cb3f894793a10dbafa1e34038eb6a294adc0ef5fdce72d49793192f4686a5980",
+  "description": "Fixed-bank paired regression gate; not a population noninferiority claim."
+}

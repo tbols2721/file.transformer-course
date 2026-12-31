@@ -1,0 +1,70 @@
+# The same service in outline as an AWS SAM template (a CloudFormation template with one Transform line).
+# NOT deployed by this lesson: it is parsed as YAML by the tests and shown so that you can read the format.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Question answering over my notes (outline)
+
+Parameters:
+  Environment:
+    Type: String
+    AllowedValues: [dev, prod]
+  ModelId:
+    Type: String
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+
+  JobsDeadLetterQueue:
+    Type: AWS::SQS::Queue
+
+  JobsQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 174
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt JobsDeadLetterQueue.Arn
+        maxReceiveCount: 5
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../
+      Handler: notesqa.handlers.api_handler
+      Runtime: python3.13
+      Timeout: 29
+      MemorySize: 512
+      Environment:
+        Variables:
+          PROJECT: notesqa
+          ENVIRONMENT: !Ref Environment
+          TABLE_NAME: !Ref Table
+          QUEUE_URL: !Ref JobsQueue
+          MODEL_ID: !Ref ModelId
+
+  WorkerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../
+      Handler: notesqa.handlers.worker_handler
+      Runtime: python3.13
+      Timeout: 29
+      MemorySize: 512
+      Environment:
+        Variables:
+          PROJECT: notesqa
+          ENVIRONMENT: !Ref Environment
+          TABLE_NAME: !Ref Table
+          MODEL_ID: !Ref ModelId
+
+Outputs:
+  TableName:
+    Value: !Ref Table

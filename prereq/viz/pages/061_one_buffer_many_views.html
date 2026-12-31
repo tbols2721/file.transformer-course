@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One buffer, many views</title>
+<meta name="viz:lesson" content="061">
+<meta name="viz:lesson-path" content="prereq/lessons/07_scientific_python/061_array_storage_shapes_strides_and_indexing.md">
+<meta name="viz:unit" content="Scientific Python">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Shape, strides and a base offset tell a view how to read shared storage; a write changes that storage, but not a copy.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>One buffer, many views</h1>
+  <p class="viz-idea">Shape, strides and a base offset tell a view how to read shared storage; a write changes that storage, but not a copy.</p>
+  <p class="viz-lesson">Belongs to lesson 061, <i>Array storage, shapes, strides and indexing</i>, the parts "from an index to a flat position and back", "one buffer, many ways to read it", "reshape reads the same line with new axis lengths", "transpose swaps which axis is which, without moving a number" and "who else can see this write?"
+    (<code>prereq/lessons/07_scientific_python/061_array_storage_shapes_strides_and_indexing.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "buffer = [1, 2, 3, 4, 5, 6]\ndef read(buffer, shape, strides, base=0):\n    return [[buffer[base + i*strides[0] + j*strides[1]] for j in range(shape[1])] for i in range(shape[0])]\nprint(\"a:\", read(buffer, (2, 3), (3, 1)))\nprint(\"reshape:\", read(buffer, (3, 2), (2, 1)))\nprint(\"transpose:\", read(buffer, (3, 2), (1, 3)))\nprint(\"transpose positions:\", [i + 3*j for i in range(3) for j in range(2)])\nprint(\"slice:\", read(list(range(24)), (2, 2), (12, 3), 6))\nsnapshot = buffer.copy()\nposition = 1*2 + 1*1\nbuffer[position] = 40\nprint(\"write b[1,1]: position\", position, \"buffer\", buffer)\nprint(\"a[1,0]:\", buffer[1*3 + 0], \"snapshot:\", snapshot)\nprint(\"prediction positions:\", 2*1 + 1*3, 6 + 1*12 + 1*3)", "out": "a: [[1, 2, 3], [4, 5, 6]]\nreshape: [[1, 2], [3, 4], [5, 6]]\ntranspose: [[1, 4], [2, 5], [3, 6]]\ntranspose positions: [0, 3, 1, 4, 2, 5]\nslice: [[6, 9], [18, 21]]\nwrite b[1,1]: position 3 buffer [1, 2, 3, 40, 5, 6]\na[1,0]: 40 snapshot: [1, 2, 3, 4, 5, 6]\nprediction positions: 5 21"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="061_one_buffer_many_views.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions as strips and areas</title>
+<meta name="viz:lesson" content="004">
+<meta name="viz:lesson-path" content="prereq/lessons/01_foundations/004_fractions.md">
+<meta name="viz:unit" content="Foundations">
+<meta name="viz:kind" content="2d">
+<meta name="viz:idea" content="Change the size of the parts without changing the amount, then use equal parts to add or take a fraction of a fraction.">
+<link rel="stylesheet" href="../lib/viz.css">
+</head>
+<body>
+<header class="viz-head">
+  <a class="viz-back" href="../index.html">← all moving pictures</a>
+  <h1>Fractions as strips and areas</h1>
+  <p class="viz-idea">Change the size of the parts without changing the amount, then use equal parts to add or take a fraction of a fraction.</p>
+  <p class="viz-lesson">Belongs to lesson 004, <i>Fractions</i>, the parts "the same amount with different parts", "adding and subtracting counts of same-size parts" and "a fraction of a fraction"
+    (<code>prereq/lessons/01_foundations/004_fractions.md</code>).</p>
+</header>
+<main class="viz-main">
+  <section class="viz-stage"><canvas id="stage"></canvas><div id="readouts" class="viz-readouts"></div></section>
+  <aside class="viz-side">
+    <div id="steps"></div>
+    <div id="controls"></div>
+    <div id="predict"></div>
+    <details class="viz-python"><summary>Check it in Python</summary><pre id="py"></pre></details>
+  </aside>
+</main>
+<script type="application/json" id="py-check">
+{"code": "from fractions import Fraction\nfrom math import lcm\nfor k in [2, 6]:\n    print(\"equivalent:\", 3 * k, 4 * k, Fraction(3 * k, 4 * k))\nfor a, b, c, d in [(1, 2, 1, 3), (3, 4, -1, 6), (1, 6, 1, 4)]:\n    common = lcm(b, d)\n    first, second = a * (common // b), c * (common // d)\n    print(\"common:\", common, \"counts:\", first, second, \"answer:\", Fraction(first + second, common))\nprint(\"wrong:\", Fraction(1 + 1, 2 + 3), \"less than half:\", Fraction(2, 5) < Fraction(1, 2))\nprint(\"cells:\", 1 * 3, 2 * 4, \"product:\", Fraction(1, 2) * Fraction(3, 4))", "out": "equivalent: 6 8 3/4\nequivalent: 18 24 3/4\ncommon: 6 counts: 3 2 answer: 5/6\ncommon: 12 counts: 9 -2 answer: 7/12\ncommon: 12 counts: 2 3 answer: 5/12\nwrong: 2/5 less than half: True\ncells: 3 8 product: 3/8"}
+</script>
+<script src="../lib/mathx.js"></script>
+<script src="../lib/viz2d.js"></script>
+<script src="004_fraction_strips_and_areas.js"></script>
+</body>
+</html>

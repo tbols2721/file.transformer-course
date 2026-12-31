@@ -1,0 +1,90 @@
+# Chapter 27b: CPU networking demo, NOT a GPU training image.
+# From repo root always pass --project-directory code/nvidia; this makes ../../
+# below resolve to the REPO ROOT, not code/. See README.md for exact commands.
+# /runs is work/chapters/ch27b/compose (your lesson folder); to write elsewhere
+# set RUNS_DIR to an ABSOLUTE path (the author used RUNS_DIR=$PWD/runs/27b): a
+# relative one resolves from code/nvidia.
+name: ch27b-compose
+x-workspace: &workspace
+  - ../../:/workspace:ro
+  - ${RUNS_DIR:-../../work/chapters/ch27b}/compose:/runs
+services:
+  api:
+    image: python:3.12-slim
+    container_name: ch27b-api
+    profiles: [cpu, gpu]
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /workspace
+    volumes: *workspace
+    environment:
+      PYTHONUNBUFFERED: "1"
+      OMP_NUM_THREADS: "4"
+    # Bind all container interfaces; host-side publishing is loopback-only.
+    command: [python, -u, -m, http.server, "8000", --bind, "0.0.0.0", --directory, /runs]
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 2s
+    networks: [tutorial]
+  train:
+    image: python:3.12-slim
+    container_name: ch27b-train
+    profiles: [cpu, gpu]
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /workspace
+    volumes: *workspace
+    environment:
+      PYTHONUNBUFFERED: "1"
+      OMP_NUM_THREADS: "4"
+      RUN_DIR: /runs
+    # Keep the demo alive so 'compose exec train ...' has a running process.
+    # Real training belongs to the reader's capstone, with the GPU lock.
+    command: [python, -u, -c, "import os,time; print('CPU stand-in, RUN_DIR='+os.environ['RUN_DIR']); time.sleep(3600)"]
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [tutorial]
+    # GPU alternative: replace image/command, then uncomment reservations.
+    # image: nvcr.io/nvidia/pytorch:26.09-py3
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    # Pick ONE shared-memory approach:
+    # ipc: host         # shares the host IPC namespace (no isolation)
+    # shm_size: 1gb     # alternative: enlarge this container's private /dev/shm
+    # Do NOT combine ipc: host with shm_size expecting a private segment.
+  tensorboard:
+    image: python:3.12-slim
+    container_name: ch27b-tensorboard
+    profiles: [cpu, gpu]
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /workspace
+    volumes: *workspace
+    environment:
+      PYTHONUNBUFFERED: "1"
+      OMP_NUM_THREADS: "4"
+      # All installation/cache writes are in the authorized /runs bind mount.
+      PYTHONUSERBASE: /runs/python-user
+      PIP_CACHE_DIR: /runs/pip-cache
+    command:
+      - sh
+      - -c
+      - 'python -m pip install --user --disable-pip-version-check tensorboard > /runs/tensorboard-install.log 2>&1 && exec /runs/python-user/bin/tensorboard --logdir /runs --host 0.0.0.0 --port 6006'
+    ports:
+      - "127.0.0.1:${TENSORBOARD_PORT:-6006}:6006"
+    depends_on:
+      train:
+        condition: service_started
+    networks: [tutorial]
+networks:
+  tutorial:
+    name: ch27b-compose-net
+    driver: bridge
