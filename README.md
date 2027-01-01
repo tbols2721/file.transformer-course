@@ -3,7 +3,7 @@
 
 ## Public edition scope
 
-This is a fresh-history teaching edition. Original course Markdown, prerequisite lessons, reference code, clean notebook sources, synthetic diagrams, and interactive exercises are included where reviewed. Private learner records, machine transcripts, historical agent prompts and run evidence, external course mirrors/transcripts, model/checkpoint binaries and downloaded paper copies are deliberately omitted. Use the [paper source shelf](paper/README.md) for reading. Four machine-specific chapters are replaced with portable lessons. The source repository has no root license; this edition declares no new license and keeps existing notices. Refer to `PUBLIC_EDITION.md` for exact scope and verification limitations.
+This is a fresh-history teaching edition. Original course Markdown, prerequisite lessons, reference code, clean notebook sources, synthetic diagrams, and interactive exercises are included where reviewed. Private learner records, machine transcripts, historical agent prompts and run evidence, and model/checkpoint binaries are deliberately omitted. The [paper source shelf](paper/README.md) now includes selected original PDFs, and the [course reference shelf](courses/README.md) includes separately attributed third-party educational material with the owner’s confirmed redistribution permission. Four machine-specific chapters are replaced with portable lessons. The source repository has no root license; this edition declares no new license and keeps existing notices. Refer to `PUBLIC_EDITION.md` for exact scope and verification limitations.
 
 
 A learning program for the mathematics, Python and experiments behind Transformers.

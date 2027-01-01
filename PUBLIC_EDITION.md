@@ -5,7 +5,7 @@ This fresh-history edition keeps original authored course lessons, reference cod
 ## Deliberate omissions
 
 - Private learner work, run evidence, agent prompts, session transcripts, account and machine identifiers, and unrelated research data.
-- Downloaded papers and copyrighted course mirrors/transcripts. Use the [365-source paper shelf](paper/README.md) and official course links. The owner's paper permissions do not automatically cover external lecture transcripts.
+- Unreviewed PDFs, private session transcripts, ambiguous/generated course material, compiled artifacts and full upstream code mirrors. The [paper shelf](paper/README.md) and [course reference shelf](courses/README.md) include selected third-party material with the owner’s confirmed redistribution permission; existing source notices remain unchanged.
 - Saved notebook outputs, operational results, model/checkpoint binaries, external datasets and unclear sample images. Some original exercises require separate authorized inputs.
 - Four machine-specific operational chapters are replaced with portable lessons. Cross-chapter section links to those chapters point to the portable overview.
 
@@ -23,3 +23,7 @@ Historical figures and measurements in the explanatory text are prior reported r
 - The full original CPU suite, externally sourced material, model downloads, live cloud operations, real GPUs and browser integration were not run as part of this public edition review. Some exercises/tests refer to omitted private/reference artifacts and need separate adaptations or authorized inputs.
 
 No repository license was invented. Source files and diagrams retain original authorship; metadata, stored execution outputs and personal identifiers have been removed where reviewed. The release is not a guarantee that every historical result was reproduced or every scenario works on every machine.
+
+## Reference material verification
+
+333 PDF paths (332 distinct file hashes) were checked against the original recorded SHA-256 and source URLs, inspected non-executingly for PDF structures and embedded/external actions, and checked for personal metadata and non-link annotations. Seventeen source copies failed one or more conservative checks and remain links-only. The selected course reference shelf was screened for personal/local path and credential patterns, referenced images were decoded, and the course directory was scanned for secrets. This is a static review, not a malware-proof guarantee. No claims about previously omitted material, source licenses, or complete offline availability are made.
