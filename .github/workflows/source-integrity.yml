@@ -21,6 +21,7 @@ jobs:
             /README.md
             /PUBLIC_EDITION.md
             /paper/PDF-REVIEW.json
+            /paper/PDF-MANIFEST.tsv
             /paper/README.md
             /courses/README.md
           sparse-checkout-cone-mode: false

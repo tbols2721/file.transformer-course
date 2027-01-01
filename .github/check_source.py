@@ -8,8 +8,9 @@ import re
 import subprocess
 import sys
 import tomllib
+from urllib.parse import urlparse
 
-SCOPE = ['.github/', 'code/*.py', 'interactive/', 'README.md', 'PUBLIC_EDITION.md', 'paper/PDF-REVIEW.json', 'paper/README.md', 'courses/README.md']
+SCOPE = ['.github/', 'code/*.py', 'interactive/', 'README.md', 'PUBLIC_EDITION.md', 'paper/PDF-REVIEW.json', 'paper/PDF-MANIFEST.tsv', 'paper/README.md', 'courses/README.md']
 TEXT_SUFFIXES = {'.py', '.sh', '.bash', '.json', '.ipynb', '.toml', '.yaml',
                  '.yml', '.md', '.txt', '.tsv', '.html', '.js', '.css', '.c', '.h'}
 SIGNATURES = {
@@ -48,6 +49,47 @@ def verify_materials(paths):
             failures.append('MATERIALS.tsv: malformed entry or missing tracked path')
     return failures
 
+def verify_pdf_metadata(paths):
+    """Validate declared metadata only; never open or fetch PDF files."""
+    manifest = 'paper/PDF-MANIFEST.tsv'
+    review = 'paper/PDF-REVIEW.json'
+    if not in_scope(manifest):
+        return []
+    failures = []
+    with Path(manifest).open(encoding='utf-8', newline='') as stream:
+        rows = list(csv.DictReader(stream, delimiter='\t'))
+    by_path = {}
+    for row in rows:
+        path = row.get('path', '')
+        source = urlparse(row.get('source', ''))
+        if (not secure_path(path) or path not in paths or path in by_path
+                or not path.endswith('.pdf') or source.scheme != 'https'
+                or not source.hostname or source.username or source.password
+                or not re.fullmatch(r'[0-9a-f]{64}', row.get('sha256', ''))
+                or not row.get('size', '').isdigit() or not row.get('pages', '').isdigit()):
+            failures.append('PDF-MANIFEST.tsv: malformed metadata, duplicate, or missing path')
+        by_path[path] = row
+    for row in rows:
+        duplicate = row.get('duplicate_of', '')
+        if duplicate and (duplicate == row['path'] or duplicate not in by_path
+                          or by_path[duplicate]['sha256'] != row['sha256']):
+            failures.append('PDF-MANIFEST.tsv: duplicate hash reference inconsistent')
+    reviews = json.loads(Path(review).read_text(encoding='utf-8'))
+    if not isinstance(reviews, list):
+        return failures + ['PDF-REVIEW.json: expected a list']
+    seen = set()
+    for row in reviews:
+        path = row['path']
+        match = by_path.get(path, {})
+        if (path in seen or not re.fullmatch(r'[0-9a-f]{64}', row.get('source_sha256', ''))
+                or match.get('sha256') != row.get('staged_sha256')
+                or match.get('source') != row.get('source')
+                or match.get('size') != str(row.get('staged_size'))):
+            failures.append('PDF-REVIEW.json: inconsistent reviewed hash, size or source')
+        seen.add(path)
+    return failures
+
+
 def self_test():
     cases = ['gh'+'p_'+'A'*36, 'AK'+'IA'+'A'*16, '-----BEGIN '+'PRIVATE KEY-----', 'sk-'+'proj-'+'A'*35]
     assert all(secret_types(x) for x in cases)
@@ -58,7 +100,7 @@ def self_test():
 def main():
     self_test()
     paths = set(tracked())
-    errors = verify_materials(paths)
+    errors = verify_materials(paths) + verify_pdf_metadata(paths)
     checked = 0
     for name in sorted(paths):
         path = Path(name)
