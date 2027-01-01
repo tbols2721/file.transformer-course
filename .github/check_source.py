@@ -10,7 +10,7 @@ import sys
 import tomllib
 from urllib.parse import urlparse
 
-SCOPE = ['.github/', 'code/*.py', 'interactive/', 'README.md', 'PUBLIC_EDITION.md', 'paper/PDF-REVIEW.json', 'paper/PDF-MANIFEST.tsv', 'paper/README.md', 'courses/README.md']
+SCOPE = ['PIPELINE.md', '.github/', 'code/*.py', 'interactive/', 'README.md', 'PUBLIC_EDITION.md', 'paper/PDF-REVIEW.json', 'paper/PDF-MANIFEST.tsv', 'paper/README.md', 'courses/README.md']
 TEXT_SUFFIXES = {'.py', '.sh', '.bash', '.json', '.ipynb', '.toml', '.yaml',
                  '.yml', '.md', '.txt', '.tsv', '.html', '.js', '.css', '.c', '.h'}
 SIGNATURES = {

@@ -4,6 +4,7 @@ The workflow checks tracked UTF-8 first-party text selected by explicit paths:
 - `code/*.py`
 - `interactive/`
 - `README.md`
+- `PIPELINE.md`
 - `PUBLIC_EDITION.md`
 - `paper/PDF-REVIEW.json`
 - `paper/PDF-MANIFEST.tsv`
