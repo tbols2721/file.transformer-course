@@ -1,0 +1,172 @@
+[
+  {
+    "path": "paper/09_research_craft/whitesides_writing_paper_web.pdf",
+    "source": "https://glaserr.missouri.edu/vitpub/teaching/7087s09/Whitesides_Group_on_Writing_a_Paper.pdf",
+    "source_sha256": "b15964267d24df95a88e88444a2a0f477fd19ed8433a3e2228fd6db099426d74",
+    "pages": 3,
+    "verdict": "original",
+    "reason": "Original teaching-source highlights and popups; no comment text, no actions. Source-linked annotator, not user.",
+    "staged_sha256": "b15964267d24df95a88e88444a2a0f477fd19ed8433a3e2228fd6db099426d74",
+    "staged_size": 81561
+  },
+  {
+    "path": "paper/10_cited_in_chapters/buehler_exploring_the_planning_fallacy_why_people_underestimate_their_task_completion_times_1994.pdf",
+    "source": "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf",
+    "source_sha256": "1237baf2d7aceddf90d886ada2a2e3163cf9da5dfd2b6f0816bf152ae4164e1e",
+    "pages": 16,
+    "verdict": "original",
+    "reason": "Standard watermark appearance on each of 16 pages; no associated actions. Preserve intact.",
+    "staged_sha256": "1237baf2d7aceddf90d886ada2a2e3163cf9da5dfd2b6f0816bf152ae4164e1e",
+    "staged_size": 1981758
+  },
+  {
+    "path": "paper/10_cited_in_chapters/cronbach_construct_validity_in_psychological_tests_1955.pdf",
+    "source": "https://meehl.umn.edu/sites/meehl.umn.edu/files/files/036constructvalidityidx.pdf",
+    "source_sha256": "228493e2e063eaa3cddfd7c3074c0602f04307c20116f909839a80e7e8a70831",
+    "pages": 28,
+    "verdict": "original",
+    "reason": "University of Minnesota author archive downloaded afresh and byte-identical to archived SHA-256. Passwordless protected PDF explicitly allows viewing, printing and copying, prohibits changes; preserved original encryption and rights. MuPDF excessive-length names are only 201/203-character accessibility structure RoleMap/ClassMap names and /S and /C tags, not executable/actions. Raw XMP XML valid, Poppler and MuPDF each rendered all 28 pages. No JS or active/embedded objects.",
+    "staged_sha256": "228493e2e063eaa3cddfd7c3074c0602f04307c20116f909839a80e7e8a70831",
+    "staged_size": 304776
+  },
+  {
+    "path": "paper/10_cited_in_chapters/deisenroth_mathematics_for_machine_learning_2020.pdf",
+    "source": "https://mml-book.github.io/book/mml-book.pdf",
+    "source_sha256": "3f87b70c64a35d30ec4e565b4d5cfd18fe913002d3b3bed44691c7d0838911bc",
+    "pages": 417,
+    "verdict": "original",
+    "reason": "417 inert LaTeX pbs@ARFix button widgets, no actions or submitted data; ordinary URI and internal navigation links.",
+    "staged_sha256": "3f87b70c64a35d30ec4e565b4d5cfd18fe913002d3b3bed44691c7d0838911bc",
+    "staged_size": 17565898
+  },
+  {
+    "path": "paper/10_cited_in_chapters/department_machine_learning_ph_d_degree_program_doctoral_student_handbook_2024.pdf",
+    "source": "https://ml.cmu.edu/current-students/mld-doctoral-student-handbook-f24.pdf",
+    "source_sha256": "e92012ed0c16673c4c6f79cafbac357053c66a6c20f1cb3ba1469a2944c0f5cb",
+    "pages": 33,
+    "verdict": "original",
+    "reason": "One source-editor note about clarification in the institutional handbook, no private user indicators, contact details, or executable actions; public-source archive.",
+    "staged_sha256": "e92012ed0c16673c4c6f79cafbac357053c66a6c20f1cb3ba1469a2944c0f5cb",
+    "staged_size": 453885
+  },
+  {
+    "path": "paper/10_cited_in_chapters/evans_evidence_for_a_mental_health_crisis_in_graduate_education_2018.pdf",
+    "source": "https://www.vauz.uzh.ch/dam/jcr:cf1e805d-feba-449d-a36e-48b42ebebcd5/Evidence%20for%20a%20mental%20health%20crisis%20in%20graduate%20education_March_2018.pdf",
+    "source_sha256": "2d0f28d4544fc36e109688224c111c7df9a201aa5fb4ec04eeeb1a23c5d9f1b4",
+    "pages": 3,
+    "verdict": "original",
+    "reason": "Empty EmbeddedFiles name dictionary; no attachment entries/streams. Standard URI links only.",
+    "staged_sha256": "2d0f28d4544fc36e109688224c111c7df9a201aa5fb4ec04eeeb1a23c5d9f1b4",
+    "staged_size": 181122
+  },
+  {
+    "path": "paper/10_cited_in_chapters/james_an_introduction_to_statistical_learning_second_edition_2021.pdf",
+    "source": "https://drive.google.com/uc?export=download&id=1--811-yIIvjT3dvnyFJM20rj_-tbB3bg",
+    "source_sha256": "7ed447d1a513c5dd95240a829603310f1d319a14a8079ddfb180c6a3d9d9a6ff",
+    "pages": 615,
+    "verdict": "original",
+    "reason": "One source-author FreeText notice, ordinary links; no private user indicators or active actions.",
+    "staged_sha256": "7ed447d1a513c5dd95240a829603310f1d319a14a8079ddfb180c6a3d9d9a6ff",
+    "staged_size": 25136781
+  },
+  {
+    "path": "paper/10_cited_in_chapters/kime_the_biblatex_package_programmable_bibliographies_and_citations_version_3_22a_2026.pdf",
+    "source": "https://mirrors.ctan.org/macros/latex/contrib/biblatex/doc/biblatex.pdf",
+    "source_sha256": "5e7456dbd2f6c8e1a16168806e9414ea81ecfe17d30eab6b69bb467e646eed23",
+    "pages": 357,
+    "verdict": "original",
+    "reason": "34 ordinary relative documentation example PDF GoToR links, no execution or automatic action. Preserve standard publisher links.",
+    "staged_sha256": "5e7456dbd2f6c8e1a16168806e9414ea81ecfe17d30eab6b69bb467e646eed23",
+    "staged_size": 1744507
+  },
+  {
+    "path": "paper/10_cited_in_chapters/lehman_mathematics_for_computer_science_2018.pdf",
+    "source": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+    "source_sha256": "ea4ced500d4a4bae7beb7a72ae9784abb96ed656ad905976f54c828cf6337dc1",
+    "pages": 1048,
+    "verdict": "original",
+    "reason": "Passwordless encrypted source with 2 relative companion PDF links; ordinary navigation, no executable actions or private indicators. Preserve original encryption and usage rights.",
+    "staged_sha256": "ea4ced500d4a4bae7beb7a72ae9784abb96ed656ad905976f54c828cf6337dc1",
+    "staged_size": 13269308
+  },
+  {
+    "path": "paper/10_cited_in_chapters/nvidia_nemotron_3_nano_open_efficient_mixture_of_experts_hybrid_mamba_transformer_model_for_agent_2512.20848.pdf",
+    "source": "https://arxiv.org/pdf/2512.20848",
+    "source_sha256": "91d0a294db6e42f00e7fcee50df5dcbf19a5264a11443d117a199b1065eb71f4",
+    "pages": 40,
+    "verdict": "original",
+    "reason": "One ordinary relative companion PDF GoToR link; no automatically triggered remote action. Preserve standard source links.",
+    "staged_sha256": "91d0a294db6e42f00e7fcee50df5dcbf19a5264a11443d117a199b1065eb71f4",
+    "staged_size": 1035079
+  },
+  {
+    "path": "paper/10_cited_in_chapters/solaiman_release_strategies_and_the_social_impacts_of_language_models_1908.09203.pdf",
+    "source": "https://arxiv.org/pdf/1908.09203",
+    "source_sha256": "3d2b985b0cb6ab85275504f592527a428e8322ce3c71ab655ad6eeefd9fef739",
+    "pages": 71,
+    "verdict": "modified",
+    "reason": "Authoritative arXiv v2 (71 pages, revised 2019-11-13) downloaded afresh and byte-identical to archived SHA-256. OpenAI earlier 34-page edition is not equivalent. Repaired malformed xref objects and removed sole targetless GoToR action; no target or action payload existed. Restored every original document-info key/value and retained all other annotation rectangles and action semantics, outlines/destinations, and every page text hash. All 71 Poppler page PNGs exactly match original at 90 DPI. MuPDF object enumeration clean, no active or embedded content. Pre-existing malformed internal annotation destination warnings remain, unchanged; no attempt to infer destinations.",
+    "staged_sha256": "def33adc80f6000571eb4b2234a5a0f843616a9940a1c8616200b57811d96fac",
+    "staged_size": 1960498
+  },
+  {
+    "path": "paper/10_cited_in_chapters/tscharntke_author_sequence_and_credit_for_contributions_in_multiauthored_publications_2007.pdf",
+    "source": "https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.0050018&type=printable",
+    "source_sha256": "50d464c354fc8328c836fca545b7161b21f099093cf712c191a7315216bbc477",
+    "pages": 2,
+    "verdict": "modified",
+    "reason": "Sanitized: removed publisher joboptions embedded file name tree and garbage-collected its stream without opening attachment. Two pages pixel-identical at 110 DPI with no embedded file objects remaining; no change to visible attribution/rights. Original and modified metadata streams and document-info fields are byte/value identical.",
+    "staged_sha256": "1c7725b01795fd7d48318800f71941b63b592b8ee17f623bcab7afc68679a53f",
+    "staged_size": 77745
+  },
+  {
+    "path": "paper/10_cited_in_chapters/turing_i_computing_machinery_and_intelligence_1950.pdf",
+    "source": "https://www.cs.princeton.edu/~chazelle/courses/BIB/turing-intelligence.pdf",
+    "source_sha256": "622f7417f6600cb1e83d94052e4ca01a91bc577c29a590bb01c409ea30a595e0",
+    "pages": 20,
+    "verdict": "modified",
+    "reason": "Repaired invalid xref table with MuPDF clean; 20 pages pixel-identical at 110 DPI, raw XMP parses, no active objects. Metadata and visible attribution retained. Canonical XML and document-info fields are identical; one added metadata whitespace byte only.",
+    "staged_sha256": "de6625b639628ea6bd909c9b2891b54fdc143a8d7e8047ca83fbb43ed43b2284",
+    "staged_size": 53454
+  },
+  {
+    "path": "paper/11_courses_and_books/esl.pdf",
+    "source": "https://drive.google.com/uc?export=download&id=1--Wo5Hcl2y_v3DL-tGgcJHRPdtjiVYjS",
+    "source_sha256": "8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f",
+    "pages": 764,
+    "verdict": "original",
+    "reason": "One source-author FreeText publisher notice; no active actions or private user indicators.",
+    "staged_sha256": "8d098d65cf53925ba0fc13a52a2790d48a32433223cbd876d0a527cd1afe2e0f",
+    "staged_size": 13399454
+  },
+  {
+    "path": "paper/11_courses_and_books/islp.pdf",
+    "source": "https://drive.google.com/uc?export=download&id=1ajFkHO6zjrdGNqhqW1jKBZdiNGh_8YQ1",
+    "source_sha256": "278d3bdd49a8a480c2ff8e03245822caad8a3a48e81afd6d039c52c8fc13ad60",
+    "pages": 613,
+    "verdict": "original",
+    "reason": "Source-author Square and FreeText annotations, no active actions or private user indicators.",
+    "staged_sha256": "278d3bdd49a8a480c2ff8e03245822caad8a3a48e81afd6d039c52c8fc13ad60",
+    "staged_size": 20053984
+  },
+  {
+    "path": "paper/11_courses_and_books/mcs.pdf",
+    "source": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+    "source_sha256": "ea4ced500d4a4bae7beb7a72ae9784abb96ed656ad905976f54c828cf6337dc1",
+    "pages": 1048,
+    "verdict": "original",
+    "reason": "Byte-identical duplicate of #9; preserve passwordless encryption and source rights, relative companion links.",
+    "staged_sha256": "ea4ced500d4a4bae7beb7a72ae9784abb96ed656ad905976f54c828cf6337dc1",
+    "staged_size": 13269308
+  },
+  {
+    "path": "paper/11_courses_and_books/mml.pdf",
+    "source": "https://mml-book.github.io/book/mml-book.pdf",
+    "source_sha256": "3f87b70c64a35d30ec4e565b4d5cfd18fe913002d3b3bed44691c7d0838911bc",
+    "pages": 417,
+    "verdict": "original",
+    "reason": "Byte-identical duplicate of #4; inert LaTeX widgets, no actions.",
+    "staged_sha256": "3f87b70c64a35d30ec4e565b4d5cfd18fe913002d3b3bed44691c7d0838911bc",
+    "staged_size": 17565898
+  }
+]

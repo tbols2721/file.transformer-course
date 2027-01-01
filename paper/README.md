@@ -1,6 +1,6 @@
 # Paper reading shelf
 
-Open primary source pages for individual reading. This edition also includes 333 original PDF paths (332 unique files) with the repository owner’s confirmed redistribution permission. See [PDF manifest](PDF-MANIFEST.tsv) for local paths, source URLs, attribution, size and SHA-256. Seventeen copies remain links-only after conservative static PDF checks. Local explainers are original study notes. See [course references](../courses/README.md) for the separate selected third-party course shelf. This does not grant a new license to third-party materials.
+Open primary source pages for individual reading. This edition also includes 350 PDF paths (347 distinct file hashes) with the repository owner’s confirmed redistribution permission. See [PDF manifest](PDF-MANIFEST.tsv) for local paths, source URLs, attribution, size and SHA-256. The 17 initially flagged copies received targeted review: 14 are byte-identical originals and three are faithful repaired copies. See [review and source hashes](PDF-REVIEW.json) for the exact changes and remaining harmless warnings. Local explainers are original study notes. See [course references](../courses/README.md) for the separate selected third-party course shelf. This does not grant a new license to third-party materials.
 
 | Reference | Source |
 |---|---|
